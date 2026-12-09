@@ -1,0 +1,9 @@
+{
+  "status": "finite_support_tables_verified_with_explicit_residuals",
+  "graph_count": 1533,
+  "model_assignments": 1604625,
+  "scaffolds": 120859,
+  "geometry_exclusions_after_coverage": 27078,
+  "residual_graphs": 13,
+  "residual_models": 29
+}

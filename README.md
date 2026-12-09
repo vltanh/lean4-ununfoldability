@@ -1,6 +1,6 @@
 # Edge and vertex ununfoldability of polyhedra
 
-A concave quadrangular pyramid has no edge unfolding, yet its original faces unfold in one piece when vertex hinges are allowed. It attains the sharp edge-obstruction size bounds for embedded, topologically convex polyhedra. For vertex unfolding, the sharp face minimum in that class is seven, and the minimum number of pieces can grow without bound. [Manuscript (PDF)](docs/paper/main.pdf) · [Proofs](docs/proof/README.md)
+A concave quadrangular pyramid has no edge unfolding, yet its original faces unfold in one piece when vertex hinges are allowed. It attains the sharp edge-obstruction size bounds for embedded, topologically convex polyhedra. For vertex unfolding, the sharp minima in that class are ten vertices, fifteen edges, and seven faces, and the minimum number of pieces can grow without bound. [Manuscript (PDF)](docs/paper/main.pdf) · [Proofs](docs/proof/README.md)
 
 ![Orthographic views of the counterexamples. The five-face pyramid on the left has a notched ochre base. The seven-face polyhedron on the right shows teal quadrilaterals and ochre pentagons.](docs/figures/counterexamples.png)
 
@@ -24,7 +24,7 @@ Each class is strictly contained in the class below it. A counterexample under a
 
 | Assumptions | Edge unfolding | Vertex unfolding |
 | --- | --- | --- |
-| Topologically convex, concave faces allowed | **This project.** Sharp minima of five vertices, eight edges, and five faces. One pyramid attains all three. Lean checks its rigid edge-tree obstruction and normalized real family. | **This project.** Sharp minimum of seven faces and a family requiring exactly $k+1$ pieces. The separate vertex and edge minima remain open, with $7\le V_{\min}\le10$ and $12\le E_{\min}\le15$. These are manuscript proofs. |
+| Topologically convex, concave faces allowed | **This project.** Sharp minima of five vertices, eight edges, and five faces. One pyramid attains all three. Lean checks its rigid edge-tree obstruction and normalized real family. | **This project.** Sharp minima $V_{\min}=10$, $E_{\min}=15$, $F_{\min}=7$, attained by one example, and a family requiring exactly $k+1$ pieces. The vertex/edge lower bounds combine geometric proofs with independently replayed finite certificates; they are not Lean formalizations. [Count-minima proof](docs/proof/vertex/count-minima.md). |
 | Topologically convex, every original face convex | **Published examples.** Bern et al. give convex-faced spiked tetrahedra. Grünbaum gives a star-shaped example with thirteen convex faces. The sharp minima for the convex-faced class remain open. | **Open.** Does every such surface admit a vertex unfolding with its original polygonal faces intact? The published simplicial theorem answers yes when every original face is triangular. |
 | Geometrically convex | **External, Lean-verified.** Barish's registered triangulated counterexample refutes Dürer's conjecture. The sharp size minima remain open. | **Open.** Does every convex polyhedron admit a vertex unfolding of its original polygonal facets? The simplicial theorem applies to convex polyhedra with triangular facets, including Barish's example. |
 
@@ -44,6 +44,7 @@ The Palomar package selects these statements about `RigidEdgeUnfoldable`. The sp
 - **Edge obstruction.** The reflex base corner forces two cuts, and the apex angles force two more. Connectivity leaves an overlapping fan or a partial development with a point strictly inside both the base and a side triangle. The inequalities hold throughout the longitudinal family. Lean uses a parallel proof by exhaustive dual-tree certificates and a geometric uniqueness argument for rigid attachments. [Pyramid proof](docs/proof/edge/pyramid.pdf)
 - **Vertex unfolding of pyramids.** Put the intact base on one side of a supporting line at an exposed vertex. Orient successive side triangles in disjoint strips and join them in boundary order at their original base vertices. [Strip proof](docs/proof/vertex/unfolding.md)
 - **Vertex obstruction and lower bound.** In the seven-face example, every hinge connecting the two face groups forces interior overlap, by an angle sum or a crossing under every locally permitted rotation. For the lower bound, every incidence type with at most six faces admits a construction by suitable face strips. [Construction](docs/proof/vertex/seven-face-construction.pdf) · [Lower bound and tables](docs/proof/vertex/six-face-lower-bound.pdf)
+- **Vertex and edge count minima.** Every realization with at most nine vertices unfolds. An exhaustive incidence certificate and exact support tables leave 29 geometric models, all resolved by coplanarity, corner, and weak-support arguments. The ten-vertex example therefore attains all three size minima. [Complete proof and replay](docs/proof/vertex/count-minima.md)
 - **Component count.** A chain of copies of a vertex obstruction has $12k$ vertices, $18k$ edges, and $6k+2$ maximal planar faces. One group spans the light faces, while each dark group requires a separate piece. Matching layouts give exactly $k+1$ pieces. [Component proof](docs/proof/vertex/components.md)
 
 ## Prior work
@@ -78,3 +79,4 @@ lake env lake comparator --config=Palomar/comparator.json
 ```
 
 [Verification guide](docs/verification.md) · [Palomar package](docs/palomar.md) · [Credits](docs/CREDITS.md) · [Apache-2.0 license](LICENSE)
+

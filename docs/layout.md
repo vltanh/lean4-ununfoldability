@@ -29,3 +29,10 @@ The Lean library formalizes the rigid edge-tree obstruction for the explicit pyr
 - [scripts/edge](../scripts/edge) contains the edge-certificate generator, exporter, and exact replays. [data/edge](../data/edge) contains their rational inputs and outputs.
 - [scripts/vertex](../scripts/vertex) checks the explicit vertex coordinates and the finite tables printed in the vertex proof.
 - [Audit.lean](../scripts/Audit.lean) checks the permitted axioms. [sync_challenge_defs.py](../scripts/sync_challenge_defs.py) checks or copies the Challenge definitions. [Verification](verification.md)
+
+
+## Vertex-obstruction count minima
+
+- [Complete proof](proof/vertex/count-minima.md), with separate catalogue, lower-bound tables, geometric residuals, and audit notes.
+- [Exact finite certificates](../data/vertex/minima) are compact JSON or deterministic gzip files.
+- [Independent standard-library replays](../scripts/vertex/minima) verify incidence coverage and all support-model completions. Run `python3 scripts/vertex/minima/verify_minima.py`.

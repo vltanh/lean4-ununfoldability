@@ -39,3 +39,14 @@ python3 scripts/vertex/vertex_double_truncation_check.py
 ```
 
 [Statement correspondence](definitions.md) · [Research and verification record](CREDITS.md)
+
+
+## Vertex and edge count minima
+
+The [count-minima proof](proof/vertex/count-minima.md) establishes that every topologically convex embedded polyhedral sphere with at most nine vertices vertex-unfolds. The existing ten-vertex, fifteen-edge, seven-face example attains the resulting sharp bounds.
+
+```sh
+python3 scripts/vertex/minima/verify_minima.py
+```
+
+This replay uses only the Python standard library, with third-party site packages disabled. It verifies the exhaustive incidence certificate, 1,604,625 support-model assignments, every weak-hull refinement and geometric completion alternative, and the smaller printed hand tables. The final count is zero unresolved cases. Coplanarity, notch, and affine-height arguments are proved in the companion notes and independently audited; they are mathematical premises of the finite replay. No Lean formalization or compilation is claimed for these new lower bounds.
