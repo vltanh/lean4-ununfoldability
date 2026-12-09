@@ -1,6 +1,6 @@
 name = "ununfoldability"
 version = "0.1.0"
-defaultTargets = ["Solution"]
+defaultTargets = ["Ununfoldability", "Palomar"]
 fixedToolchain = true
 requiresModuleSystem = true
 
@@ -11,11 +11,8 @@ git = "https://github.com/leanprover-community/mathlib4"
 rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
 
 [[lean_lib]]
-name = "Challenge"
-
-[[lean_lib]]
-name = "Solution"
-
-[[lean_lib]]
 name = "Ununfoldability"
-globs = ["Ununfoldability.+"]
+
+[[lean_lib]]
+name = "Palomar"
+globs = ["Palomar.+"]

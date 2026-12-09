@@ -1,0 +1,146 @@
+\section{Vertex unfolding}\label{sec:vertex}
+
+\begin{proposition}
+Every pyramid over a simple polygonal base has a vertex unfolding
+preserving its original faces.
+\end{proposition}
+\begin{proof}
+In a nondegenerate triangle with designated entry and exit vertices,
+project perpendicular to the median from the third vertex. The third
+vertex projects strictly between the entry and exit. Orient the
+triangle with the entry uniquely leftmost and exit uniquely rightmost.
+Place the base to the left of a supporting line through a unique hull
+vertex. Attach the side triangles in cyclic base order at consecutive
+base vertices, starting at the exposed vertex. Each triangle lies in
+its own vertical strip and meets an adjacent strip's triangle at its
+selected original hinge. The final copy of the starting vertex is
+separate from the base copy.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{vertex_unfolding.pdf}
+\caption{Vertex unfolding of the pyramid. Each consecutive pair
+meets at the labelled copy of an original vertex.}
+\end{figure}
+
+\begin{theorem}\label{thm:vertex}
+The minimum face count for vertex ununfoldability among embedded,
+topologically convex polyhedra is seven. The minimum vertex and edge
+counts satisfy $7\le V_{\min}\le10$ and $12\le E_{\min}\le15$.
+\end{theorem}
+
+\paragraph{The obstruction.}
+For coordinate unit vectors $e_i$, put
+\[
+P=(10,10,10),\qquad X_i=5e_i-5(1,1,1),\qquad
+Y_i=-2e_i,\qquad Z_i=-11e_i.
+\]
+For cyclic $(i,j,k)$ the quadrilaterals and pentagons have cycles
+\[
+Q_i=(P,X_j,Y_i,X_k),\qquad R_i=(Z_j,Z_k,Y_k,X_i,Y_j).
+\]
+The remaining face is $(Z_1,Z_2,Z_3)$. To see the embedding, write
+$s=x_1+x_2+x_3$ and intersect the half-space $s\ge-11$ with each
+of the two systems $8x_i-3s\ge-10$ and $x_i\le0$, for $i=1,2,3$.
+These define tetrahedra with $(-1,-1,-1)$ in their common interior.
+The exposed sloping facets are the $Q_i$, the exposed coordinate
+facets are the $R_i$, and their common bottom lies in $s=-11$.
+Radial projection from the interior point identifies the boundary of
+their union with a sphere. The face incidences are those of a cube
+with one vertex truncated.
+
+Color the quadrilaterals light and the other faces dark. The vertices $X_i$ and $Y_i$ are the only possible mixed
+hinges. Coordinate permutations reduce the obstruction to one
+light-dark pair at $X_1$ and one at $Y_1$.
+
+At $X_1$ the pentagon's missing wedge has angle
+$2\eta$, with $\tan\eta=1/4$. The adjacent quadrilateral angle $\beta$
+satisfies $\cos^2(2\eta)-\cos^2\beta=27/3179>0$, with both angles
+acute. Thus $\beta>2\eta$ and a mixed hinge forces local overlap.
+At $Y_1$, use planar coordinates centered at the hinge, at a common
+scale for both faces. The fixed quadrilateral is the kite with vertices
+$(0,4\sqrt{43}),(-5,-\sqrt{43}),(0,0),(5,-\sqrt{43})$. Its missing
+wedge has half-angle $\alpha=\arctan(5/\sqrt{43})$, and its outer
+edges intersect the horizontal axis at $\pm w$ with $w=4$. In the
+moving pentagon's coordinates the two incident rays have angles
+$-\pi/2-\eta$ and $-\pi/2+\zeta$, with $\zeta=\pi/4$.
+The rotations that fit this sector into the missing wedge are
+$-\varphi$ with $0<\zeta-\alpha\le\varphi\le\alpha-\eta<2\eta$,
+using $\zeta>\alpha$ and $\alpha<3\eta$. The pentagon edge from
+$(-w,0)$ to $(-w/2,-2w)$ has one endpoint above and one below the
+kite's horizontal axis after rotation. Its intersection with that axis is
+\[
+u=-\frac{4w}{4\cos\varphi+\sin\varphi}\in(-w,0),
+\]
+since $\tan(\varphi/2)<\tan\eta=1/4$.
+This interval of the axis is in the interior of the kite, so the
+edge crossing forces interior overlap. Reflection in the kite's
+symmetry line reduces the reversed orientation to the same rotation test.
+The \supplement{vertex_strengthening}{vertex construction} gives
+the embedding, the placement coordinates, and the full hinge
+calculations. A connected layout would require a mixed hinge, so
+the construction supplies the upper bound.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.88\linewidth]{vertex_smaller_counterexample.pdf}
+\caption{The seven-face obstruction. Each hinge between a light and
+a dark face forces overlap. The diagram labels the base vertices
+$C_0,C_1,C_2$, corresponding to $Z_1,Z_2,Z_3$ in the text.}
+\end{figure}
+
+\paragraph{The lower bound.}
+For six faces, classify the duals by completing the simple
+$3$-connected planar graph on six vertices to a triangulation.
+The maximal types are the octahedron and a twice-stacked tetrahedron.
+Deleting edges subject to $3$-connectivity gives the following
+unfolding cases.
+
+\begin{center}
+\small
+\begin{tabularx}{.91\linewidth}{@{}lp{.24\linewidth}X@{}}
+\toprule
+Vertices & Face sizes & Construction \\
+\midrule
+5 & $3,3,3,3,3,3$ & Triangle strips \\
+6 & $5,3,3,3,3,3$ & One polygon at the end of a strip \\
+6 & $4,4,3,3,3,3$ & Two polygon endpoints \\
+7 & $4,4,4,4,3,3$ & Quadrilateral strips \\
+7 & $5,4,4,3,3,3$ & Strips with a pentagon endpoint \\
+8 & $4,4,4,4,4,4$ & Cube support-pair paths \\
+8 & $5,5,4,4,3,3$ & Twice-truncated tetrahedron paths \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+The \supplement{vertex_minimum_faces}{lower-bound proof} treats
+fewer faces and every case in the table. A strip path assigns each
+internal face distinct entry and exit vertices that can be its unique
+projection extrema. An end face needs only one unique supporting
+vertex. The cube certificates reduce the admissible corner choices
+by cube symmetries. For the twice-truncated tetrahedron the support
+models and path table leave one case, which cannot arise because it
+permits only two global convex-hull vertices. The same lower-bound
+proof handles all polyhedra with at most six vertices. Euler's formula
+then gives $E\ge7+7-2=12$ for an obstruction.
+
+\begin{theorem}\label{thm:components}
+For every integer $k\ge1$, there is an embedded, topologically convex
+polyhedron with $12k$ vertices, $18k$ edges, and $6k+2$ maximal
+planar faces whose minimum number of intact-face vertex unfolding
+components is $k+1$.
+\end{theorem}
+
+The construction chains $k$ copies of the
+\supplement{vertex_ununfoldability}{eight-face vertex obstruction}.
+Truncating the light tips and gluing along matching sections joins
+the solids. Coplanar pieces along the joins form single faces.
+The local cross-color overlaps survive the truncations. Faces in
+distinct dark groups share no original vertex, so the light group
+and each dark group require distinct hinge components. A matching
+placement unfolds the common light group across a straight edge and
+attaches its remaining faces in disjoint intervals. Each dark group
+has a connected placement by symmetry of the original block.
+The \supplement{vertex_strengthening}{chain proof} gives the
+coordinates and both component bounds.

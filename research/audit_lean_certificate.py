@@ -41,7 +41,7 @@ class Parser:
  def all(self):
   a=self.expr();assert self.k==len(self.t),(self.k,self.t[self.k:]);return a
 
-parts=sorted((ROOT/'Ununfoldability/Data').glob('Part*.lean'))
+parts=sorted((ROOT/'Ununfoldability/Edge/Data').glob('Part*.lean'))
 assert len(parts)==19
 cells=[];proofs=0
 for partno,p in enumerate(parts):
@@ -73,8 +73,8 @@ for partno,p in enumerate(parts):
  assert re.findall(r'checked_cons (cell\d+)_checked',m.group(1))==names
  assert m.group(1).count('checked_nil')==1
 assert len(cells)==578==len(D['cells'])
-agg=(ROOT/'Ununfoldability/CertificateData.lean').read_text()
-assert re.findall(r'public import Ununfoldability.Data.Part(\d+)',agg)==[f'{i:02}' for i in range(19)]
+agg=(ROOT/'Ununfoldability/Edge/CertificateData.lean').read_text()
+assert re.findall(r'public import Ununfoldability.Edge.Data.Part(\d+)',agg)==[f'{i:02}' for i in range(19)]
 agglist=re.search(r'def allCells : List ParameterCell :=\s*(.*?)\n\n',agg,re.S).group(1)
 assert re.findall(r'part(\d+)',agglist)==[f'{i:02}' for i in range(19)]
 assert cells[0]['range'][0]==0 and cells[-1]['range'][1]==1
@@ -82,7 +82,7 @@ for i,c in enumerate(cells):
  lo,hi=c['range'];assert lo<hi
  if i:assert lo==cells[i-1]['range'][1]
 
-s=(ROOT/'Ununfoldability/Combinatorics.lean').read_text()
+s=(ROOT/'Ununfoldability/Edge/Combinatorics.lean').read_text()
 table=re.search(r'def treeTable : Fin 45 → Parents :=\s*(.*?)\n\ntheorem treeTable_valid',s,re.S).group(1)
 parents=Parser(table).all();parents=[tuple(map(int,p)) for p in parents]
 assert parents==list(map(tuple,D['parents']))
@@ -98,7 +98,7 @@ def valid(p):
   if f!=0:return False
  return True
 assert set(parents)=={p for p in product(range(5),repeat=4) if valid(p)}
-s=(ROOT/'Ununfoldability/Definitions.lean').read_text()
+s=(ROOT/'Ununfoldability/Edge/Definitions.lean').read_text()
 hbody=re.search(r'def hinge .*? :=\s*(.*?)\ndef lenCoeff',s,re.S).group(1)
 ht={tuple(map(int,(a,b))):tuple(map(int,(x,y,z))) for a,b,x,y,z in re.findall(r'\| (\d), (\d) => \((\d), (\d), (\d)\)',hbody)}
 assert len(ht)==12

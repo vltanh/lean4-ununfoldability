@@ -1,27 +1,16 @@
 # A vertex-ununfoldable polyhedron with twelve vertices and eight faces
 
-**Follow-up:** the [seven-face construction](VERTEX_SEVEN_FACES.md) is
-smaller, and the [minimum-face proof](VERTEX_MINIMUM_FACES.md) shows that
-seven is sharp. This earlier example remains the local building block for
-the [exact component-count family](VERTEX_COMPONENTS.md).
+The construction has **12 vertices, 18 edges, and 8 faces** and admits
+no nonoverlapping vertex unfolding preserving its original faces. It is an
+embedded, star-shaped realization of the incidences of a truncated
+tetrahedron. The solid is the repeated block in the
+[exact component-count family](VERTEX_COMPONENTS.md).
 
-**Pen-and-paper research draft, 9 December 2026. No Lean formalization.**
-
-The construction below has **12 vertices, 18 edges, and 8 faces**, and admits
-no nonoverlapping vertex unfolding preserving its original faces. It is
-embedded, star-shaped, and topologically convex: its incidence structure is
-that of a truncated tetrahedron.
-
-This improves the 20-vertex, 12-face construction of
-[Abel, Demaine, and Demaine (2011)](https://cccg.ca/proceedings/2011/papers/paper85.pdf),
-whose minimality was asked in Section 5 of
-[Akitaya et al. (2022)](https://doi.org/10.1016/j.comgeo.2021.101857).
-It does **not** determine the exact minimum. The four hexagonal faces are
-concave, so the question for convex-faced polyhedra is also left open.
-
-The [complete paper](../paper/vertex_ununfoldability.pdf) includes the
-geometric validity proof, the obstruction below, a continuous family, and
-lower bounds. The proof uses no numerical enumeration or external certificate.
+The [full proof](../paper/vertex_ununfoldability.pdf) gives the embedding,
+all rotation and reflection cases of the obstruction, a continuous family,
+and vertex unfoldings for small incidence types. The
+[seven-face construction](VERTEX_SEVEN_FACES.md) and
+[face lower bound](VERTEX_MINIMUM_FACES.md) give the sharp face minimum.
 
 ## 1. Explicit coordinates
 
@@ -283,7 +272,7 @@ light–dark contact forces overlap. A nonoverlapping unfolding would have no
 connection between the two color groups, contradicting connectedness.
 This proves vertex-ununfoldability.
 
-## 7. A family and the remaining minimum-size gap
+## 7. A continuous family and small unfoldable types
 
 The integer example is the \(L=18\) member, scaled by \(8/3\), of the
 continuous family in the [geometry note](VERTEX_GEOMETRY.md).
@@ -298,30 +287,7 @@ Two positive theorems give lower bounds:
    first theorem is a triangular prism, handled by an explicit strip
    construction that also covers nonconvex realizations.
 
-Writing \(V_{\min},E_{\min},F_{\min}\) for the separate minimum counts among
-vertex-ununfoldable topologically convex polyhedra gives
-
-\[
-\boxed{
-7\le V_{\min}\le12,\qquad
-11\le E_{\min}\le18,\qquad
-6\le F_{\min}\le8.
-}
-\]
-
-These are separate extremal quantities; their minimizers need not coincide.
-Six- and seven-face counterexamples remain possible. No minimality assertion
-is made for the present twelve-vertex, eight-face construction.
-
-## Claim and verification status
-
-The full proof is algebraic and geometric, with both reflection choices and
-all continuous rotation intervals treated explicitly. Independent agent
-reviews checked the face geometry, planar obstruction, and positive results.
-An optional exact-integer script checks the face coordinates and incidences;
-it is not a premise of the proof.
-
-A targeted search found the 20-vertex, 12-face construction still recorded
-in the 2022 paper and no earlier copy of the present smaller construction.
-Priority has not been established by external expert review. There is no
-Lean code or formal verification for this new vertex result.
+The sharp face bound and the remaining vertex and edge ranges are stated
+in the [minimum-face proof](VERTEX_MINIMUM_FACES.md). An
+[exact-arithmetic script](../research/vertex_geometry_check.py) checks the
+coordinate and incidence identities for the repeated block.

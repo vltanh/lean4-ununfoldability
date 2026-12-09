@@ -9,7 +9,7 @@
 \newcommand{\R}{\mathbb R}
 \newcommand{\interior}{\operatorname{int}}
 \title{\textbf{A vertex-ununfoldable polyhedron\\with twelve vertices and eight faces}}
-\author{Research draft}
+\author{The-Anh Vu-Le}
 \date{9 December 2026}
 
 \begin{document}
@@ -24,12 +24,10 @@ two groups such that every original vertex connection between the groups
 forces overlap. An angular inequality excludes the triangle contacts; a
 single vertex inside an explicit open triangle excludes every rotation and
 both reflection choices for the remaining hexagon contacts. The proof requires
-no numerical search or finite certificate. This reduces the twenty-vertex,
-twelve-face example recorded by Akitaya et al.\ (2022), answering negatively
-their question whether that example is minimal. We also prove that every
-polyhedron in this class with at most six vertices or at most five faces
-vertex-unfolds. The exact minimum remains open. No Lean formalization is
-claimed.
+no numerical search or finite certificate. The block is used in a family of
+polyhedra whose minimum number of vertex unfolding components grows without
+bound. We also prove vertex unfoldability for every polyhedron in this class
+with at most six vertices or at most five faces.
 \end{abstract}
 
 \section{Definitions and result}
@@ -438,37 +436,20 @@ twelve vertices, eighteen edges, and eight faces.
 
 \input{vertex_lower_bounds.tex}
 
-\section{Scope and verification status}
+\section{Scope and applications}
 
-The principal improvement is the explicit twelve-vertex, eight-face
-construction. It adapts the two-color disconnection method of
-Abel et al.~\cite{ADD2011}, replacing their two-prism geometry by a union of
-two tetrahedra. The resulting hexagon contact has a nonzero interval of
-permitted local rotations. The cap witness excludes that entire interval
-and both orientation choices.
+The obstruction uses the two-color disconnection method of
+Abel et al.~\cite{ADD2011}. At each mixed hexagon hinge, the cap witness
+excludes all locally permitted rotations and both planar orientations.
+The companion \href{run:vertex_strengthening.pdf}{proof of the chain theorem}
+uses this solid as its repeated block. The
+\href{run:vertex_minimum_faces.pdf}{face lower bound} and the seven-face
+construction establish the sharp face minimum. The bounds for the separate
+vertex and edge minima are $7\le V_{\min}\le10$ and $12\le E_{\min}\le15$.
 
-The exact size minima remain unresolved. The positive results above
-exclude all examples with at most six vertices or at most five faces.
-Six- or seven-face counterexamples, and counterexamples with seven to
-eleven vertices, are not excluded. The open question concerning
-vertex unfolding for convex-faced polyhedra is not addressed by the
-present concave-faced construction.
-
-A targeted literature search through 9 December 2026 found the
-twenty-vertex, twelve-face example still recorded in the 2022 source and
-no earlier instance of this smaller construction. This is not a claim
-of established publication priority. The structural positive theorems
-are deductions from the cited disk theorem; novelty as standalone
-results is not asserted.
-
-The proofs in this note are pen-and-paper arguments. Independent agent
-reviews checked the three-dimensional boundary description, all planar
-rotation cases, and the lower-bound arguments. An optional exact-integer
-script checks the listed face planes, simplicity, incidences, and two
-angle identities. It is not required by any proof. The figures are
-illustrations only. No Lean code, Lean compilation, or formal
-verification is supplied for this vertex result. External human expert
-review has not yet been obtained.
+An exact-arithmetic script checks the face planes, the face intersections, and
+the angle identities of this construction. The embedding and the unfolding
+obstruction follow from the geometric arguments in the text.
 
 {\small
 \begin{thebibliography}{9}

@@ -1,0 +1,48 @@
+\section{Unfoldings and convexity}
+
+An edge unfolding of a polyhedral surface places isometric copies of
+its original faces in the plane with pairwise disjoint interiors, all
+connected through uncut original edges. A vertex unfolding may also
+retain point hinges at copies of original vertices. The connections at
+each vertex respect the cyclic order there and do not cross. An
+accidental planar contact between unrelated points does not supply a
+hinge. Throughout, faces are intact simple polygonal disks, and two
+closed faces meet in an original edge, in an original vertex, or in
+the empty set.
+
+An embedded polyhedral sphere is \emph{topologically convex} if its
+face, edge, and vertex incidences admit a convex realization. A
+\emph{convex-faced} surface additionally has convex original polygons.
+A \emph{geometrically convex} surface is the boundary of a convex
+solid. Geometric convexity implies convexity of the faces.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.22\linewidth}XX@{}}
+\toprule
+Class & Edge unfolding & Vertex unfolding \\
+\midrule
+Topologically convex, allowing concave faces &
+A pyramid attains the sharp size minima (\S\ref{sec:edge}). &
+The sharp face minimum is seven. The component count is unbounded
+(\S\ref{sec:vertex}). \\
+Convex-faced &
+Spiked tetrahedra obstruct edge unfolding \cite{bern}. &
+Triangular faces suffice for vertex unfolding \cite{simplicial}.
+The intact convex polygon case is open \cite{topp}. \\
+Geometrically convex &
+Barish gives a triangulated counterexample to D\"urer's conjecture
+\cite{barish}. &
+The simplicial theorem applies to Barish's example. The intact polygonal
+facet case is open \cite{topp}. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Akitaya et al.\ \cite[\S4, Conjecture 9]{akitaya} proposed that a
+polyhedron in the topologically convex class with fewer than six
+vertices or fewer than six faces always admits an edge unfolding. The
+pyramid in Section~\ref{sec:edge} is a counterexample. Abel, Demaine, and
+Demaine gave a topologically convex vertex obstruction with twenty
+vertices and twelve faces \cite{abel}. Akitaya et al.\ \cite[\S5]{akitaya}
+ask how small a vertex obstruction can be.

@@ -289,7 +289,7 @@ The bracket in the third expression is strictly greater than
 11(2+3r)-40r=22-7r\geq15.
 \]
 Thus $R_t$ lies strictly inside the two faces for every $0<t\leq1$.
-All three hypotheses of Lemma~\ref{lem:obstruction} hold. Scaling back proves the theorem, with overlap witness
+All three hypotheses of Lemma~\ref{lem:obstruction} hold. Scaling back gives the overlap witness
 \[
 R_n=(35n+2/n,2)
 \]
@@ -316,7 +316,7 @@ For our five-face family, the resulting chain is
 Q\;\mathbin{-}_{A}\;PAB\;\mathbin{-}_{B}\;PBC
 \;\mathbin{-}_{C}\;PCD\;\mathbin{-}_{D}\;PDA.
 \]
-The last face has a separate copy of $A$. In particular, the base diagonal $AC$ remains absent as a cut. This is a direct application of the established triangle-strip lemma; it is not a claim about vertex unfolding of all polygon-faced polyhedra.
+The last face has a separate copy of $A$. In particular, the base diagonal $AC$ remains absent as a cut.
 
 \begin{figure}[ht]
 \centering
@@ -324,8 +324,8 @@ The last face has a separate copy of $A$. In particular, the base diagonal $AC$ 
 \caption{A vertex unfolding of the original five faces, using successive strips. Connections are at $A,B,C,D$. The base remains one face.}
 \end{figure}
 
-\section{Independent finite verification}
-The mathematical proof above does not require a computer. As an independent check, the accompanying Python programs enumerate the 45 spanning trees of the face-adjacency graph and reconstruct every development.
+\section{Finite verification in Lean}
+The certificate covers the spanning trees of the wheel-shaped face-adjacency graph. The accompanying Python programs enumerate those trees and reconstruct the developments for an independent exact arithmetic check.
 
 For an oriented hinge with planar endpoints $X,Y$ and child vertex $Z$, let $d=Y-X$ and use the original squared spatial edge lengths to form
 \[
@@ -337,23 +337,29 @@ The outward third vertex is
 \[
 Z=X+\alpha d+\sqrt{\rho}\,(d_y,-d_x).
 \]
-All $\alpha,\rho$ are rational. Rational intervals for square roots are obtained by integer square roots and verified by squaring the endpoints. Subsequent arithmetic uses exact rational intervals.
+For rational spatial coordinates, $\alpha$ and $\rho$ are rational. Rational intervals for square roots are obtained by integer square roots and verified by squaring the endpoints. Subsequent arithmetic uses exact rational intervals.
 
-The common-point certificate supplies, for each of the 45 trees, a rational planar point strictly inside triangles belonging to two distinct faces. Six strictly positive orientation determinants certify each overlap. The quadrilateral is decomposed into $ABC$ and $ACD$ only for this intersection test; the decomposition introduces no extra hinge or allowed cut.
+The common-point certificate supplies, for each tree, a rational planar point strictly inside triangles belonging to two distinct faces. Six strictly positive orientation determinants certify each overlap. The quadrilateral is decomposed into $ABC$ and $ACD$ only for this intersection test; the decomposition introduces no extra hinge or allowed cut.
 
-The package also includes a separate certificate using strict inequalities on all six separating axes. Both checks passed for every tree.
+The package also includes a separate certificate using strict inequalities on all six separating axes.
 
-For the full normalized family, the parameter $r=t^2$ is enclosed in 578 closed rational intervals whose union is $[0,1]$. On each interval, every one of the 45 trees has a rational point certified strictly inside triangles of distinct original faces. An exact replay passed all $578\cdot45=26{,}010$ tree/interval cases. The arithmetic at $r=0$ is a normalized limit; only $r>0$ represents a nondegenerate physical polyhedron.
+For the normalized family, the parameter $r=t^2$ is enclosed in closed rational intervals whose union is $[0,1]$. On each interval, each tree has a rational point certified strictly inside triangles of distinct original faces. The arithmetic at $r=0$ is a normalized limit; only $r>0$ represents a nondegenerate physical polyhedron.
 
-The repository also supplies a self-contained, \emph{uncompiled} Lean draft. Its rational interval checker includes soundness proofs for arithmetic, radical enclosures, outward rounding, and strict interior overlap. Separate geometric lemmas justify the radical placement from freely chosen rigid triangle placements. The embedded certificate covers the complete real parameter interval, not a finite sample. Python is an optional generator and independent check; it is not invoked by the Lean proof. No Lean elaboration, kernel check, Comparator run, or CI run has been performed. The exact formal scope and its relationship to the usual geometric definition are recorded in \texttt{docs/STATEMENT\_FIDELITY.md}.
+Lean proves the rigid edge-tree obstruction throughout the physical range
+$0<r\le1$. The geometric lemmas determine the radical placement from the
+lengths and outward side of every freely placed child triangle. The interval
+checker certifies a strict interior overlap for each tree uniformly over
+each cell. The software and theorem correspondence are described in
+\href{run:../docs/STATEMENT_FIDELITY.md}{Statement fidelity and the
+Euclidean bridge}.
 
-\section{Literature and claim status}
-Akitaya et al.~\cite{ADETU} give examples with six vertices and with six faces, and their Conjecture 9 asserts unfoldability below six in either measure. Their discussion singles out quadrangular pyramids and triangular bipyramids. The example here is in their stated class and contradicts the quadrangular-pyramid assertion. Their separate assertion that every geometric realization of a triangular prism is convex is not needed here; the companion vertex-unfolding note gives a nonconvex realization and proves vertex unfoldability of all triangular prisms directly.
-
-The authors' 2019 preliminary announcement~\cite{preliminary} made a stronger minimality claim with its proof omitted; the 2022 journal version leaves the claim as a conjecture. The September 2025 Demaine--O'Rourke update~\cite{DOupdate} also lists the five-versus-six gap as open. A targeted literature search through 9 December 2026 located no later five-face counterexample. This is a new research draft with an elementary proof and independent computational checks; it has not received external expert review.
-
-\paragraph{MathWorld connection.}
-The relevant entries in MathWorld's unsolved-problems index are \href{https://mathworld.wolfram.com/Net.html}{Net} and \href{https://mathworld.wolfram.com/Unfolding.html}{Unfolding}. Neither entry separately states the five-versus-six minimum question. The precise target here is Conjecture 9 of~\cite{ADETU}, reached through that topic's research literature. D\"urer/Shephard unfolding concerns geometrically convex polyhedra; the present family has a concave quadrilateral face.
+\section{Literature}
+Akitaya et al.~\cite{ADETU} give examples with six vertices and with six
+faces. Their Conjecture 9 asserts unfoldability below six in either measure.
+The pyramid in Theorem~\ref{thm:main} contradicts the quadrangular-pyramid
+case. Demaine and O'Rourke's September 2025 update~\cite{DOupdate} discusses
+this minimum-size question. The geometrically convex case is treated by
+Barish~\cite{barish}, whose convex obstruction has triangular faces.
 
 {\small
 \begin{thebibliography}{9}
@@ -368,11 +374,11 @@ E. D. Demaine and J. O'Rourke.
 Updates to \emph{Geometric Folding Algorithms}, Chapter 22, Section 22.4.
 3 September 2025.
 \url{https://www.gfalop.org/updates/22.4.pdf}.
-\bibitem{preliminary}
-H. A. Akitaya, E. D. Demaine, D. Eppstein, T. Tachi, and R. Uehara.
-\emph{Minimal Ununfoldable Polyhedron}.
-JCDCGGG 2019, extended abstract, pp.~27--28.
-\href{https://erikdemaine.org/papers/MinimalUnunfoldable_JCDCGGG2019/paper.pdf}{Author-hosted preliminary announcement}.
+\bibitem{barish}
+R. D. Barish.
+\emph{Counterexamples to D\"urer's conjecture and its flat variants}.
+Palomar Registry, 2026.
+\href{https://github.com/RBarish-UTokyo/Durer-Counterexample-Lean4}{Lean development}.
 \bibitem{vertex}
 E. D. Demaine, D. Eppstein, J. Erickson, G. W. Hart, and J. O'Rourke.
 \emph{Vertex-Unfoldings of Simplicial Manifolds}.

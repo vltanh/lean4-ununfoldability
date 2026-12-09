@@ -1,0 +1,96 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "A five-face polyhedron with no edge unfolding"
+  description: >-
+    A concave quadrangular pyramid with integer coordinates has no
+    nonoverlapping rigid edge-tree placement with its original faces intact.
+    The obstruction holds for all real parameters 0 < r ≤ 1 under the
+    transverse scaling (x, y, z) ↦ (x, √r y, √r z).
+  authors: ["The-Anh Vu-Le"]
+  responsible_maintainers: ["The-Anh Vu-Le"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.MG", "cs.CG"]
+  msc2020: ["52B10", "52B70"]
+
+sources:
+  - title: "A five-face polyhedron with no edge unfolding"
+    type: "paper"
+    location: "paper/pyramid.tex, the explicit integer example and the longitudinal family"
+    relationship: "formalizes"
+    note: >-
+      The selected statements are the edge obstruction in the explicit
+      rigid tree model and its normalized real family.
+  - title: "Ununfoldable polyhedra with 6 vertices or 6 faces"
+    authors: ["Hugo A. Akitaya", "Erik D. Demaine", "David Eppstein", "Tomohiro Tachi", "Ryuhei Uehara"]
+    id: "doi:10.1016/j.comgeo.2021.101857"
+    type: "paper"
+    location: "Computational Geometry 103 (2022), 101857, Conjecture 9"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Conjecture 9 poses the edge minimum-size question for topologically
+      convex polyhedra. The quadrangular pyramid addresses its five-face
+      and five-vertex case.
+
+related_formalizations:
+  - id: "https://github.com/RBarish-UTokyo/Durer-Counterexample-Lean4"
+    relationship: "independent"
+    note: >-
+      Barish formalizes edge ununfoldability for geometrically convex
+      triangulated polyhedra. The present construction gives a different
+      obstruction with a concave quadrilateral as an original face.
+
+status:
+  scope: >-
+    The selected statements quantify over real rigid planar face placements
+    with an intact concave base and prescribed tree hinges. Embeddedness,
+    reduction from a conventional edge unfolding to the explicit model,
+    size minimality, perturbation stability, and vertex unfolding are
+    mathematical results in the manuscript and its supplements.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      tool_setup: >-
+        User-directed geometry, exact arithmetic replays, proof development
+        in Lean and Mathlib, and statement and axiom checks.
+      cost:
+        spend_usd: "not tracked"
+  notes: "The research, implementation and verification record is in docs/CREDITS.md."
+
+fidelity:
+  divergences: >-
+    The manuscript uses forced cuts and a moving overlap point. The Lean
+    proof enumerates dual trees and checks exact rational overlap certificates
+    over a closed cover of the parameter interval. The geometric bridge
+    identifies freely chosen rigid placements with the canonical
+    developments. See docs/STATEMENT_FIDELITY.md.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Geometry and certificate checks are described in docs/VERIFICATION.md.
+    The scope is the explicit rigid edge-tree model.
+
+alignment:
+  namespace: "UnunfoldabilityChallenge"
+  statements:
+    - source: "Integer-coordinate pyramid, paper/pyramid.tex"
+      lean: "UnunfoldabilityChallenge.edgeCounterexample"
+      module: "Palomar.Solution"
+      status: "proved"
+      note: "The rigid edge tree predicate uses the five intact original faces at r = 1."
+    - source: "Longitudinal family, paper/pyramid.tex"
+      lean: "UnunfoldabilityChallenge.family_edgeCounterexample"
+      module: "Palomar.Solution"
+      status: "proved"
+      note: "After uniform rescaling of the stretched solid, r = 1/n² for n ≥ 1."
+
+acknowledgements: "Lean, Mathlib, and the polyhedral unfolding literature cited in the manuscript."

@@ -1,0 +1,101 @@
+\section{Edge unfolding of the pyramid}\label{sec:edge}
+
+\begin{theorem}\label{thm:edge}
+For each real $n\ge1$, the pyramid with vertices
+\[
+\begin{aligned}
+A&=(0,0,0),& B&=(35n,0,0),& C&=(29n,1,0),\\
+D&=(100n,7,0),& P&=(37n,1,3)
+\end{aligned}
+\]
+and original faces $ABCD,PAB,PBC,PCD,PDA$ is embedded and topologically
+convex, and has no edge unfolding.
+\end{theorem}
+
+The point $C$ has strictly positive barycentric coordinates
+$(107,103,35)/245$ in $ABD$, so $Q=ABCD$ is a simple quadrilateral
+with a reflex corner at $C$. Slices parallel to the base are
+homothetic copies of $Q$ as the height runs from zero to the apex.
+The cross sections give embeddedness and the incidence structure is
+that of a quadrangular pyramid.
+
+\paragraph{Forced cuts.}
+Write $\theta$ for the smaller angle between $CB$ and $CD$. If each
+of $\ang BCP$ and $\ang PCD$ exceeds $\theta$, keeping either $BC$
+or $CD$ joins two face sectors at $C$ of total angle greater than
+$2\pi$. These edges must be cut. If
+\[
+\ang BPC+\ang CPD+\ang DPA>2\pi,
+\]
+the full side fan at $P$ also exceeds a full turn, and at least two
+apex edges must be cut. With five faces, connectivity requires at
+least four of the eight hinges, so $AB$ and $AD$ must remain. Keeping
+$PA$ would make a cycle with $AB$ and $AD$, leaving too few hinges to
+connect the other faces. Thus the retained apex edges are two of
+$PB,PC,PD$. Keeping $PC$ and $PD$ joins the overlapping three-face
+fan at $P$. Any alternative keeps $PB$ and contains the development
+across $AB$ and then $PB$.
+
+\paragraph{Angle and overlap tests.}
+Scale the stretched solid by $1/n$, put $t=1/n$ and $r=t^2$, and
+write $s=\sqrt{10}$, $q=\sqrt{388+9r}$ and $L=4+10r$. Dot and
+cross products give the acute-angle inequalities
+\[
+\tan\theta=\frac{107t}{426-6r}<\frac t3,\qquad
+\tan\ang BCP=\frac{tq}{48}>\frac t3,\qquad
+\tan\ang PCD=\frac{t\sqrt{47673+324r}}{568}>\frac t3 .
+\]
+At the apex put $\beta=\ang BPC$, $u=\pi-\ang CPD$, and
+$v=\pi-\ang DPA$. They are acute and
+$\tan\beta>3t/4$, $\tan u<t/2$, $\tan v<t/6$. Since
+$\tan u\tan v<1$, the sum $u+v$ is acute, with
+$\tan(u+v)<8t/11<\tan\beta$. This gives the fan inequality.
+
+Fix $Q$ in its original plane. The outward development across $AB$
+and $PB$ puts the apex at $P'=(37,-st)$ and the copy of $C$ at
+\[
+ C'=\left(35+\frac{2(r-12)+srq}{L},
+                   \frac{t[s(12-r)+2q]}{L}\right).
+\]
+The point $R_t=(35+2r,2t)$ has positive side determinants
+$t(23-2r)$, $t(35-12r)$, and $t(45+14r)$ in $ACD$. For $BP'C'$ its
+first determinant is $2t(2+sr)$. The other two, after removing the
+positive factors $t/L$ and $2t/L$, respectively, are
+\[
+\begin{aligned}
+q(4+(6+2s)r)-2(16+9r)(2+sr)&>4+8(1-r)(9r+1),\\
+(12-r)(2+sr)-r(s-2)q&>22-7r.
+\end{aligned}
+\]
+These follow from $3<s<4$ and $19<q<20$. Thus $R_t$ lies in
+the strict interior of both the base and the developed triangle.
+The diagonal $AC$ belongs only to this interior test. At $n=1$ the
+overlap point is $(37,2)$. The
+\supplement{pyramid}{pyramid proof} gives the detailed angle and
+determinant computations.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{five_face_proof_diagram.pdf}
+\caption{The overlap in the forced partial development and the
+three-face fan that exceeds a full turn at the apex.}
+\end{figure}
+
+\begin{corollary}
+The minimum vertex, edge, and face counts of an edge-ununfoldable
+topologically convex polyhedron are $5$, $8$, and $5$, respectively.
+\end{corollary}
+\begin{proof}
+A topologically convex polyhedron with at most four faces or vertices
+is a tetrahedron, by Euler's formula and minimum vertex degree three.
+Fixing one tetrahedral face and opening each of the other three
+outwards across its base edge gives a net. At each base vertex the
+sum of the three incident face angles is strictly less than $2\pi$,
+by the spherical triangle inequality, so the two attached triangles
+have disjoint sectors. Thus $V,F\ge5$ for an obstruction, and
+$E=V+F-2\ge8$. Theorem~\ref{thm:edge} attains all three bounds.
+\end{proof}
+
+The strict inequalities in the forced-cut argument and the open
+interior witness persist under small perturbations within the space
+of simple planar bases and off-plane apices.
