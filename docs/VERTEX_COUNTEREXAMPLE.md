@@ -1,5 +1,10 @@
 # A vertex-ununfoldable polyhedron with twelve vertices and eight faces
 
+**Follow-up:** the [seven-face construction](VERTEX_SEVEN_FACES.md) is
+smaller, and the [minimum-face proof](VERTEX_MINIMUM_FACES.md) shows that
+seven is sharp. This earlier example remains the local building block for
+the [exact component-count family](VERTEX_COMPONENTS.md).
+
 **Pen-and-paper research draft, 9 December 2026. No Lean formalization.**
 
 The construction below has **12 vertices, 18 edges, and 8 faces**, and admits

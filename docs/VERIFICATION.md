@@ -3,7 +3,56 @@
 Prepared 9 December 2026. **No Lean, Lake, CI, Comparator, or independent-kernel
 execution was performed.** The user explicitly requested an uncompiled draft.
 
-## Mathematical checks performed
+## Vertex strengthening: hand-proof checks
+
+The vertex work is pen-and-paper only. Its definitions quantify over all
+rigid planar placements of intact original faces, including arbitrary hinge
+rotations and both orientation choices. No vertex theorem is claimed as a
+Lean declaration.
+
+The ten-vertex, seven-face coordinates were checked with exact integer and
+rational arithmetic. The seven supporting planes, edge incidences, degree
+three at every vertex, and the strict hinge inequalities pass
+`python research/vertex_smaller_integer_check.py`. Separate geometric
+reviews checked the union-of-tetrahedra boundary description, embeddedness,
+star-shapedness, all pairwise face intersections, and the interior edge
+crossing for every locally permissible rotation. The continuous parameter
+family is proved by displayed strict algebraic inequalities.
+
+For the six-face lower bound, the complete dual-graph classification and
+all geometric cases are printed in `paper/vertex_minimum_faces.pdf`.
+The two seven-vertex cases and the cube were independently reviewed.
+The cube audit regenerated all 3,000 permitted exceptional-corner assignments,
+the 48 combinatorial symmetries, all 79 orbit representatives, and the
+Burnside counts. Every printed path has the correct incidences, distinct
+hinges, and admissible supporting pairs. The standard-library replay
+`python research/vertex_lower_hand_tables_check.py` also checks the printed
+small-case paths directly.
+
+The final twice-truncated-tetrahedron case received an independent geometric
+and table audit. All fifteen pentagon support models, fourteen named model
+sets, nine quadrilateral symmetry orbits, thirty-two paths, and 135 decision
+cells were reconstructed from the printed document and passed. The sole
+uncovered model assignment has actual triangular hulls and leaves only two
+possible global convex-hull vertices, so it is impossible. The reproducible
+standard-library check is `python research/vertex_double_truncation_check.py`.
+Two separate reviews also verified the exhaustive seven-type classification.
+Together these arguments establish the draft's sharp face conclusion
+\(F_{\min}=7\), while leaving the separate vertex and edge minima open.
+
+The all-\(k\) component theorem in `docs/VERTEX_COMPONENTS.md` received a
+separate mathematical audit. This covered the chain's embedded sphere
+topology, merging of coplanar faces, the exact counts, survival of every
+original mixed-hinge obstruction, and the explicit layouts attaining
+exactly \(k+1\) components. The proof does not infer star-shapedness for
+the assembled chain.
+
+The computational checks audit the displayed arguments; they are not
+premises of the hand proof. Coordinated-agent review is not independent
+human peer review. The earlier edge Lean sources and Palomar declarations
+remain separate from this vertex work.
+
+## Earlier edge result: mathematical checks performed
 
 The hand proof was independently reviewed by coordinated agents, including its
 forced-cut reduction, strict angular comparisons, rational overlap witness,

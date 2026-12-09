@@ -6,12 +6,13 @@ polyhedra, allowing concave original faces:
 | Result | Vertices | Edges | Faces | Proof status |
 | --- | ---: | ---: | ---: | --- |
 | No edge unfolding | **5** | **8** | **5** | Hand proof and uncompiled Lean draft; sharp size minima |
-| No vertex unfolding | **12** | **18** | **8** | Hand proof; exact size minima remain open; no Lean |
+| No vertex unfolding | **10** | **15** | **7** | Hand proof; **sharp face minimum**; vertex and edge minima open; no Lean |
 
 The edge construction addresses Conjecture 9 of
 [Akitaya et al. (2022)](https://doi.org/10.1016/j.comgeo.2021.101857).
-The vertex construction improves the 20-vertex, 12-face example whose
-minimality is asked in Section 5 of that paper.
+The vertex result answers the face-minimum question in Section 5 of that
+paper: **seven faces are necessary and sufficient**. The published example
+recorded there has 20 vertices and 12 faces.
 
 **Lean status for the edge result: uncompiled draft.** The proof scripts contain no admissions in
 the Solution or its dependencies. Lean, Lake, CI, Comparator, and independent
@@ -19,51 +20,69 @@ kernels have not been run. This is a package prepared for Palomar review, not
 a verified or registered Palomar result. The new vertex result is entirely
 pen-and-paper and is not part of the selected Lean declarations.
 
-## Twelve vertices and eight faces: no vertex unfolding
+## Seven faces: the sharp vertex-ununfoldability minimum
 
-For signs \(\sigma,\tau\in\{-1,+1\}\), take
-
-\[
-G_\tau=(0,48\tau,8),\quad K_\sigma=(48\sigma,0,-8),\quad
-A_{\sigma\tau}=(3\sigma,5\tau,2),\quad
-E_{\sigma\tau}=(5\sigma,3\tau,-2).
-\]
-
-The [vertex paper](paper/vertex_ununfoldability.pdf) and
-[complete proof note](docs/VERTEX_COUNTEREXAMPLE.md) give the face cycles.
-The solid is the union of two convex tetrahedra. Its boundary is an embedded,
-star-shaped sphere with four concave hexagons and four triangles, having the
-incidence structure of a truncated tetrahedron.
-
-![The twelve-vertex, eight-face construction.](diagrams/vertex_counterexample.png)
-
-The right panel clips the central region; viewing-boundary segments are not
-additional polyhedron edges.
-
-The eight faces split into two nonempty groups. Every original connection
-between the groups forces overlap: a local angle sum excludes each
-hexagon–triangle contact, while an exact interior-point argument excludes
-every rotation and both reflection choices for each hexagon–hexagon contact.
-A connected vertex unfolding is therefore impossible. The same proof works
-for a continuous family with twelve vertices and eight faces.
-
-The result improves the construction of
-[Abel, Demaine, and Demaine (2011)](https://cccg.ca/proceedings/2011/papers/paper85.pdf).
-It does not settle the question for convex-faced polyhedra.
-
-The paper also proves that every sphere with at most two nontriangular faces
-vertex-unfolds, and handles every geometric triangular prism directly.
-Consequently the separate minimum counts satisfy
+Let \(e_1,e_2,e_3\) be the coordinate unit vectors. The ten vertices are
 
 \[
-7\le V_{\min}\le12,\qquad
-11\le E_{\min}\le18,\qquad
-6\le F_{\min}\le8.
+P=(10,10,10),\qquad
+X_i=5e_i-5(1,1,1),\qquad
+Y_i=-2e_i,\qquad C_i=-11e_i.
 \]
 
-Six- and seven-face counterexamples remain possible. The proof is elementary
-geometry and algebra; its optional coordinate-check script and figures are
-not premises of the argument. **No Lean was written or run for this result.**
+The [construction paper](paper/vertex_strengthening.pdf) gives all seven
+face cycles and a complete geometric proof. The solid is the union of two
+convex tetrahedra. Its boundary is an embedded, star-shaped sphere with
+three concave quadrilaterals, three concave pentagons, and one triangle.
+Its incidence structure is that of a cube with one vertex truncated.
+
+![The ten-vertex, seven-face construction.](diagrams/vertex_smaller_counterexample.png)
+
+Color the quadrilaterals light and the other four faces dark. An exact
+angle comparison excludes each light–dark hinge at an \(X_i\). At each
+\(Y_i\), every remaining rotation forces an actual pentagon edge to cross
+the strict interior of the quadrilateral. Reflection symmetry covers the
+other orientation. Hence no original connection between the two groups
+can survive without overlap. The proof also gives a continuous family.
+
+For the matching lower bound, the [minimum-face paper](paper/vertex_minimum_faces.pdf)
+classifies all seven six-face incidence types and constructs a vertex
+unfolding for every geometric realization, including concave faces and
+flat corners. Complete supporting-pair tables and strip paths are printed
+in the proof. They are finite hand-checkable certificates; no search
+program or unprinted computation is a proof premise.
+
+Together with the smaller positive cases, this gives
+
+\[
+\boxed{F_{\min}=7},\qquad
+\boxed{7\le V_{\min}\le10},\qquad
+\boxed{12\le E_{\min}\le15}.
+\]
+
+These are separate minima over embedded, topologically convex polyhedra
+with their original faces intact. Exact vertex and edge minima remain
+open. The examples have concave faces and do not address the convex-faced
+vertex-unfolding question. **No Lean was written or run for these results.**
+
+## An exact, unbounded number of unfolding pieces
+
+Let \(\nu(S)\) count the fewest connected components of a nonoverlapping
+placement joined only through retained original hinges. For every integer
+\(k\ge1\), the paper constructs a polyhedron \(S_k\) satisfying
+
+\[
+\boxed{V(S_k)=12k,\quad E(S_k)=18k,\quad F(S_k)=6k+2,\quad
+\nu(S_k)=k+1.}
+\]
+
+The proof gives both a lower bound and explicit layouts attaining it.
+Every vertex has degree three, and coplanar pieces are merged into maximal
+faces before counting. Thus the required number of pieces is unbounded
+and grows linearly with the face count in this family. The
+[component proof](docs/VERTEX_COMPONENTS.md) uses the earlier
+[twelve-vertex, eight-face example](paper/vertex_ununfoldability.pdf) as a
+local building block; that example and its complete proof remain available.
 
 ## Five faces: no edge unfolding
 
@@ -161,7 +180,11 @@ additional Lean theorems.
 
 | Location | Contents |
 | --- | --- |
-| [paper/vertex_ununfoldability.pdf](paper/vertex_ununfoldability.pdf), [LaTeX](paper/vertex_ununfoldability.tex) | Twelve-vertex/eight-face counterexample, complete hand proof, family, and lower bounds |
+| [paper/vertex_strengthening.pdf](paper/vertex_strengthening.pdf), [LaTeX](paper/vertex_strengthening.tex), [Markdown](paper/vertex_strengthening.md) | Ten-vertex/seven-face example, continuous family, and exact unbounded component count |
+| [paper/vertex_minimum_faces.pdf](paper/vertex_minimum_faces.pdf), [LaTeX](paper/vertex_minimum_faces.tex), [Markdown](paper/vertex_minimum_faces.md) | Sharp seven-face minimum: complete classification, geometric lemmas, and printed strip certificates |
+| [docs/VERTEX_MINIMUM_FACES.md](docs/VERTEX_MINIMUM_FACES.md) | Lower-bound overview and links to every case proof |
+| [docs/VERTEX_COMPONENTS.md](docs/VERTEX_COMPONENTS.md) | Exact all-\(k\) component theorem and matching layouts |
+| [paper/vertex_ununfoldability.pdf](paper/vertex_ununfoldability.pdf), [LaTeX](paper/vertex_ununfoldability.tex) | Earlier twelve-vertex/eight-face construction, retained as the component-family building block |
 | [docs/VERTEX_COUNTEREXAMPLE.md](docs/VERTEX_COUNTEREXAMPLE.md) | Main vertex obstruction, with links to geometry and positive-theorem notes |
 | [paper/pyramid.pdf](paper/pyramid.pdf), [LaTeX](paper/pyramid.tex) | Hand proof, unbounded family, sharp minima, vertex construction, literature |
 | [Challenge.lean](Challenge.lean), [Solution.lean](Solution.lean) | Independent statement and proof entry points |
@@ -182,6 +205,17 @@ python research/generate_family_certificate.py --verify
 ```
 
 This replay passed all 26,010 cases. It does not substitute for compiling Lean.
+
+Optional checks of the new vertex coordinates and the printed finite tables
+use only Python's standard library:
+
+```sh
+python research/vertex_smaller_integer_check.py
+python research/vertex_lower_hand_tables_check.py
+python research/vertex_double_truncation_check.py
+```
+
+These are independent audits of the written hand proof, not proof dependencies.
 
 ## Literature scope
 

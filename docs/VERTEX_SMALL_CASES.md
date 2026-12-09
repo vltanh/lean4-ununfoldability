@@ -200,8 +200,8 @@ used above instead of a convexity shortcut.
 
 ## Scope
 
-The lower bounds do not establish the sharp minimum. In particular they
-leave six-face and seven-face examples, and examples with seven or more
-vertices, to be investigated. The new ingredients here are presented as
-mathematical deductions; their novelty as standalone positive theorems has
-not been established by a comprehensive literature audit.
+These initial lower bounds are strengthened in the
+[complete six-face analysis](VERTEX_MINIMUM_FACES.md), which proves that
+seven faces are necessary and sufficient. The separate minimum vertex
+count remains between seven and ten. The positive constructions here are
+mathematical deductions; their novelty as standalone theorems is not claimed.
