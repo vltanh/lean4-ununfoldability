@@ -1,7 +1,7 @@
 module
 
-public import Ununfoldability.Edge.CertificateData
-public import Ununfoldability.Edge.Bridge
+public import Ununfoldability.Edge.Data
+public import Ununfoldability.Edge.RigidPlacement.Bridge
 
 @[expose] public section
 

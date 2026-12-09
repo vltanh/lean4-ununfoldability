@@ -1,41 +1,71 @@
 # Edge and vertex ununfoldability of polyhedra
 
-Cut along a polyhedron's original edges and lay its faces flat. An **edge unfolding** keeps the faces connected along edges. A **vertex unfolding** can also connect faces at original vertices. In both cases, each original face stays intact and the planar face interiors are pairwise disjoint.
+A concave quadrangular pyramid has no edge unfolding, yet its original faces unfold in one piece when vertex hinges are allowed. It attains the sharp edge-obstruction size bounds for embedded, topologically convex polyhedra. For vertex unfolding, the sharp face minimum in that class is seven, and the minimum number of pieces can grow without bound. [Manuscript (PDF)](docs/paper/main.pdf) · [Proofs](docs/proof/README.md)
 
-For embedded, topologically convex polyhedra that may have concave faces, the smallest edge obstruction is a five-face pyramid. The same pyramid has a vertex unfolding. The sharp face minimum for a vertex obstruction is seven. Even with vertex hinges, there is no uniform bound on the number of pieces required. [Manuscript (PDF)](docs/paper/main.pdf) · [LaTeX source and proofs](docs/paper/README.md)
+![Orthographic views of the counterexamples. The five-face pyramid on the left has a notched ochre base. The seven-face polyhedron on the right shows teal quadrilaterals and ochre pentagons.](docs/figures/counterexamples.png)
 
-![A vertex unfolding of the concave quadrangular pyramid, with the intact quadrilateral base and the side triangles in consecutive strips.](diagrams/vertex_unfolding.png)
+*On the left, $C$ is the reflex corner of the pyramid's base. On the right, the colors identify the face groups that cannot share a hinge in a vertex unfolding.*
 
-*The base and side triangles of the edge-ununfoldable pyramid meet at $A,B,C,D$ in the vertex unfolding.*
+## Definitions
 
-## Unfoldability by convexity class
+An **edge unfolding** connects the planar face copies along retained original edges. A **vertex unfolding** also allows original vertex hinges, with noncrossing connections in the cyclic order at each vertex. Both keep every original face intact and require pairwise disjoint face interiors. Every edge unfolding is a vertex unfolding. The pyramid shows that the converse fails.
 
-**Topologically convex** means that the embedded surface has the vertex, edge, and face incidences of a convex polyhedron. **Convex-faced** additionally requires every original polygonal face to be convex. **Geometrically convex** means that the surface bounds a convex solid. The table takes the last two classes within the topologically convex class.
+Throughout, the surfaces are embedded polyhedral spheres with simple polygonal faces. From strongest to weakest, the convexity assumptions are:
 
-| Class | Edge unfolding | Vertex unfolding |
-| --- | --- | --- |
-| Topologically convex, concave faces allowed | Sharp minima of five vertices, eight edges, and five faces. The same pyramid attains all three. [Pyramid proof](paper/pyramid.pdf) | Sharp minimum of seven faces. The minimum vertex and edge counts satisfy $7\le V_{\min}\le10$ and $12\le E_{\min}\le15$. [Construction](paper/vertex_strengthening.pdf) · [Lower bound](paper/vertex_minimum_faces.pdf) |
-| Convex-faced | Counterexamples include the spiked tetrahedra of Bern et al. [Convex-faced obstructions](https://erikdemaine.org/papers/Ununfoldable/) | Every triangulated surface in the class has a vertex unfolding. The question for general convex polygonal faces is open. [Simplicial theorem](https://erikdemaine.org/papers/VertexUnfolding_SoCG2002/) · [Open Problems Project, Problem 42](https://topp.openproblem.net/p42) |
-| Geometrically convex | Barish gives a geometrically convex counterexample to Dürer's conjecture. [Lean development](https://github.com/RBarish-UTokyo/Durer-Counterexample-Lean4) | Barish's example admits a vertex unfolding by the simplicial theorem. The question for general convex polyhedra with intact polygonal facets is open. [Simplicial theorem](https://erikdemaine.org/papers/VertexUnfolding_SoCG2002/) · [Open Problems Project, Problem 42](https://topp.openproblem.net/p42) |
-
-## Edge unfolding
-
-The base is the quadrilateral $ABCD$, with $C$ a reflex vertex. Two base edges must be cut at $C$, and the angles at the apex force cuts along at least two side edges. Connectivity then leaves a choice between an overlapping fan at the apex and a development that overlaps the base. Longitudinal stretching by any real factor $n\ge1$ preserves the obstruction. [Geometric proof](paper/pyramid.pdf) · [Akitaya et al., Conjecture 9](https://doi.org/10.1016/j.comgeo.2021.101857)
-
-Lean identifies each rigid tree net with a canonical development. Exact rational interval certificates give a strict interior overlap for every tree throughout the parameter range.
-
-| Declaration in [Palomar.Solution](Palomar/Solution.lean) | Statement |
+| Class | Requirement |
 | --- | --- |
-| `UnunfoldabilityChallenge.edgeCounterexample` | The integer-coordinate pyramid has no nonoverlapping rigid edge-tree net. |
-| `UnunfoldabilityChallenge.family_edgeCounterexample` | The rigid edge-tree obstruction holds for every real parameter $0<r\le1$, where the transverse coordinates scale by $\sqrt r$. |
+| Geometrically convex | The surface bounds a convex solid. |
+| Convex-faced and topologically convex | Every original polygonal face is convex, and the face incidences have a convex realization. |
+| Topologically convex | The face incidences have a convex realization. The given solid and its faces may be concave. |
 
-The mathematical proof connects the rigid tree model with conventional edge unfoldings. Embeddedness, sharp size minima, and perturbation stability are established in the manuscript proof. [Statement correspondence](docs/STATEMENT_FIDELITY.md)
+Each class is strictly contained in the class below it. A counterexample under a stronger assumption also belongs to the weaker class. A minimum proved in the weaker class gives a lower bound in the stronger class. Having triangular original faces implies convexity of the faces and is compatible with either convex or nonconvex solid geometry. [Definitions and the Lean model](docs/definitions.md)
 
-## Vertex unfolding
+## Results
 
-A strip construction unfolds every polygonal pyramid at vertices, including the edge counterexample. The seven-face vertex obstruction partitions its faces into two groups. Every original hinge joining the groups forces overlap, including at vertices where a local angle test permits some rotations. The face lower bound unfolds every incidence type with at most six faces using strips with supporting vertices. [Construction and component theorem](paper/vertex_strengthening.pdf) · [Lower-bound proof and tables](paper/vertex_minimum_faces.pdf)
+| Assumptions | Edge unfolding | Vertex unfolding |
+| --- | --- | --- |
+| Topologically convex, concave faces allowed | **This project.** Sharp minima of five vertices, eight edges, and five faces. One pyramid attains all three. Lean checks its rigid edge-tree obstruction and normalized real family. | **This project.** Sharp minimum of seven faces and a family requiring exactly $k+1$ pieces. The separate vertex and edge minima remain open, with $7\le V_{\min}\le10$ and $12\le E_{\min}\le15$. These are manuscript proofs. |
+| Topologically convex, every original face convex | **Published examples.** Bern et al. give convex-faced spiked tetrahedra. Grünbaum gives a star-shaped example with thirteen convex faces. The sharp minima for the convex-faced class remain open. | **Open.** Does every such surface admit a vertex unfolding with its original polygonal faces intact? The published simplicial theorem answers yes when every original face is triangular. |
+| Geometrically convex | **External, Lean-verified.** Barish's registered triangulated counterexample refutes Dürer's conjecture. The sharp size minima remain open. | **Open.** Does every convex polyhedron admit a vertex unfolding of its original polygonal facets? The simplicial theorem applies to convex polyhedra with triangular facets, including Barish's example. |
 
-For each positive integer $k$, a chain with $12k$ vertices, $18k$ edges, and $6k+2$ maximal planar faces requires exactly $k+1$ connected components in an intact-face vertex placement. The vertex results are mathematical proofs. [Vertex proof index](docs/paper/README.md#proofs)
+[Detailed results](docs/results.md) · [Sources and open questions](docs/prior-work.md)
+
+The Palomar package selects these statements about `RigidEdgeUnfoldable`. The spatial vertices of the family are $(x,\sqrt r\,y,\sqrt r\,z)$ from the integer-coordinate pyramid.
+
+| Declaration in `UnunfoldabilityChallenge` | Content |
+| --- | --- |
+| `edgeCounterexample` | There is no nonoverlapping rigid edge-tree net at $r=1$. |
+| `family_edgeCounterexample` | There is no nonoverlapping rigid edge-tree net for any real $0<r\le1$. |
+
+[Challenge](Palomar/Challenge.lean) · [Solution](Palomar/Solution.lean) · [Statement correspondence](docs/definitions.md#conventional-unfoldings)
+
+## Proof outline
+
+- **Edge obstruction.** The reflex base corner forces two cuts, and the apex angles force two more. Connectivity leaves an overlapping fan or a partial development with a point strictly inside both the base and a side triangle. The inequalities hold throughout the longitudinal family. Lean uses a parallel proof by exhaustive dual-tree certificates and a geometric uniqueness argument for rigid attachments. [Pyramid proof](docs/proof/edge/pyramid.pdf)
+- **Vertex unfolding of pyramids.** Put the intact base on one side of a supporting line at an exposed vertex. Orient successive side triangles in disjoint strips and join them in boundary order at their original base vertices. [Strip proof](docs/proof/vertex/unfolding.md)
+- **Vertex obstruction and lower bound.** In the seven-face example, every hinge connecting the two face groups forces interior overlap, by an angle sum or a crossing under every locally permitted rotation. For the lower bound, every incidence type with at most six faces admits a construction by suitable face strips. [Construction](docs/proof/vertex/seven-face-construction.pdf) · [Lower bound and tables](docs/proof/vertex/six-face-lower-bound.pdf)
+- **Component count.** A chain of copies of a vertex obstruction has $12k$ vertices, $18k$ edges, and $6k+2$ maximal planar faces. One group spans the light faces, while each dark group requires a separate piece. Matching layouts give exactly $k+1$ pieces. [Component proof](docs/proof/vertex/components.md)
+
+## Prior work
+
+Akitaya et al. published edge obstructions with six faces or six vertices and posed the five-face and five-vertex cases as Conjecture 9. Their vertex minimum question refers to the published twenty-vertex, twelve-face example of Abel, Demaine, and Demaine. The present manuscript gives the sharper results in the same topological class. [Akitaya et al.](https://doi.org/10.1016/j.comgeo.2021.101857) · [Abel et al.](https://erikdemaine.org/papers/VertexUnunfoldable_CCCG2011/)
+
+Bern et al. and Grünbaum address convex-faced surfaces. Barish addresses geometric convexity in an independent Palomar entry. Demaine et al.'s vertex-unfolding theorem assumes a simplicial surface. [Prior work and provenance](docs/prior-work.md)
+
+## Layout
+
+```text
+Ununfoldability.lean        Lean library entry point
+Ununfoldability/Edge/       pyramid model, rigid placements, and certificate replay
+Palomar/                    Challenge, Solution, Comparator, and metadata
+docs/paper/                 manuscript and LaTeX sources
+docs/proof/                 detailed edge and vertex proofs
+docs/figures/               illustrations and their sources
+data/edge/                  exact rational certificate inputs
+scripts/                    Lean audit, synchronization, and arithmetic checks
+```
+
+[Repository guide](docs/layout.md)
 
 ## Verification
 
@@ -47,4 +77,4 @@ python3 scripts/sync_challenge_defs.py --check
 lake env lake comparator --config=Palomar/comparator.json
 ```
 
-[Lean edge library](Ununfoldability/Edge.lean) · [Challenge](Palomar/Challenge.lean) · [Verification](docs/VERIFICATION.md) · [Palomar metadata](Palomar/formalization.yaml) · [Credits](docs/CREDITS.md)
+[Verification guide](docs/verification.md) · [Palomar package](docs/palomar.md) · [Credits](docs/CREDITS.md) · [Apache-2.0 license](LICENSE)

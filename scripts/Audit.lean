@@ -8,12 +8,12 @@ module
 public meta import Lean.Elab.Command
 import all Palomar.Solution
 import all Ununfoldability
-import all Ununfoldability.Edge.Bridge
+import all Ununfoldability.Edge
 import all Ununfoldability.Edge.Cells
 import all Ununfoldability.Edge.Certificate
-import all Ununfoldability.Edge.CertificateData
 import all Ununfoldability.Edge.Combinatorics
 import all Ununfoldability.Edge.Cover
+import all Ununfoldability.Edge.Data
 import all Ununfoldability.Edge.Data.Part00
 import all Ununfoldability.Edge.Data.Part01
 import all Ununfoldability.Edge.Data.Part02
@@ -35,9 +35,9 @@ import all Ununfoldability.Edge.Data.Part17
 import all Ununfoldability.Edge.Data.Part18
 import all Ununfoldability.Edge.Definitions
 import all Ununfoldability.Edge.Development
-import all Ununfoldability.Edge.Geometry
 import all Ununfoldability.Edge.Interval
-import all Ununfoldability.Edge
+import all Ununfoldability.Edge.RigidPlacement.Bridge
+import all Ununfoldability.Edge.RigidPlacement.Geometry
 
 /-! Check the axioms of every declaration in the library and Solution, including private
 declarations. Each module is imported with `import all` to expose its proof bodies. -/

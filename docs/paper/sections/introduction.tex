@@ -1,48 +1,85 @@
-\section{Unfoldings and convexity}
+\section{Introduction}
 
-An edge unfolding of a polyhedral surface places isometric copies of
-its original faces in the plane with pairwise disjoint interiors, all
-connected through uncut original edges. A vertex unfolding may also
-retain point hinges at copies of original vertices. The connections at
-each vertex respect the cyclic order there and do not cross. An
-accidental planar contact between unrelated points does not supply a
-hinge. Throughout, faces are intact simple polygonal disks, and two
-closed faces meet in an original edge, in an original vertex, or in
-the empty set.
+A concave quadrangular pyramid can overlap in every edge unfolding
+and still unfold into one piece at its vertices. The distinction
+depends on which original connections are retained. We study it
+under several convexity assumptions, from incidence with a convex
+realization to convexity of the given solid.
 
-An embedded polyhedral sphere is \emph{topologically convex} if its
-face, edge, and vertex incidences admit a convex realization. A
-\emph{convex-faced} surface additionally has convex original polygons.
-A \emph{geometrically convex} surface is the boundary of a convex
-solid. Geometric convexity implies convexity of the faces.
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{counterexamples.png}
+\caption{The five-face edge obstruction and the seven-face vertex
+obstruction. On the left, $C$ is the reflex corner of the base.
+On the right, the colors identify face groups whose original
+mixed hinges force overlap.}
+\end{figure}
+\clearpage
+
+\subsection{Definitions}
+
+An edge unfolding places isometric copies of the original faces
+in the plane with pairwise disjoint interiors, all connected through
+uncut original edges. A vertex unfolding may also retain point
+hinges at copies of original vertices. Connections at each vertex
+respect its cyclic order and are noncrossing. Accidental planar
+contacts do not supply hinges. Faces are intact simple polygonal
+disks. Distinct closed faces meet in an original edge, an original
+vertex, or the empty set. An edge unfolding is a vertex unfolding.
+The converse fails for the pyramid of Section~\ref{sec:edge}.
+
+Our ambient class is embedded polyhedral spheres. Within it, let
+$T$ consist of surfaces whose face, edge, and vertex incidences
+admit a convex realization. Let $F$ consist of those members of $T$
+with convex original polygonal faces, and let $G$ consist of the
+boundaries of geometrically convex solids. Then
+\[
+ G\subsetneq F\subsetneq T .
+\]
+A convex solid has convex facets. The nonconvex convex-faced
+examples in \cite{bern,grunbaum} witness the first strict inclusion,
+and the concave-base pyramid witnesses the second. Requiring the
+original faces to be triangular is a separate restriction on $F$.
+A counterexample in a stronger class is also one in any weaker
+class. A lower bound on the size of an obstruction in a weaker
+class holds in the stronger classes.
+
+\subsection{Results by assumption}
 
 \begin{center}
 \small
-\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.22\linewidth}XX@{}}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.14\linewidth}
+  >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
 \toprule
 Class & Edge unfolding & Vertex unfolding \\
 \midrule
-Topologically convex, allowing concave faces &
-A pyramid attains the sharp size minima (\S\ref{sec:edge}). &
-The sharp face minimum is seven. The component count is unbounded
-(\S\ref{sec:vertex}). \\
-Convex-faced &
-Spiked tetrahedra obstruct edge unfolding \cite{bern}. &
-Triangular faces suffice for vertex unfolding \cite{simplicial}.
-The intact convex polygon case is open \cite{topp}. \\
-Geometrically convex &
-Barish gives a triangulated counterexample to D\"urer's conjecture
-\cite{barish}. &
-The simplicial theorem applies to Barish's example. The intact polygonal
-facet case is open \cite{topp}. \\
+$T$, concave faces permitted &
+This paper: one pyramid attains the sharp vertex, edge, and face
+minima ($\S$\ref{sec:edge}). Lean checks the rigid tree obstruction
+for the normalized family. &
+This paper: sharp face minimum seven, and a family with an unbounded
+component count ($\S$\ref{sec:vertex}). The vertex and edge minima
+remain open. \\
+\addlinespace
+$F$, convex faces &
+Published counterexamples include spiked tetrahedra and
+Gr\"unbaum's star-shaped example \cite{bern,grunbaum}. The sharp
+size minima in $F$ remain open. &
+The published simplicial theorem applies when all original faces
+are triangular \cite{simplicial}. The question for general intact
+convex polygons is open \cite{topp}. \\
+\addlinespace
+$G$, convex solid &
+Barish's external Lean development gives a counterexample to
+D\"urer's conjecture \cite{barish}. The sharp size minima in $G$
+remain open. &
+Barish's example unfolds at vertices by the simplicial theorem.
+The intact polygonal facet case is open \cite{simplicial,topp}. \\
 \bottomrule
 \end{tabularx}
 \end{center}
 
-Akitaya et al.\ \cite[\S4, Conjecture 9]{akitaya} proposed that a
-polyhedron in the topologically convex class with fewer than six
-vertices or fewer than six faces always admits an edge unfolding. The
-pyramid in Section~\ref{sec:edge} is a counterexample. Abel, Demaine, and
-Demaine gave a topologically convex vertex obstruction with twenty
-vertices and twelve faces \cite{abel}. Akitaya et al.\ \cite[\S5]{akitaya}
-ask how small a vertex obstruction can be.
+Sections~\ref{sec:edge} and \ref{sec:vertex} give the mathematical
+arguments in $T$. Section~\ref{sec:prior-work} describes the
+external results and conjectures. Section~\ref{sec:verification}
+states the correspondence with the Lean model.

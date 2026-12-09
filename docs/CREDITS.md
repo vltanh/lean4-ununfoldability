@@ -13,6 +13,6 @@ rational arithmetic. The research reviews were agent reviews.
 [formalize-math-paper skill](https://github.com/vltanh/formalize-math-paper).
 Lean and Mathlib support the rigid-tree proof. Tectonic typesets the manuscript.
 The verification commands and statement scope are documented in
-[Verification](VERIFICATION.md) and [Statement fidelity](STATEMENT_FIDELITY.md).
+[Verification](verification.md) and [Statement fidelity](definitions.md).
 
 Spending was not tracked.

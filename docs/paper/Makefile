@@ -1,7 +1,8 @@
 SOURCES := main.tex references.tex $(wildcard sections/*.tex) \
-           ../../paper/five_face_proof_diagram.pdf \
-           ../../diagrams/vertex_unfolding.pdf \
-           ../../diagrams/vertex_smaller_counterexample.pdf
+           ../figures/counterexamples.png \
+           ../figures/five_face_proof_diagram.pdf \
+           ../figures/vertex_unfolding.pdf \
+           ../figures/vertex_smaller_counterexample.pdf
 TECTONIC ?=
 
 .PHONY: pdf check

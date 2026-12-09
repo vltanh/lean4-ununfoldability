@@ -19,7 +19,7 @@ classification:
 sources:
   - title: "A five-face polyhedron with no edge unfolding"
     type: "paper"
-    location: "paper/pyramid.tex, the explicit integer example and the longitudinal family"
+    location: "docs/proof/edge/pyramid.tex, the explicit integer example and the longitudinal family"
     relationship: "formalizes"
     note: >-
       The selected statements are the edge obstruction in the explicit
@@ -82,12 +82,12 @@ review:
 alignment:
   namespace: "UnunfoldabilityChallenge"
   statements:
-    - source: "Integer-coordinate pyramid, paper/pyramid.tex"
+    - source: "Integer-coordinate pyramid, docs/proof/edge/pyramid.tex"
       lean: "UnunfoldabilityChallenge.edgeCounterexample"
       module: "Palomar.Solution"
       status: "proved"
       note: "The rigid edge tree predicate uses the five intact original faces at r = 1."
-    - source: "Longitudinal family, paper/pyramid.tex"
+    - source: "Longitudinal family, docs/proof/edge/pyramid.tex"
       lean: "UnunfoldabilityChallenge.family_edgeCounterexample"
       module: "Palomar.Solution"
       status: "proved"

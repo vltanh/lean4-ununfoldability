@@ -1,0 +1,485 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx,booktabs,array,xcolor,hyperref,microtype}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!55!black}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\interior}{\operatorname{int}}
+\title{\textbf{A vertex-ununfoldable polyhedron\\with twelve vertices and eight faces}}
+\author{The-Anh Vu-Le}
+\date{9 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct an embedded, star-shaped, topologically convex polyhedron with
+twelve vertices, eighteen edges, and eight faces that has no vertex unfolding.
+All vertex coordinates are integers. The surface is the boundary of the union
+of two convex tetrahedra and has the incidence structure of a truncated
+tetrahedron. Its four triangular and four concave hexagonal faces split into
+two groups such that every original vertex connection between the groups
+forces overlap. An angular inequality excludes the triangle contacts; a
+single vertex inside an explicit open triangle excludes every rotation and
+both reflection choices for the remaining hexagon contacts. The proof requires
+no numerical search or finite certificate. The block is used in a family of
+polyhedra whose minimum number of vertex unfolding components grows without
+bound. We also prove vertex unfoldability for every polyhedron in this class
+with at most six vertices or at most five faces.
+\end{abstract}
+
+\section{Definitions and result}
+
+A \emph{vertex unfolding} cuts original edges of a polyhedral surface, while
+retaining selected original vertex connections, and places the intact
+polygonal faces isometrically in a plane with disjoint interiors and a
+connected hinge structure. Connections at copies of a vertex must not cross
+in its original cyclic neighborhood. Extra cuts through face interiors are
+not allowed. This is the convention of Abel, Demaine, and Demaine~\cite{ADD2011}.
+Accidental contacts between unrelated points of disconnected pieces do not
+replace original hinges.
+
+An embedded polyhedral sphere is \emph{topologically convex} when its
+vertex--edge--face incidences are those of a convex polyhedron. Its actual
+geometry and its individual polygonal faces may be nonconvex. In particular,
+every face is a simple disk and two faces meet in at most one original edge
+or one original vertex.
+
+\begin{theorem}\label{thm:main}
+There is an embedded, star-shaped, topologically convex polyhedron with
+twelve vertices, eighteen edges, and eight faces that has no nonoverlapping
+vertex unfolding preserving its original faces.
+\end{theorem}
+
+The construction and its obstruction are proved in
+Sections~\ref{sec:geometry}--\ref{sec:obstruction}. Section~\ref{sec:family}
+gives a continuous family with the same counts.
+Section~\ref{sec:lower} proves
+\[
+7\le V_{\min}\le12,\qquad
+11\le E_{\min}\le18,\qquad
+6\le F_{\min}\le8,
+\]
+where each minimum is taken separately over vertex-ununfoldable polyhedra
+in the stated class. The minimizers for these three quantities need not be
+the same polyhedron.
+
+The known construction of Abel et al.~\cite{ADD2011} has twenty vertices and
+twelve faces, and its minimality is explicitly asked in Section~5 of Akitaya
+et al.~\cite{ADETU}. Theorem~\ref{thm:main} disproves that minimality. It does
+not determine the sharp counts, and its concave faces leave the question
+for convex-faced polyhedra untouched.
+
+\section{The explicit surface}\label{sec:geometry}
+
+\subsection{Vertices and original faces}
+
+For signs $\sigma,\tau\in\{-1,+1\}$, define
+\begin{equation}\label{eq:vertices}
+\begin{aligned}
+G_\tau&=(0,48\tau,8),&
+K_\sigma&=(48\sigma,0,-8),\\
+A_{\sigma\tau}&=(3\sigma,5\tau,2),&
+E_{\sigma\tau}&=(5\sigma,3\tau,-2).
+\end{aligned}
+\end{equation}
+The eight faces have the boundary cycles
+\begin{equation}\label{eq:faces}
+\begin{aligned}
+Q_\sigma&=(G_+,G_-,E_{\sigma,-},A_{\sigma,-},
+                         A_{\sigma,+},E_{\sigma,+}),\\
+R_\tau&=(K_-,K_+,A_{+,\tau},E_{+,\tau},
+                         E_{-,\tau},A_{-,\tau}),\\
+T_\tau&=(G_\tau,E_{+,\tau},E_{-,\tau}),\\
+S_\sigma&=(K_\sigma,A_{\sigma,+},A_{\sigma,-}).
+\end{aligned}
+\end{equation}
+The cycles specify polygon boundaries; their displayed orientations need
+not all be outward. There are four concave hexagons $Q_\pm,R_\pm$ and four
+triangles $T_\pm,S_\pm$. Each hexagon remains one intact face throughout.
+
+Their supporting planes are
+\[
+\begin{array}{ll}
+Q_\sigma:\ z=8-2\sigma x,&
+R_\tau:\ z=2\tau y-8,\\
+T_\tau:\ 9z=2\tau y-24,&
+S_\sigma:\ 9z=24-2\sigma x.
+\end{array}
+\]
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{../../figures/vertex_counterexample.pdf}
+\caption{The twelve-vertex surface. Light faces are $Q_\pm,T_\pm$; dark
+faces are $R_\pm,S_\pm$. The right panel clips the view to the central
+region: its viewing-boundary segments are not additional polyhedron edges.}
+\label{fig:solid}
+\end{figure}
+
+\subsection{The union of two tetrahedra}
+
+Let
+\begin{equation}\label{eq:tetrahedra}
+\begin{aligned}
+U&=\left\{(x,y,z):
+          \frac{2|y|-24}{9}\le z\le8-2|x|\right\},\\
+V&=\left\{(x,y,z):
+          -8+2|y|\le z\le\frac{24-2|x|}{9}\right\}.
+\end{aligned}
+\end{equation}
+These are convex tetrahedra:
+\[
+\begin{aligned}
+U&=\operatorname{conv}\{G_+,G_-,
+             (16/3,0,-8/3),(-16/3,0,-8/3)\},\\
+V&=\operatorname{conv}\{K_+,K_-,
+             (0,16/3,8/3),(0,-16/3,8/3)\}.
+\end{aligned}
+\]
+Their four auxiliary vertices with fractional coordinates lie strictly
+inside the other tetrahedron. They are not vertices of the final surface.
+
+\begin{lemma}\label{lem:geometry}
+The boundary of $U\cup V$ is exactly the eight-face surface
+\eqref{eq:faces}. It is an embedded sphere with the incidences of a truncated
+tetrahedron.
+\end{lemma}
+\begin{proof}
+Consider first the face of $U$ in $z=8-2x$. Its planar triangular region is
+\[
+x\ge0,\qquad |y|\le48-9x.
+\]
+On this plane, the upper inequality for $V$ is equivalent to $x\ge3$ and
+its lower inequality to $|y|\le8-x$. The intersection boundary meets
+$x=3$ at $y=\pm5$, and the two equations
+$|y|=48-9x$, $|y|=8-x$ meet at $x=5$, $|y|=3$.
+Removing the portion covered by $V$, and taking the closure of the
+exposed portion, therefore gives precisely
+\[
+Q_+=(G_+,G_-,E_{+-},A_{+-},A_{++},E_{++}).
+\]
+This is a simple polygon with a notch, not a polygon with a hole.
+
+The face of $U$ in $9z=2y-24$ is the triangle
+\[
+0\le y\le48,\qquad |x|\le(48-y)/9.
+\]
+On it, membership in $V$ is equivalent to
+$y\le3$ and $y+|x|\le24$. When $0\le y\le3$, the latter inequality follows
+from
+\[
+y+|x|\le(48+8y)/9\le8<24.
+\]
+Thus the exposed portion has $y\ge3$ and is exactly the triangle
+$T_+=(G_+,E_{++},E_{-+})$.
+
+Reflections in $x=0$ and $y=0$ give $Q_-$ and $T_-$. The isometry
+\[
+J(x,y,z)=(y,x,-z)
+\]
+exchanges $U$ and $V$, takes $Q_\sigma$ to $R_\sigma$, and takes $T_\tau$
+to $S_\tau$. This proves the complete face description. At every boundary
+segment of a removed patch, the outward inequality of the covered
+tetrahedral face and that of the other tetrahedron can both be violated
+arbitrarily nearby, so the segment is also on the boundary of the union.
+
+Both tetrahedra contain the origin strictly. Their exit distances along
+rays are positive continuous functions on the unit sphere. The exit
+distance for their union is their maximum, which is also positive and
+continuous. Radial projection thus identifies $\partial(U\cup V)$
+homeomorphically with a sphere and proves embeddedness and star-shapedness.
+
+The edge incidences from \eqref{eq:faces} are
+\[
+\begin{array}{lll}
+Q_+\cap Q_-=G_+G_-,&
+R_+\cap R_-=K_+K_-,&
+Q_\sigma\cap R_\tau=A_{\sigma\tau}E_{\sigma\tau},\\
+Q_\sigma\cap S_\sigma=A_{\sigma,+}A_{\sigma,-},&
+R_\tau\cap T_\tau=E_{+,\tau}E_{-,\tau},\\
+Q_\sigma\cap T_\tau=G_\tau E_{\sigma\tau},&
+R_\tau\cap S_\sigma=K_\sigma A_{\sigma\tau}.
+\end{array}
+\]
+All other pairs are disjoint. The preceding exposed-face calculation
+excludes any unlisted intersection. There are eighteen edges, each
+incident to two faces, and twelve vertices of degree three. The four
+hexagons are pairwise adjacent. Each of the four triangles meets three
+hexagons and omits a different fourth one. This is the incidence structure
+of a truncated tetrahedron, which has a convex realization. The surface
+is consequently topologically convex.
+\end{proof}
+
+\section{A pairwise obstruction to every vertex unfolding}
+\label{sec:obstruction}
+
+\subsection{A cut between two groups of faces}
+
+Color the four faces $Q_\pm,T_\pm$ light and the four faces $R_\pm,S_\pm$
+dark. At $G_\tau$ only light faces occur, and at $K_\sigma$ only dark faces
+occur. The eight mixed vertices have incident triples
+\[
+A_{\sigma\tau}:\ (Q_\sigma,R_\tau,S_\sigma),\qquad
+E_{\sigma\tau}:\ (R_\tau,Q_\sigma,T_\tau).
+\]
+The reflections and $J$ act transitively on these mixed vertices, allowing
+an interchange of the colors. It therefore suffices to show that at
+$A=A_{++}$ neither $Q_+$ with $S_+$ nor $Q_+$ with $R_+$ can be placed
+with disjoint interiors while identifying their copies of $A$.
+
+This condition is stronger than needed: we allow both orientation choices
+for each pair and put no restrictions on other connections. If it holds,
+every retained original connection between the two colors would already
+force overlap. A connected vertex unfolding would necessarily have such
+a connection. Edge hinges are excluded as well, since retaining an edge
+retains its endpoint identifications.
+
+\subsection{Coordinates at the reflex corner}
+
+The following coordinates are isometric on the plane of $Q_+$:
+\[
+u=\sqrt5(x-3),\qquad v=y-5.
+\]
+Indeed, its metric is $dx^2+dy^2+dz^2=5\,dx^2+dy^2$.
+The hinge $A$ becomes $(0,0)$, and $Q_+$ becomes the hexagon
+\begin{equation}\label{eq:H}
+H=\bigl[(-3\sqrt5,43),(-3\sqrt5,-53),(2\sqrt5,-8),
+              (0,-10),(0,0),(2\sqrt5,-2)\bigr].
+\end{equation}
+Define
+\[
+\delta=\arctan\sqrt5\in(0,\pi/2).
+\]
+The interior angle of $H$ at the origin is $2\pi-\delta$. Its missing
+local wedge has angular interval
+\begin{equation}\label{eq:wedge}
+[-\pi/2,\ \delta-\pi/2].
+\end{equation}
+
+Only the vertex $G_+$ of \eqref{eq:H} has positive second coordinate.
+The two sides of the portion above $v=0$ lie on $u=-3\sqrt5$ and on the
+line through $G_+,E_{++}$, namely $v+(9/\sqrt5)u=16$. Hence
+\begin{equation}\label{eq:cap}
+\mathcal C=
+\{(u,v):u>-3\sqrt5,\ v>0,\ v+(9/\sqrt5)u<16\}
+\ \subset\ \interior H.
+\end{equation}
+This open triangle will contain a vertex of the other hexagon for every
+locally permissible hinging.
+
+\subsection{The triangle cannot fit in the missing wedge}
+
+The edge vectors of $S_+$ at $A=(3,5,2)$ are
+\[
+A_{+-}-A=(0,-10,0),\qquad K_+-A=(45,-5,-10).
+\]
+If $\beta$ is their angle, then
+\[
+\cos\beta=\frac1{\sqrt{86}}
+ <\frac1{\sqrt6}=\cos\delta.
+\]
+Both angles are acute, so $\beta>\delta$. Thus the sum of the interior
+angles of $Q_+$ and $S_+$ at the proposed hinge is
+$(2\pi-\delta)+\beta>2\pi$. Their local interior sectors must overlap,
+regardless of the relative planar isometry.
+
+\subsection{The other hexagon: all rotations and both orientations}
+
+On the plane $z=2y-8$ of $R_+$, use the isometric coordinates
+\[
+s=x-3,\qquad t=\sqrt5(y-5).
+\]
+The hinge is again the origin. Its two incident edge vectors are
+$(45,-5\sqrt5)$ and $(2,-2\sqrt5)$. Set
+\[
+\varepsilon=\arctan(\sqrt5/9).
+\]
+The interior sector of $R_+$ is the convex sector
+$[-\delta,-\varepsilon]$. Furthermore
+\begin{equation}\label{eq:angleorder}
+\delta+\varepsilon<\pi/2,
+\end{equation}
+because both angles are acute and
+$\tan\delta\,\tan\varepsilon=5/9<1$.
+The other vertex $A_{-+}$ of $R_+$ has coordinates
+\begin{equation}\label{eq:W}
+W=(-6,0).
+\end{equation}
+
+\paragraph{Orientation-preserving placement.}
+Any such isometry fixing the origin is a rotation by some $\theta$.
+Unless the face interiors already overlap near the hinge, the sector
+$[-\delta+\theta,-\varepsilon+\theta]$ must be contained in
+\eqref{eq:wedge}. Taking a representative modulo $2\pi$ gives exactly
+\begin{equation}\label{eq:rotationinterval}
+\delta-\pi/2\le\theta\le\delta-\pi/2+\varepsilon.
+\end{equation}
+By \eqref{eq:angleorder}, this entire interval is strictly between
+$-\pi/2$ and $0$. The image of $W$ is
+\[
+(u,v)=(-6\cos\theta,-6\sin\theta).
+\]
+It satisfies
+\[
+u\ge-6>-3\sqrt5,\qquad 0<v\le6,\qquad u<0,
+\]
+and therefore
+\[
+v+(9/\sqrt5)u<6<16.
+\]
+It lies strictly in the cap $\mathcal C$.
+
+\paragraph{Orientation-reversing placement.}
+Any reversing isometry fixing the hinge is reflection in the $s$-axis
+followed by a rotation. The reflection fixes $W$ and changes the local
+sector to $[\varepsilon,\delta]$. Containment in \eqref{eq:wedge} requires
+\[
+-\pi/2-\varepsilon\le\theta\le-\pi/2.
+\]
+Writing $\theta=-\pi/2-\varphi$ with $0\le\varphi\le\varepsilon$, the
+image of $W$ is
+\[
+(u,v)=(6\sin\varphi,6\cos\varphi).
+\]
+Here $u\ge0>-3\sqrt5$ and $v>0$. Since
+$\tan\varphi\le\sqrt5/9$,
+\[
+v+(9/\sqrt5)u
+=6\cos\varphi+(54/\sqrt5)\sin\varphi
+\le12\cos\varphi\le12<16.
+\]
+This image also lies strictly in $\mathcal C$.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{../../figures/vertex_hinge_obstruction.pdf}
+\caption{Every rotation that avoids immediate local overlap sends the
+vertex $W$ into the interior of the fixed hexagon. The arcs show the
+complete closed intervals in the two orientation cases. The picture
+illustrates the strict inequalities; it is not a numerical premise.}
+\label{fig:hinges}
+\end{figure}
+
+\paragraph{From an interior vertex to interior overlap.}
+In either orientation, a vertex of the moving nondegenerate simple polygon
+lies strictly inside $H$. There is therefore an open disk around that
+vertex contained in $\interior H$. The moving polygon has a nonempty
+interior sector at that vertex, so this disk contains points interior to
+both faces. The overlap is not merely boundary contact. All inequalities
+remain strict at both endpoints of the rotation intervals.
+
+We have excluded both possible light--dark pair types at $A$. Symmetry
+excludes every original connection between the two color classes. Any
+nonoverlapping vertex hinging is consequently disconnected. This proves
+Theorem~\ref{thm:main}.
+
+\section{A continuous family}\label{sec:family}
+
+The integer example is not an isolated choice. For $L\ge16$, put
+\[
+a=\frac{L}{L-2},\qquad b=3-a,\qquad h=b-a
+\]
+and take the union of the tetrahedra
+\[
+U_L=\{-1+4|y|/L\le z\le3-2|x|\},\qquad
+V_L=\{-3+2|y|\le z\le1-4|x|/L\}.
+\]
+The same boundary calculation, already valid for $L>6$, gives the vertices
+\[
+G_\tau=(0,\tau L,3),\quad K_\sigma=(\sigma L,0,-3),\quad
+A_{\sigma\tau}=(\sigma a,\tau b,h),\quad
+E_{\sigma\tau}=(\sigma b,\tau a,-h),
+\]
+with exactly the cycles \eqref{eq:faces}. The example
+\eqref{eq:vertices} is $L=18$ scaled uniformly by $8/3$.
+
+Here $\delta=\arctan\sqrt5$ is unchanged,
+$\varepsilon=\arctan(2\sqrt5/L)$, and the local coordinates at $A_{++}$
+give
+\[
+W=(-2a,0),\qquad
+\mathcal C_L=
+\{u>-a\sqrt5,\ v>0,\ v+(L/(2\sqrt5))u<(L-6)/2\}
+\subset\interior Q_+.
+\]
+The triangle angle has
+$\cos\beta=2/\sqrt{L^2+20}<1/\sqrt6$.
+Since $L>10$, we still have $\delta+\varepsilon<\pi/2$.
+
+For an orientation-preserving placement, the witness satisfies
+$u\ge-2a>-a\sqrt5$, $v>0$, and
+$v+(L/(2\sqrt5))u<2a$.
+For a reversing placement, it satisfies $u\ge0$, $v>0$, and
+\[
+v+(L/(2\sqrt5))u
+=2a\cos\varphi+(aL/\sqrt5)\sin\varphi
+\le4a\cos\varphi\le4a,
+\]
+using $0\le\varphi\le\varepsilon$.
+Finally,
+\[
+4a<\frac{L-6}{2}
+\quad\Longleftrightarrow\quad
+L^2-16L+12>0,
+\]
+which holds for every $L\ge16$ (and, more generally, $L>8+2\sqrt{13}$).
+Thus both witness images are strictly in $\mathcal C_L$.
+
+\begin{corollary}
+Every member of the displayed family with $L\ge16$ is an embedded,
+star-shaped, topologically convex, vertex-ununfoldable polyhedron with
+twelve vertices, eighteen edges, and eight faces.
+\end{corollary}
+
+\input{eight-face-lower-bounds.tex}
+
+\section{Scope and applications}
+
+The obstruction uses the two-color disconnection method of
+Abel et al.~\cite{ADD2011}. At each mixed hexagon hinge, the cap witness
+excludes all locally permitted rotations and both planar orientations.
+The companion \href{run:seven-face-construction.pdf}{proof of the chain theorem}
+uses this solid as its repeated block. The
+\href{run:six-face-lower-bound.pdf}{face lower bound} and the seven-face
+construction establish the sharp face minimum. The bounds for the separate
+vertex and edge minima are $7\le V_{\min}\le10$ and $12\le E_{\min}\le15$.
+
+An exact-arithmetic script checks the face planes, the face intersections, and
+the angle identities of this construction. The embedding and the unfolding
+obstruction follow from the geometric arguments in the text.
+
+{\small
+\begin{thebibliography}{9}
+\bibitem{ADD2011}
+Z. Abel, E. D. Demaine, and M. L. Demaine.
+\emph{A Topologically Convex Vertex-Ununfoldable Polyhedron}.
+Proceedings of the 23rd Canadian Conference on Computational Geometry,
+2011.
+\url{https://cccg.ca/proceedings/2011/papers/paper85.pdf}.
+
+\bibitem{ADETU}
+H. A. Akitaya, E. D. Demaine, D. Eppstein, T. Tachi, and R. Uehara.
+\emph{Ununfoldable polyhedra with 6 vertices or 6 faces}.
+Computational Geometry 103 (2022), 101857.
+\href{https://doi.org/10.1016/j.comgeo.2021.101857}{doi:10.1016/j.comgeo.2021.101857}.
+See Section~5 for the vertex minimum-size question.
+
+\bibitem{Disk2001}
+E. D. Demaine, D. Eppstein, J. Erickson, G. W. Hart, and J. O'Rourke.
+\emph{Vertex-Unfoldings of Simplicial Polyhedra}.
+Preprint, 18 July 2001, arXiv:cs.CG/0107023.
+\url{https://jeffe.cs.illinois.edu/pubs/pdf/vunfold1.pdf}.
+The prescribed-endpoint disk theorem is Theorem~1; the two-triangle strip
+construction is in Section~2.
+
+\bibitem{DEEH2002}
+E. D. Demaine, D. Eppstein, J. Erickson, G. W. Hart, and J. O'Rourke.
+\emph{Vertex-Unfoldings of Simplicial Manifolds}.
+Proceedings of SoCG 2002, pp.~237--243.
+\url{https://erikdemaine.org/papers/VertexUnfolding_SoCG2002/paper.pdf}.
+\end{thebibliography}
+}
+\end{document}
