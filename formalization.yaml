@@ -1,0 +1,183 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "A five-face polyhedron with no edge unfolding — uncompiled Lean draft"
+  description: >-
+    This uncompiled Lean draft concerns the concave quadrangular pyramid with
+    vertices A=(0,0,0), B=(35,0,0), C=(29,1,0), D=(100,7,0), and P=(37,1,3).
+    The two selected declarations exclude all nonoverlapping free rigid
+    edge-tree placements in the RigidEdgeUnfoldable model of Challenge.lean:
+    the integer-coordinate example at r=1 and every real parameter 0<r<=1.
+    The physical family scales both transverse coordinates by sqrt(r), giving
+    vertices (x,sqrt(r)*y,sqrt(r)*z). The proposed construction addresses the
+    five-face and five-vertex case of Conjecture 9 in Akitaya et al. (2022).
+    This repository has not been compiled, checked by Comparator or independent
+    kernels, or submitted to Palomar. Neither registry acceptance nor novelty
+    is claimed.
+  authors:
+    - "vltanh"
+  responsible_maintainers:
+    - "vltanh"
+  license: "Apache-2.0"
+
+sources:
+  - title: "A five-face polyhedron with no edge unfolding"
+    type: "other"
+    location: "Research draft dated 2026-12-09, Theorem 1, the geometric obstruction lemma, and the explicit unbounded family section; reproduced in paper/pyramid.tex"
+    relationship: "formalizes"
+    note: >-
+      The informal construction and research note were developed in a
+      user-directed ChatGPT conversation before this formalization was drafted.
+      The conversation is not independently archived here. Its origin is disclosed as provenance,
+      not as evidence of priority or correctness. The repository's mathematical
+      documentation supplies the argument for readers to inspect.
+    author_endorsement: "n/a"
+  - title: "Ununfoldable polyhedra with 6 vertices or 6 faces"
+    authors:
+      - "Hugo A. Akitaya"
+      - "Erik D. Demaine"
+      - "David Eppstein"
+      - "Tomohiro Tachi"
+      - "Ryuhei Uehara"
+    id: "https://doi.org/10.1016/j.comgeo.2021.101857"
+    type: "paper"
+    location: "Computational Geometry 103 (2022), 101857; Section 4, Conjecture 9 and Lemma 10"
+    relationship: "background"
+    note: >-
+      This paper supplies the precise minimum-size problem and the class of
+      topologically convex polyhedra. The proposed concave example addresses
+      its conjecture; it does not address the convex Durer unfolding question.
+      The paper's authors have not reviewed or endorsed this development.
+    author_endorsement: "not-contacted"
+  - title: "Geometric Folding Algorithms: updates to Chapter 22, Section 22.4"
+    authors:
+      - "Erik D. Demaine"
+      - "Joseph O'Rourke"
+    id: "https://gfalop.org/updates/22.4.pdf"
+    type: "other"
+    location: "Update dated 2025-09-03"
+    relationship: "background"
+    note: "Records the remaining minimum-size question after the 2022 paper."
+    author_endorsement: "not-contacted"
+  - title: "Unfolding — Wolfram MathWorld"
+    authors:
+      - "Eric W. Weisstein"
+    id: "https://mathworld.wolfram.com/Unfolding.html"
+    type: "other"
+    relationship: "background"
+    note: >-
+      Entry point for the research search. This entry does not itself state
+      the exact five-versus-six conjecture; that statement is in the 2022 paper.
+    author_endorsement: "not-contacted"
+
+related_formalizations: []
+
+classification:
+  arxiv:
+    - "math.MG"
+    - "cs.CG"
+  msc2020:
+    - "52B10"
+    - "52B70"
+
+status:
+  scope: >-
+    Draft formalization of the explicit pyramid's geometric edge-unfolding
+    obstruction and its complete positive normalized family, 0<r<=1. The two
+    statements of record selected by comparator.json conclude the negation of
+    RigidEdgeUnfoldable, which quantifies over freely chosen real per-face
+    placements with prescribed edge lengths, hinge gluing, and outward sides.
+    The concave quadrilateral is one intact face. General minimality,
+    perturbation robustness, embeddedness as a polyhedral sphere, and agreement
+    with every conventional definition of a polyhedron are separate claims.
+  development_status: "uncompiled draft"
+  compilation_performed: false
+  comparator_performed: false
+  independent_kernel_checks_performed: false
+  continuous_integration_performed: false
+  palomar_submitted: false
+  main_results:
+    - declaration: "Ununfoldability.edgeCounterexample"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+      statement: "not (RigidEdgeUnfoldable 1)"
+      verification_status: "draft; not elaborated or kernel checked"
+    - declaration: "Ununfoldability.family_edgeCounterexample"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+      statement: "for every real r with 0<r<=1, not (RigidEdgeUnfoldable r)"
+      verification_status: "draft; not elaborated or kernel checked"
+
+# Humans are named above; AI contributions belong in this production account.
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "ChatGPT (GPT-6 Astra Pro)"
+      framework: "ChatGPT with coordinated agents"
+      tool_setup: >-
+        User-directed research, exact arithmetic and geometric computations,
+        independent implementations of planar development and overlap checks,
+        source inspection, Lean drafting, and static file validation. Lean,
+        Lake builds, Comparator, independent kernels, and CI were deliberately
+        not run, following the user's instruction.
+      prompting_notes: >-
+        The user requested a full uncompiled Lean draft in the private
+        vltanh/lean4-ununfoldability repository. The draft targets the registry's
+        auditable Challenge/Solution structure while preserving its unchecked
+        status.
+  notes: >-
+    The agents materially contributed to discovery, proof development, code,
+    and documentation. Parallel agent checks are not independent human peer
+    review. No cost, hardware, human collaborator, or author contact is invented.
+    The author and maintainer are identified by the supplied GitHub handle;
+    no legal name or email address is asserted.
+
+fidelity:
+  divergences: >-
+    The 2022 conjecture concerns all polyhedra in its stated class. This draft
+    targets an explicit concave example and its family through the geometric
+    definitions in Challenge.lean. The family statement covers all real
+    parameters 0<r<=1; it is not a finite parameter sample. The Solution draft
+    derives the canonical development from free rigid placements, using
+    geometric uniqueness and induction along the retained dual tree. Any
+    general minimum-size conclusion uses additional facts about four-face or
+    four-vertex polyhedra and must be separately matched to a proved
+    declaration. Embeddedness of the physical surface and the correspondence
+    between the formal model and the literature remain part of the pending
+    independent statement audit.
+
+review:
+  status: "unchecked"
+  notes: >-
+    Informal arguments and exploratory computations were cross-checked by
+    agents. No independent human mathematical review, Lean elaboration,
+    Comparator comparison, axiom audit, independent-kernel replay, or Palomar
+    editorial review has been completed for this Lean draft.
+
+alignment:
+  namespace: "Ununfoldability"
+  statements:
+    - source: "The explicit five-face pyramid construction in the preceding research conversation"
+      lean: "Ununfoldability.edgeCounterexample"
+      module: "Solution"
+      status: "in-progress"
+      note: "Written as a proof draft; no successful Lean build is asserted."
+    - source: "The explicit unbounded family section of paper/pyramid.tex"
+      lean: "Ununfoldability.family_edgeCounterexample"
+      module: "Solution"
+      status: "in-progress"
+      note: >-
+        The selected statement excludes free rigid edge-tree placements for
+        every real 0<r<=1. The normalized parameter r=1/n^2 corresponds to the
+        longitudinal family after a uniform scale by n, for n>=1. The draft
+        has not been compiled or independently checked.
+
+limitations:
+  - "Uncompiled Lean code may contain syntax, elaboration, API, or proof errors."
+  - "Kernel reduction of 578 per-cell checks covering 26,010 tree/cell rows has not been timed or tested."
+  - "The model-to-literature correspondence and all advertised scope need independent review."
+  - "A private repository is not eligible for the registry's ordinary public submission route."
+  - "No publication, registration, submission, visibility change, or author contact has been performed."
+  - "Novelty and priority are not established by this metadata."

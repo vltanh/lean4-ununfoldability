@@ -1,0 +1,241 @@
+\section{Lower bounds}\label{sec:lower}
+
+All polyhedra in this section are embedded and topologically convex, and
+all unfoldings preserve the original faces and the noncrossing vertex
+connections of~\cite{ADD2011}. We first handle two exceptional polygonal
+faces, then the triangular-prism case needed for the counting argument.
+
+\begin{lemma}[Prescribed-endpoint strips]\label{lem:lb-disk}
+Let $D$ be a triangulated topological disk, with distinct boundary vertices
+$a,b$. Its triangles admit a vertex unfolding contained in a vertical strip,
+with a copy of $a$ its unique leftmost point and a copy of $b$ its unique
+rightmost point. Its vertex connections are noncrossing.
+\end{lemma}
+
+\begin{proof}
+Theorem~1 of~\cite{Disk2001} supplies an unfolding path from $a$ to $b$.
+Its successive blocks cover every triangle exactly once. A block is either
+one triangle with two distinct terminal vertices, or two triangles sharing
+an edge, with the endpoints of that edge as terminals. The latter block is
+essential: a path using only individual triangles need not exist with
+prescribed endpoints.
+
+A single triangle fits a strip with either prescribed pair as its unique
+extrema: project perpendicular to the median from the third vertex. We give
+the corresponding construction for a two-triangle block explicitly.
+Write its triangles as $STU,STV$, and their angles at $S$ as $\alpha,\beta$,
+and at $T$ as $\gamma,\eta$. Their positive third angles imply
+\[
+\alpha+\beta+\gamma+\eta<2\pi.
+\]
+Thus one endpoint has combined angle less than $\pi$; exchange $S,T$ if
+necessary so that $\alpha+\beta<\pi$. Cut the common edge, retaining a
+connection only at $S$. Put $S=(0,0)$ and $\ell=|ST|$. Choose small positive
+$\varepsilon_1,\varepsilon_2$ with
+$\alpha+\beta+\varepsilon_1+\varepsilon_2<\pi$, and place the rays at angles
+\[
+\begin{array}{c|cccc}
+\text{ray}&SU&ST_1&SV&ST_2\\ \hline
+\text{angle}&\frac\pi2-\varepsilon_1&
+\frac\pi2-\varepsilon_1-\alpha&
+-\frac\pi2+\varepsilon_2&
+-\frac\pi2+\varepsilon_2+\beta .
+\end{array}
+\]
+Here $T_1,T_2$ are the two copies of $T$. The triangles occupy disjoint
+angular sectors in the open right half-plane, meeting only at $S$. Their
+other horizontal coordinates are
+\[
+\begin{aligned}
+x(U)&=|SU|\sin\varepsilon_1,&
+x(T_1)&=\ell\sin(\alpha+\varepsilon_1),\\
+x(V)&=|SV|\sin\varepsilon_2,&
+x(T_2)&=\ell\sin(\beta+\varepsilon_2).
+\end{aligned}
+\]
+For sufficiently small choices, both third vertices precede both copies
+of $T$. Choose the parameters also so that $x(T_1)\ne x(T_2)$; the equality
+cannot hold on an open rectangle of parameter choices. Consequently $S$
+is the unique leftmost point and the farther copy of $T$ is the unique
+rightmost point. If the required traversal is from $T$ to $S$, rotate the
+whole block by $\pi$ and translate it.
+
+These modifications respect the original cyclic vertex neighborhoods.
+The recursive boundary-wing construction in~\cite{Disk2001} is noncrossing:
+its recursive subdisks have disjoint interiors and join at boundary
+terminals. In its path, a shared-edge node represents exactly its two
+incident triangles, neither of which occurs elsewhere. At the retained
+endpoint $S$, replace the connection to that edge-node by a small branch
+joining both adjacent triangle sectors. At $T$, move the outgoing
+connection into the sector belonging to the chosen farther copy. Either
+sector is available, since those two triangles have no other occurrences.
+Both changes stay beside the shared-edge ray and cross no other connection
+in the cyclic link. Reversing the traversal interchanges incoming and
+outgoing roles. Thus choosing the farther copy introduces no additional
+topological assumption.
+
+Translate the blocks into consecutive strips, identifying successive
+terminal copies. Unique extrema ensure that distinct strips meet only at
+the selected hinges. This proves the assertion. An additional face attached
+at either disk endpoint can use the exterior boundary sector, preserving
+the noncrossing property.
+\end{proof}
+
+\begin{theorem}\label{thm:lb-two-faces}
+A polyhedron with at most two nontriangular faces has a vertex unfolding.
+\end{theorem}
+
+\begin{proof}
+Choose two distinct faces $Q,R$ containing all nontriangular faces, using
+triangular faces to fill any unused positions. Every nondegenerate simple
+polygon has at least three exposed vertices of its convex hull. Since
+$Q,R$ share at most one edge or one vertex, there are strictly exposed
+vertices $a\in Q\setminus R$ and $b\in R\setminus Q$.
+
+The remaining triangles can be made into one triangulated disk by cuts
+along original edges and splitting original vertices. If $Q,R$ are
+disjoint, their complement is an annulus; cut along a shortest edge path
+joining its boundary components. Its interior avoids both boundaries. If
+they share an edge, the complementary triangular region is already a
+disk, after discarding that common edge. If they share exactly one vertex
+$v$, the complement has two boundary sectors at $v$. Split these sectors
+into separate copies of $v$. The resulting connected surface has one
+boundary cycle, traversing the boundary of $Q$ and then that of $R$.
+Equivalently, deleting the two face interiors gives Euler characteristic
+zero, and this vertex split increases it to one. The normalized surface is
+therefore a disk. In every case copies of $a,b$ lie on its boundary, and
+no triangle has been subdivided.
+
+Apply Lemma~\ref{lem:lb-disk}, placing this disk in $0\le x\le W$, with
+the selected copies of $a,b$ its unique extrema. Place $Q$ in $x\le0$
+with its supporting line touching only at $a$, and $R$ in $x\ge W$ with
+its supporting line touching only at $b$. Translate them vertically to
+identify these endpoint copies. The three parts have disjoint interiors
+and form a connected hinge structure. The exterior boundary sectors give
+noncrossing attachments, including if a cut duplicated an endpoint.
+
+Flat corners elsewhere on $Q$ or $R$ cause no difficulty: the chosen
+vertices are strictly exposed hull vertices, while every original corner
+is retained. The disk argument likewise allows coplanar adjacent triangles;
+it uses their positive interior angles, not their dihedral angles.
+\end{proof}
+
+\begin{lemma}\label{lem:lb-quad}
+Every simple nondegenerate quadrilateral has an opposite-vertex pair that
+can be its unique extrema in a strip. A strictly convex quadrilateral has
+this property for both opposite pairs.
+\end{lemma}
+
+\begin{proof}
+For a strictly convex quadrilateral, project perpendicular to one diagonal.
+Its endpoints have equal projection, strictly between the projections of
+the other two vertices, since the diagonals cross in their interiors.
+Interchanging diagonals proves both choices. Otherwise, the reflex or
+flat vertex lies in the closed triangle of the other three vertices.
+Choose the opposite pair avoiding that vertex and project perpendicular
+to the median from the third hull vertex. The selected pair is uniquely
+exposed for the whole hull triangle and therefore for the quadrilateral.
+This also handles a flat corner directly, without a limiting argument.
+\end{proof}
+
+\begin{lemma}\label{lem:lb-prism-convex-face}
+Every embedded triangular prism has a strictly convex lateral face.
+Here ``prism'' specifies only the combinatorial type.
+\end{lemma}
+
+\begin{proof}
+Label its triangular faces $ABC$ and $DEF$, joining edges $AD$, $BE$, $CF$,
+and lateral faces $ABED$, $BCFE$, $CADF$. The lateral supporting planes are distinct: two
+coincident planes would contain all six vertices, which cannot form an
+embedded sphere. Their pairwise intersection lines contain the joining
+edges. The three lines are either parallel or concurrent; a common line
+would make a triangular face degenerate.
+
+In the parallel case, each lateral face is a simple trapezoid and hence
+strictly convex. In the concurrent case, let $O$ be the concurrence point.
+The three joining segments are pairwise disjoint, so at most one contains
+$O$. The other two lie on two open rays from $O$. Their lateral face has
+affine coordinates $(b,0),(0,c),(0,f),(e,0)$ with $b,c,e,f>0$.
+Simplicity forces $b<e,c<f$ or $b>e,c>f$: the opposite orders make the
+two cross-ray edges intersect. In either allowed case all four turns have
+the same nonzero sign, proving strict convexity.
+\end{proof}
+
+\begin{theorem}\label{thm:lb-prism}
+Every embedded topologically convex triangular prism has a vertex unfolding.
+\end{theorem}
+
+\begin{proof}
+The opposite pairs in $ABED$, $BCFE$, and $CADF$ are respectively
+$\{AE,BD\}$, $\{BF,CE\}$, $\{CD,AF\}$. Together they form the six-cycle
+\[
+A-E-C-D-B-F-A.
+\]
+Choose one strip-admissible pair for each face using Lemma~\ref{lem:lb-quad}.
+Of the eight possible selections, six form a three-edge path and two are
+the alternating perfect matchings of this cycle. These two bad selections
+differ in all three choices. By Lemma~\ref{lem:lb-prism-convex-face}, one
+face permits either choice; after fixing the other two, at least one choice
+for that face therefore gives a path.
+
+The cycle alternates between the two triangular caps, so this path has one
+endpoint in each cap. Place its three quadrilaterals in consecutive strips,
+and attach the caps in the two exterior half-planes at those endpoints.
+Unique extrema prevent extra contacts. The four hinge vertices are
+distinct, so the connections cannot cross in an original vertex
+neighborhood. All five faces remain intact.
+\end{proof}
+
+Geometric convexity of the entire prism cannot replace this argument.
+For example, set
+\[
+\begin{gathered}
+A=(1,0,0),\quad B=(0,2,0),\quad C=(0,0,2),\\
+D=(-1,0,0),\quad E=(0,1,0),\quad F=(0,0,1).
+\end{gathered}
+\]
+The boundary of
+\[
+\operatorname{conv}(O,A,B,C)\cup\operatorname{conv}(O,D,E,F),
+\qquad O=(0,0,0),
+\]
+has faces $ABC$, $DEF$, $ABED$, $BCFE$, and $CADF$.
+The tetrahedra meet in the disk $OEF$; their union is a ball. The faces
+$ABED$ and $CADF$ are concave, whereas $BCFE$ is convex. Thus this is an embedded,
+topologically convex but geometrically nonconvex triangular prism.
+
+\begin{corollary}\label{cor:lb-counts}
+Every polyhedron with at most six vertices or at most five faces has a
+vertex unfolding. Consequently every vertex-ununfoldable polyhedron satisfies
+$V\ge7$, $E\ge11$, and $F\ge6$, and has at least three nontriangular faces.
+\end{corollary}
+
+\begin{proof}
+The graph is simple and 3-connected, so $E\ge\lceil3V/2\rceil$.
+Euler's formula and the face-degree sum give the excess
+\[
+\sum_f(\deg f-3)=2E-3F=3V-6-E.
+\]
+Each nontriangular face contributes at least one. For $V\le5$ the excess
+is at most one, and for $V=6,E\ge10$ it is at most two; apply
+Theorem~\ref{thm:lb-two-faces}.
+
+The remaining case $V=6,E=9$ has a cubic graph. Its complement is a simple
+2-regular graph on six vertices, hence either $C_6$ or two disjoint
+triangles. The latter would give the nonplanar graph $K_{3,3}$.
+The complement of $C_6$ is the triangular-prism graph; its unique
+polyhedral embedding is covered by Theorem~\ref{thm:lb-prism}.
+Finally, $2E\ge3V$ and $E=V+F-2$ imply $V\le2F-4$. Thus $F\le5$
+implies $V\le6$. For a counterexample, Euler's formula now gives
+$E=V+F-2\ge11$. The last assertion follows from
+Theorem~\ref{thm:lb-two-faces}.
+\end{proof}
+
+Combining Corollary~\ref{cor:lb-counts} with Theorem~\ref{thm:main} yields
+\[
+7\le V_{\min}\le12,\qquad
+11\le E_{\min}\le18,\qquad
+6\le F_{\min}\le8.
+\]
+These bounds improve the known example discussed in~\cite{ADD2011,ADETU};
+they do not determine any of the three exact minima.
