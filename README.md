@@ -1,17 +1,71 @@
-# A five-face edge-ununfoldable pyramid
+# Small ununfoldable polyhedra
 
-This research draft gives a concave quadrangular pyramid with **five vertices,
-eight edges, and five faces** whose every edge unfolding overlaps. The
-construction addresses Conjecture 9 in Akitaya, Demaine, Eppstein, Tachi, and
-Uehara, [*Ununfoldable polyhedra with 6 vertices or 6 faces*](https://doi.org/10.1016/j.comgeo.2021.101857)
-(2022). Its class permits concave faces.
+Two explicit constructions in the class of embedded, topologically convex
+polyhedra, allowing concave original faces:
 
-**Lean status: uncompiled draft.** The proof scripts contain no admissions in
+| Result | Vertices | Edges | Faces | Proof status |
+| --- | ---: | ---: | ---: | --- |
+| No edge unfolding | **5** | **8** | **5** | Hand proof and uncompiled Lean draft; sharp size minima |
+| No vertex unfolding | **12** | **18** | **8** | Hand proof; exact size minima remain open; no Lean |
+
+The edge construction addresses Conjecture 9 of
+[Akitaya et al. (2022)](https://doi.org/10.1016/j.comgeo.2021.101857).
+The vertex construction improves the 20-vertex, 12-face example whose
+minimality is asked in Section 5 of that paper.
+
+**Lean status for the edge result: uncompiled draft.** The proof scripts contain no admissions in
 the Solution or its dependencies. Lean, Lake, CI, Comparator, and independent
 kernels have not been run. This is a package prepared for Palomar review, not
-a verified or registered Palomar result.
+a verified or registered Palomar result. The new vertex result is entirely
+pen-and-paper and is not part of the selected Lean declarations.
 
-## The construction
+## Twelve vertices and eight faces: no vertex unfolding
+
+For signs \(\sigma,\tau\in\{-1,+1\}\), take
+
+\[
+G_\tau=(0,48\tau,8),\quad K_\sigma=(48\sigma,0,-8),\quad
+A_{\sigma\tau}=(3\sigma,5\tau,2),\quad
+E_{\sigma\tau}=(5\sigma,3\tau,-2).
+\]
+
+The [vertex paper](paper/vertex_ununfoldability.pdf) and
+[complete proof note](docs/VERTEX_COUNTEREXAMPLE.md) give the face cycles.
+The solid is the union of two convex tetrahedra. Its boundary is an embedded,
+star-shaped sphere with four concave hexagons and four triangles, having the
+incidence structure of a truncated tetrahedron.
+
+![The twelve-vertex, eight-face construction.](diagrams/vertex_counterexample.png)
+
+The right panel clips the central region; viewing-boundary segments are not
+additional polyhedron edges.
+
+The eight faces split into two nonempty groups. Every original connection
+between the groups forces overlap: a local angle sum excludes each
+hexagon–triangle contact, while an exact interior-point argument excludes
+every rotation and both reflection choices for each hexagon–hexagon contact.
+A connected vertex unfolding is therefore impossible. The same proof works
+for a continuous family with twelve vertices and eight faces.
+
+The result improves the construction of
+[Abel, Demaine, and Demaine (2011)](https://cccg.ca/proceedings/2011/papers/paper85.pdf).
+It does not settle the question for convex-faced polyhedra.
+
+The paper also proves that every sphere with at most two nontriangular faces
+vertex-unfolds, and handles every geometric triangular prism directly.
+Consequently the separate minimum counts satisfy
+
+\[
+7\le V_{\min}\le12,\qquad
+11\le E_{\min}\le18,\qquad
+6\le F_{\min}\le8.
+\]
+
+Six- and seven-face counterexamples remain possible. The proof is elementary
+geometry and algebra; its optional coordinate-check script and figures are
+not premises of the argument. **No Lean was written or run for this result.**
+
+## Five faces: no edge unfolding
 
 For every real `n ≥ 1`, take
 
@@ -39,7 +93,7 @@ it is not a conclusion of the selected Lean declarations.
 
 ## Edge versus vertex unfolding
 
-**These examples are vertex-unfoldable.** More generally, every pyramid over a
+**The five-face pyramids are vertex-unfoldable.** More generally, every pyramid over a
 simple polygonal base admits a vertex unfolding that preserves the whole base.
 Place the base to the left of a supporting line, then place its side triangles
 in successive disjoint vertical strips, joined at the original base vertices:
@@ -107,6 +161,8 @@ additional Lean theorems.
 
 | Location | Contents |
 | --- | --- |
+| [paper/vertex_ununfoldability.pdf](paper/vertex_ununfoldability.pdf), [LaTeX](paper/vertex_ununfoldability.tex) | Twelve-vertex/eight-face counterexample, complete hand proof, family, and lower bounds |
+| [docs/VERTEX_COUNTEREXAMPLE.md](docs/VERTEX_COUNTEREXAMPLE.md) | Main vertex obstruction, with links to geometry and positive-theorem notes |
 | [paper/pyramid.pdf](paper/pyramid.pdf), [LaTeX](paper/pyramid.tex) | Hand proof, unbounded family, sharp minima, vertex construction, literature |
 | [Challenge.lean](Challenge.lean), [Solution.lean](Solution.lean) | Independent statement and proof entry points |
 | [Ununfoldability](Ununfoldability) | Geometric definitions, bridge, checker, finite cover, embedded data |
@@ -129,11 +185,12 @@ This replay passed all 26,010 cases. It does not substitute for compiling Lean.
 
 ## Literature scope
 
-The exact target is **Conjecture 9 of the 2022 paper**. The corresponding
+The edge target is **Conjecture 9 of the 2022 paper**. The vertex target is
+the **minimum-size question in its Section 5**. The corresponding
 MathWorld topic entries are [Net](https://mathworld.wolfram.com/Net.html) and
 [Unfolding](https://mathworld.wolfram.com/Unfolding.html); they do not separately
-state the five-versus-six minimum question. This example has a concave face and
-does not address the convex Dürer/Shephard question.
+state these minimum-size questions. Both constructions have concave faces and
+do not address the convex Dürer/Shephard question.
 
 The construction and proof have been checked by coordinated agents and exact
 arithmetic, but have not received independent human expert review. No priority,

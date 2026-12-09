@@ -124,4 +124,10 @@ Demaine et al. prove that every connected triangulated 2-manifold admits a verte
 
 Vertex-ununfoldable polyhedra nevertheless exist when nontriangular faces are permitted. Abel, Demaine, and Demaine construct a topologically convex example in *A Topologically Convex Vertex-Ununfoldable Polyhedron* (CCCG 2011). [Primary paper page](https://erikdemaine.org/papers/VertexUnunfoldable_CCCG2011/). The five-face example here does not establish any minimum for vertex-ununfoldability.
 
+The separate [twelve-vertex, eight-face construction](VERTEX_COUNTEREXAMPLE.md)
+now gives a smaller vertex-ununfoldable example with a pen-and-paper proof.
+The positive [two-exceptional-face theorem](VERTEX_LOWER_BOUNDS.md) and
+[small-polyhedron theorem](VERTEX_SMALL_CASES.md) give the accompanying
+lower bounds. These results have no Lean formalization.
+
 This document supplies a mathematical construction and a reproducible illustration. It is not a Lean formalization or a claim that a collision-free continuous unfolding motion has been established.
