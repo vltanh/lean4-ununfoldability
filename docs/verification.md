@@ -1,5 +1,18 @@
 # Verification
 
+## Current uncompiled checkpoint
+
+The latest PR #3 continuation was reviewed at source level only. No Lean or
+Lake process, build, elaboration, axiom audit, or CI was run. The commands
+below are for a later verification pass. The new geometry and vertex-copy
+modules have been added to each relevant audit's imports, but those audits
+have not been executed for this checkpoint.
+
+Source-only checks cover whitespace, local import existence and cycles,
+audit-module coverage, and the absence of admitted proofs, custom axioms, or
+external proof oracles in the new modules. These checks do not establish
+successful Lean elaboration or kernel verification.
+
 ## Lean and Comparator
 
 ```sh

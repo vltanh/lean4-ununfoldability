@@ -5,6 +5,12 @@ generated certificate replay. Adapted from scripts/Audit.lean.
 module
 
 public meta import Lean.Elab.Command
+import all Ununfoldability.Vertex.Minima.GeometricPlacement
+import all Ununfoldability.Vertex.AntipodalCrossing
+import all Ununfoldability.Vertex.CyclicSupport
+import all Ununfoldability.Vertex.VertexCopies
+import all Ununfoldability.Vertex.Minima.GeometricModel
+import all Ununfoldability.Vertex.Minima.ResidualRealization
 import all Ununfoldability.Vertex.SupportStrip
 import all Ununfoldability.Vertex.TrailPlacement
 import all Ununfoldability.Vertex.ExposedVertices
@@ -47,6 +53,12 @@ open Lean Elab Command
 elab "#audit_vertex_geometry" : command => do
   let env ← getEnv
   let targets : List Name := [
+    `Ununfoldability.Vertex.Minima.GeometricPlacement,
+    `Ununfoldability.Vertex.AntipodalCrossing,
+    `Ununfoldability.Vertex.CyclicSupport,
+    `Ununfoldability.Vertex.VertexCopies,
+    `Ununfoldability.Vertex.Minima.GeometricModel,
+    `Ununfoldability.Vertex.Minima.ResidualRealization,
     `Ununfoldability.Vertex.SupportStrip,
     `Ununfoldability.Vertex.TrailPlacement,
     `Ununfoldability.Vertex.ExposedVertices,

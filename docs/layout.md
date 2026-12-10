@@ -33,6 +33,12 @@ The Lean library formalizes the rigid edge-tree obstruction for the explicit pyr
 
 ## Vertex-obstruction count minima
 
+- [GeometricModel.lean](../Ununfoldability/Vertex/Minima/GeometricModel.lean) selects actual supported models, preserves local hull omissions, and transfers them through affine face charts.
+- [AntipodalCrossing.lean](../Ununfoldability/Vertex/AntipodalCrossing.lean) and [CyclicSupport.lean](../Ununfoldability/Vertex/CyclicSupport.lean) connect actual support functionals and boundary-ordered diagonal intersections to the four-port models.
+- [ResidualRealization.lean](../Ununfoldability/Vertex/Minima/ResidualRealization.lean) derives residual height alternatives from spatial equations and turns zero coefficients into actual support completions.
+- [VertexCopies.lean](../Ununfoldability/Vertex/VertexCopies.lean) constructs the exact hinge quotient, relates it to checked transitions, and places its copies in the plane.
+- [GeometricPlacement.lean](../Ununfoldability/Vertex/Minima/GeometricPlacement.lean) composes geometry and checked coverage, retaining the precise unresolved cubic-corner and residual branches.
+- These modules are an [uncompiled continuation](proof/vertex/lean-formalization.md); the full geometric minimum theorem remains unfinished.
 - [Complete proof](proof/vertex/count-minima.md), with separate catalogue, lower-bound tables, geometric residuals, and audit notes.
 - [Exact finite certificates](../data/vertex/minima) are compact JSON or deterministic gzip files.
 - [Independent standard-library replays](../scripts/vertex/minima) verify incidence coverage and all support-model completions. Run `python3 scripts/vertex/minima/verify_minima.py`.

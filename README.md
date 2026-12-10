@@ -86,3 +86,9 @@ and `lake env lean scripts/AuditVertex.lean`. Their statement boundaries and
 the remaining global proof obligations are documented in the
 [vertex formalization status](docs/proof/vertex/lean-formalization.md).
 
+The latest PR #3 continuation is an **uncompiled draft**. It adds geometric
+model selection with local hull information, actual antipodal crossing
+arguments, spatial residual-to-support bridges, and noninterlacing
+vertex-copy placements. No Lean build, elaboration, axiom audit, or CI was run
+for this continuation; the full vertex-minimum theorem remains unfinished.
+

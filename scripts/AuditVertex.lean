@@ -5,6 +5,12 @@ The explicit import list covers the committed vertex modules.
 module
 
 public meta import Lean.Elab.Command
+import all Ununfoldability.Vertex.Minima.GeometricPlacement
+import all Ununfoldability.Vertex.AntipodalCrossing
+import all Ununfoldability.Vertex.CyclicSupport
+import all Ununfoldability.Vertex.VertexCopies
+import all Ununfoldability.Vertex.Minima.GeometricModel
+import all Ununfoldability.Vertex.Minima.ResidualRealization
 import all Ununfoldability.Vertex.CertifiedPlacement
 import all Ununfoldability.Vertex.ExposedVertices
 import all Ununfoldability.Vertex.HullSideSupport

@@ -6,6 +6,12 @@ https://github.com/vltanh/lean4-regular-polygon-tiling at
 module
 
 public meta import Lean.Elab.Command
+import all Ununfoldability.Vertex.Minima.GeometricPlacement
+import all Ununfoldability.Vertex.AntipodalCrossing
+import all Ununfoldability.Vertex.CyclicSupport
+import all Ununfoldability.Vertex.VertexCopies
+import all Ununfoldability.Vertex.Minima.GeometricModel
+import all Ununfoldability.Vertex.Minima.ResidualRealization
 import all Palomar.Solution
 import all Ununfoldability.Edge.Cells
 import all Ununfoldability.Edge.Certificate
