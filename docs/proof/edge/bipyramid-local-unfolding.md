@@ -1,5 +1,11 @@
 # A locally nonoverlapping strip for every triangular bipyramid
 
+**Historical approach.** The [two-supported-fans proof](triangular-bipyramid-unfolding.md)
+now establishes global edge unfoldability of every triangular bipyramid using
+27 specified cut trees. This note retains the separate local-strip argument
+and its limitations; its unresolved twelve-strip question is not needed by
+the completed bipyramid theorem.
+
 ## Proven statement
 
 Consider an embedded polyhedral sphere with five original vertices and

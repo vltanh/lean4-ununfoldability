@@ -179,7 +179,10 @@ convex solid is a dome, and Sections 4–5 produce an original-edge unfolding.
 
 Within the 314-type minimum census, these arguments close five pyramid types
 and ten cubic-dome types. Only the tetrahedron occurs in both lists. Thus
-**14 entire geometric families are closed**, leaving 300 types unresolved.
+**14 entire geometric families are closed by these two arguments alone**.
+The subsequent [triangular-bipyramid proof](triangular-bipyramid-unfolding.md)
+and [one-exception convexity theorem](one-exception-convexity.md) bring the
+current combined census to **31 closed families and 283 open families**.
 This is a count of incidence types; every allowed realization of a closed
 type is covered by the mathematical argument.
 

@@ -12,27 +12,28 @@ following narrower results and records the remaining proof obligation.
 | Known obstruction | Explicit rational star-shaped example with `(V,E,F)=(8,15,9)` | [All 1,815 trees checked exactly](convex-faced-nine.md); existence is due to Lubiw–Lucier |
 | Universal face lower bound | Every eligible surface with at most five convex faces unfolds | [Structural proof including flat subdivisions](five-face-convex-lower-bound.md) |
 | Complete count reduction | 314 incidence types cover `V ≤ 7` or `F ≤ 8` | [Cellular census and exact witness checker](../../../scripts/edge/convex_faced_minima_census.py) |
-| Closed geometric families | Five pyramids and ten cubic domes, with one overlap: **14 types** | The same lower-bound argument applies to every realization |
-| Remaining classification | **300 types**, with continuous geometric parameters | Marked open in the census; no geometric completeness claim |
+| Closed geometric families | **31 types**: 30 dome types and the triangular bipyramid | [At most one nontrivalent vertex forces convexity](one-exception-convexity.md), with a complete flat-case argument |
+| Remaining classification | **283 types**, with continuous geometric parameters | Marked open in the census; no geometric completeness claim |
 | Local obstruction exclusion | The selected negative-curvature and opposite-cut conditions cannot force failure on all 44 types with `V ≤ 7` | [Angle-budget proof and 39 rational certificates](local-angle-obstructions.md) |
-| Triangular bipyramid | A locally nonoverlapping six-face strip always exists | [Proof and five unresolved global overlap pairs](bipyramid-local-unfolding.md) |
+| Triangular bipyramid | Every realization has an edge unfolding among 27 specified cut trees | [Two supported fans on opposite sides of a common edge](triangular-bipyramid-unfolding.md); nonconvex and flat cases included |
+| Limit of the two-fan extension | A four-face cap of a convex quadrangular pyramid need not support two boundary edges | [Exact counterexample](four-face-cap-support-obstruction.md), covering all eight dual trees and sixteen support failures |
 
 The currently established count intervals are
 
 \[
-5\le V_{\min}\le8,\qquad
-9\le E_{\min}\le15,\qquad
+6\le V_{\min}\le8,\qquad
+10\le E_{\min}\le15,\qquad
 6\le F_{\min}\le9.
 \]
 
-The lower vertex bound uses tetrahedral unfoldability, and the lower edge
-bound follows from Euler together with `V ≥ 5` and `F ≥ 6`. The case
-`(5,9,6)` is the triangular bipyramid; its global overlap issue has not been
-closed. The upper bounds are attained simultaneously by the known example,
+The lower vertex bound now covers all five-vertex types: tetrahedra,
+quadrangular pyramids, and triangular bipyramids. The lower edge bound
+follows directly from Euler together with `V ≥ 6` and `F ≥ 6`. The upper
+bounds are attained simultaneously by the known example,
 but this does **not** show that the three true minima are attained by it.
 
 The next full mathematical obligation is to prove global edge unfoldability
-for every realization in the 300 remaining incidence families, or to find
+for every realization in the 283 remaining incidence families, or to find
 a smaller obstruction and revise the target. A successful local angle test,
 a sampled nonoverlapping net, or an abstract incidence count does not discharge
 that obligation.
@@ -133,8 +134,12 @@ This is a check of the available combinatorial data and the reduction arithmetic
 The production exporter additionally retains full face cycles and vertex
 rotations and checks every source-to-representative vertex and face bijection.
 There are 345 source witnesses, including the 31 duplicates. The supplied
-data mark 14 families closed by the pyramid/cubic-dome argument and all other
-300 families open. The generated labels do not replace that mathematical proof.
+data mark 31 families closed by the pyramid, cubic-dome,
+[one-exception dome](one-exception-convexity.md), and
+[triangular-bipyramid](triangular-bipyramid-unfolding.md) arguments. The other
+283 families remain open. The generated labels do not replace those
+mathematical proofs. Every record with `V ≤ 5` or `F ≤ 5` now has a checked
+incidence witness identifying one of the proved families.
 
 ```bash
 python scripts/edge/convex_faced_minima_census.py --check
@@ -171,6 +176,24 @@ the elementary Euler count reductions. The source has not been elaborated or
 kernel-checked. Neither the nine-face surface theorem nor the sharp minimum
 is a declaration in this new module.
 
+The bipyramid continuation adds three uncompiled modules:
+
+- `MantleSupportChoice.lean` proves the complete arithmetic choice of at least
+  two supported edges from explicit angle and side-order data.
+- `BipyramidTrees.lean` defines the 27 cut choices, checks their original-edge
+  incidence and parent trees with `decide`, and proves connectivity from
+  the parent chains. It also counts all 75 rooted primal trees.
+- `HalfPlaneGluing.lean` proves the cross-patch interior separation and
+  constructs an actual `EdgeLayout` when rigid maps, supporting bounds,
+  within-patch nonoverlap, and original-hinge connectivity are supplied.
+
+The spatial angle extraction, fan height formulas, and canonical rigid fan
+construction have not yet been assembled into a Lean theorem for every
+actual triangular-bipyramid surface. The one-exception convexity theorem
+is also a mathematical proof only. These limitations are separate from
+the still-open sharp-minimum problem; no formal surface theorem is claimed
+merely because its arithmetic or graph components are present.
+
 ## 5. Discovery attempts and verification limits
 
 The eight-face octahedral family obtained by placing two off-plane apices
@@ -180,18 +203,31 @@ trees. Independently contracting an outer edge of the nine-face example also
 produced many nets. These tests found no smaller obstruction; they do not
 prove one is impossible.
 
-For the five-vertex triangular bipyramid, 20,000 exploratory metrics each
+Historically, for the five-vertex triangular bipyramid, 20,000 exploratory metrics each
 had a net among twelve particular strips. The [local strip theorem](bipyramid-local-unfolding.md)
 proves only the local nonoverlap part. Five global face-pair collisions remain
-to control. A proposed six-tree shortcut was rejected after a counterexample
+to control for that particular strip construction. A proposed six-tree shortcut was rejected after a counterexample
 to that shortcut was found. An additional exact rational witness proves that
 the local angle selection conditions can permit a first/last-triangle overlap
 even for a convex symmetric bipyramid; merely swapping its apices does not
 fix that strip. Coverage by all twelve base-label/apex choices remains open.
+The new [two-fan proof](triangular-bipyramid-unfolding.md) resolves
+bipyramid unfoldability using a different complete family of 27 trees;
+the twelve-strip question is no longer an obstacle to that result.
 
 The selected discovery scripts and reports are retained under
 `scripts/edge/discovery/` and `data/edge/discovery/`. They use floating point
-and are not proof inputs. The three production certificate checks use exact
+and are not proof inputs.
+
+The natural attempt to extend the two-supported-fans proof to a tetrahedron
+glued to a quadrangular pyramid fails at a specific lemma: its remaining
+four-face cap need not have two supported boundary edges. The
+[integer-coordinate counterexample](four-face-cap-support-obstruction.md)
+certifies this for every possible tree layout. This is a support-condition
+obstruction; the cap itself has an ordinary unfolding. It leaves the larger
+minimum cases open and prevents treating that gluing shortcut as a proof.
+
+All four production certificate checks use exact
 integer/rational arithmetic and run without an optimizer or external graph
 enumerator. No Lean, Lake, build, compilation, comparator, or CI was run.
 

@@ -9,8 +9,10 @@ Every source-to-representative vertex/face permutation is saved and checked.
 
 The source census's coverage theorem and polyhedral duality are mathematical
 premises; this script checks the finite export, not those general theorems.
-Geometric closure labels refer to the separate mathematical proof for convex
-pyramids and cubic domes.  No geometric coordinates or Lean proofs are checked.
+Geometric closure labels refer to the separate mathematical proofs for convex
+pyramids, domes with at most one nontrivalent vertex, and triangular bipyramids.
+No geometric coordinates or
+Lean proofs are checked.
 
   python3 scripts/edge/convex_faced_minima_census.py --write
   python3 scripts/edge/convex_faced_minima_census.py --check
@@ -182,7 +184,7 @@ def check_witness(a, b, p, q, label):
 
 
 def geometric_closure_witnesses(m):
-    """Recognize the hypotheses of two proved geometric families."""
+    """Recognize exact incidences for the proved geometric families."""
     witnesses = []
     faces = m["faces"]
     codes = {cyclic_key(face) for face in faces}
@@ -197,15 +199,33 @@ def geometric_closure_witnesses(m):
             witnesses.append({"class": "convex_base_pyramid", "base_face": f,
                               "apex_vertex": apex})
             break
-    if all(len(ns) == 3 for ns in adjacency(m["V"], m["edges"])):
+    neighbors = adjacency(m["V"], m["edges"])
+    exceptional = [v for v, ns in enumerate(neighbors) if len(ns) != 3]
+    if len(exceptional) <= 1:
         adjacent = [set() for _ in faces]
         for f, g in edge_owners(m).values():
             adjacent[f].add(g)
             adjacent[g].add(f)
         for f, ns in enumerate(adjacent):
             if ns == set(range(m["F"])) - {f}:
-                witnesses.append({"class": "cubic_dome", "base_face": f})
+                if exceptional:
+                    witnesses.append({"class": "one_exception_dome",
+                                      "base_face": f,
+                                      "exceptional_vertex": exceptional[0]})
+                else:
+                    witnesses.append({"class": "cubic_dome", "base_face": f})
                 break
+    if (m["V"], m["E"], m["F"]) == (5, 9, 6):
+        neighbors = adjacency(m["V"], m["edges"])
+        apices = [v for v, ns in enumerate(neighbors) if len(ns) == 3]
+        equator = [v for v, ns in enumerate(neighbors) if len(ns) == 4]
+        if len(apices) == 2 and len(equator) == 3:
+            expected = {cyclic_key([apex, u, equator[(i + 1) % 3]])
+                        for apex in apices for i, u in enumerate(equator)}
+            if codes == expected:
+                witnesses.append({"class": "triangular_bipyramid",
+                                  "apex_vertices": apices,
+                                  "equator_vertices": equator})
     return witnesses
 
 
@@ -269,6 +289,8 @@ def build():
             == (314, 301, 44, 31), "Distinct type counts and branch intersection")
     require(all(r["closure_witnesses"] for r in records if r["F"] <= 5),
             "An at-most-five-face case lacks its proof witness")
+    require(all(r["closure_witnesses"] for r in records if r["V"] <= 5),
+            "An at-most-five-vertex case lacks its proof witness")
     closed = [r for r in records if r["closure_witnesses"]]
     closed_counts = Counter((r["V"], r["E"], r["F"]) for r in closed)
     classes = Counter(w["class"] for r in closed for w in r["closure_witnesses"])
@@ -286,7 +308,9 @@ def build():
             "proof_note": "docs/proof/edge/convex-faced-minima.md",
             "closed_classes": {
                 "convex_base_pyramid": "Convex base and an apex outside its plane give a convex pyramid; apply the dome theorem.",
-                "cubic_dome": "Cubic convex-faced embedded spheres are convex, including coplanar subdivisions; apply the dome theorem to the indicated base."},
+                "cubic_dome": "Cubic convex-faced embedded spheres are convex, including coplanar subdivisions; apply the dome theorem to the indicated base.",
+                "one_exception_dome": "With one nontrivalent vertex, coplanar merging and trihedral sign propagation prove convexity even with flat subdivisions; apply the dome theorem to the indicated base.",
+                "triangular_bipyramid": "Each triangular mantle has supporting fan unfoldings at two of its three base edges; glue two such fans across a common supported edge."},
             "assumptions": "Embedded full-dimensional sphere; distinct vertices; positive-area convex planar faces; faces meet only in common cells; boundary contacts in the unfolding are permitted.",
             "status_limit": "Closure labels invoke a mathematical proof, not a Lean or coordinate check. Open means not closed by these proof families."},
         "label_conventions": {

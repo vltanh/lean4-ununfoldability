@@ -15,6 +15,9 @@ import all Ununfoldability.Edge.Certificate
 import all Ununfoldability.Edge.Combinatorics
 import all Ununfoldability.Edge.ConvexFaced
 import all Ununfoldability.Edge.ConvexFaced.AngleBudget
+import all Ununfoldability.Edge.ConvexFaced.BipyramidTrees
+import all Ununfoldability.Edge.ConvexFaced.HalfPlaneGluing
+import all Ununfoldability.Edge.ConvexFaced.MantleSupportChoice
 import all Ununfoldability.Edge.ConvexFaced.Model
 import all Ununfoldability.Edge.Cover
 import all Ununfoldability.Edge.Data
