@@ -375,3 +375,30 @@ strict six-facet realizations are still open.
 These are genuine geometric subcase closures, but **no complete incidence
 label is newly closed**. The active count is still 15 universally
 unfoldable and 31 open. No Lean files, builds, or CI were run.
+
+
+## 9. The three-net theorem extends beyond trapezoids
+
+The [directional three-net theorem](cf004-directional-three-net.md) strictly
+extends the preceding trapezoid result. Use
+
+    U=0, P=(p,0,0), V=(v,w,0), B=(b,t,0),
+    A=(x,y,z), Q=A+V,
+    p,w,t,z>0, b>=p, 0<Delta=bw-tv<pw,
+    v(b-v)>=w(t-w), (b-p)(b-v)+t(t-w)>=0.
+
+The same three original-edge trees suffice, chosen by the signs of
+A dot (B-V) and wx+v*sqrt(y^2+z^2). Both t>w and t<w are allowed.
+The upward case uses containment in the V-corner cone. In the additional
+downward subcase, F and G lie below the horizontal line through B,
+whereas H lies above it; the V-star separates H from R.
+
+The exact downward fixture p=3,v=5/2,w=2,b=4,t=1,A=(10,0,1)
+shows why the additional argument is necessary: the developed F-copy
+lies outside the V-corner cone, but the horizontal separation proves
+nonoverlap. All hypotheses are polynomial inequalities except the
+positive square root in the tree-selection rule.
+
+This remains a restricted geometric theorem: S is a parallelogram, and
+the stated direction bounds are required. General CF004 remains open,
+and the total is still **15 closed incidence types and 31 open types**.

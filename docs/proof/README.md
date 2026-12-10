@@ -27,6 +27,7 @@
 - [Fixed-hinge and longer-edge selectors are insufficient](edge/cf004-fixed-hinge-obstruction.md) gives exact CF004 examples defeating all nine UV nets and all nine nets chosen by the longer mixed edge. The first example has a separate certified AU net. Neither example is an ununfoldability witness or a family closure.
 - [Four nets close an open CF004 region](edge/cf004-obtuse-region.md): two obtuse root angles give opposite half-plane support in both stars.
 - [Three nets unfold a CF004 trapezoid/parallelogram subfamily](edge/cf004-trapezoid-subfamily.md): a complete parameter-domain theorem using endpoint support and a corner-wedge separation.
+- [The three-net proof extends to slanted quadrilaterals](edge/cf004-directional-three-net.md): explicit polynomial conditions cover both upward and downward top edges, with a horizontal separation argument for the additional downward case.
 - [Flat strata of CF011 and CF045 unfold](edge/flat-six-face-strata.md): convexity, genuine-facet merging, and lifting a five-facet dome net to an original-edge tree. Their strict strata remain open.
 
 ## Vertex unfolding
