@@ -26,7 +26,7 @@ Sharp minima are listed in vertex, edge, and face order.
 
 | Surface class | Edge unfolding | Vertex unfolding |
 | --- | --- | --- |
-| Topologically convex | **Sharp minima $(5,8,5)$.** A single concave pyramid attains them. Lean verifies its rigid edge-tree obstruction and its scaled family. | **Sharp minima $(10,15,7)$.** A single surface attains them. Lean proves that every surface in the model with at most nine vertices admits a vertex unfolding. [Lean minimum theorem](Ununfoldability/Vertex/Minimum.lean) |
+| Topologically convex | **This project.** A single concave pyramid attains the sharp minima $(5,8,5)$. Lean verifies its rigid edge-tree obstruction and its scaled family. | **This project.** A single surface attains the sharp minima $(10,15,7)$. Lean proves that every surface in the model with at most nine vertices admits a vertex unfolding. [Lean minimum theorem](Ununfoldability/Vertex/Minimum.lean) |
 | Convex-faced and topologically convex | Bern et al.'s spiked tetrahedra and Grünbaum's star-shaped example. Sharp minima remain open. | **Open for general polygonal faces.** The simplicial theorem covers surfaces with triangular original faces. |
 | Geometrically convex | Barish's Lean-verified triangulated counterexample to Dürer's conjecture. Sharp minima remain open. | **Open for general polygonal facets.** The simplicial theorem covers convex polyhedra with triangular facets. |
 
