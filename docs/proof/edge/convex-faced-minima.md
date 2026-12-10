@@ -1,0 +1,202 @@
+# Convex-faced edge-unfolding minima: corrected baseline and finite reduction
+
+Research note, 2026-12-10. No Lean build, compilation, elaboration, or kernel check was performed.
+
+## Current outcome
+
+**The full sharp minimum is not solved.** This continuation establishes the
+following narrower results and records the remaining proof obligation.
+
+| Item | Result | Evidence |
+|---|---|---|
+| Known obstruction | Explicit rational star-shaped example with `(V,E,F)=(8,15,9)` | [All 1,815 trees checked exactly](convex-faced-nine.md); existence is due to Lubiw–Lucier |
+| Universal face lower bound | Every eligible surface with at most five convex faces unfolds | [Structural proof including flat subdivisions](five-face-convex-lower-bound.md) |
+| Complete count reduction | 314 incidence types cover `V ≤ 7` or `F ≤ 8` | [Cellular census and exact witness checker](../../../scripts/edge/convex_faced_minima_census.py) |
+| Closed geometric families | Five pyramids and ten cubic domes, with one overlap: **14 types** | The same lower-bound argument applies to every realization |
+| Remaining classification | **300 types**, with continuous geometric parameters | Marked open in the census; no geometric completeness claim |
+| Local obstruction exclusion | The selected negative-curvature and opposite-cut conditions cannot force failure on all 44 types with `V ≤ 7` | [Angle-budget proof and 39 rational certificates](local-angle-obstructions.md) |
+| Triangular bipyramid | A locally nonoverlapping six-face strip always exists | [Proof and five unresolved global overlap pairs](bipyramid-local-unfolding.md) |
+
+The currently established count intervals are
+
+\[
+5\le V_{\min}\le8,\qquad
+9\le E_{\min}\le15,\qquad
+6\le F_{\min}\le9.
+\]
+
+The lower vertex bound uses tetrahedral unfoldability, and the lower edge
+bound follows from Euler together with `V ≥ 5` and `F ≥ 6`. The case
+`(5,9,6)` is the triangular bipyramid; its global overlap issue has not been
+closed. The upper bounds are attained simultaneously by the known example,
+but this does **not** show that the three true minima are attained by it.
+
+The next full mathematical obligation is to prove global edge unfoldability
+for every realization in the 300 remaining incidence families, or to find
+a smaller obstruction and revise the target. A successful local angle test,
+a sampled nonoverlapping net, or an abstract incidence count does not discharge
+that obligation.
+
+## 1. Scope and corrected literature baseline
+
+The class under study consists of embedded polyhedral spheres with intact convex polygonal faces and a simple three-connected original graph. The solid itself need not be convex. The star-shaped subclass additionally has a point in its interior from which the entire surface is visible. Face counts always refer to original polygonal faces, without adding diagonals as permitted cuts.
+
+**Thirteen is not the best published upper bound found in this audit.** Grünbaum's 2002 paper proves a 13-face star-shaped convex-faced obstruction and conjectures that every such polyhedron with at most 12 faces has a net. His scope is explicitly star-shaped; it is not a conjecture about every convex-faced sphere. His notion of net permits holes from a forest of cuts, and he separately discusses tree-cut nets. [G02]
+
+Lubiw and Lucier's workshop paper instead states a star-shaped obstruction with **nine convex faces**, improving thirteen. Lucier's Waterloo thesis gives the detailed construction in Section 4.4: eight vertices, six triangular faces, three convex quadrilateral faces, and hence fifteen edges. Theorem 4.4.6 supplies a nondegenerate star-shaped realization. Section 4.4.4 perturbs the initially coplanar quadrilaterals so adjacent faces are no longer coplanar. Thus excluding coplanar adjacent faces does not restore the proposed bound thirteen. The thesis conclusion asks whether nine is minimal and suggests it may not be. [LL05, L06]
+
+This audit found no retraction, correction, or smaller convex-faced example in the searched sources. That is a search result, not a proof of absence. The nine-face construction was then reconstructed independently and verified at explicit rational coordinates with an exact arithmetic checker. It is prior work and must not be presented as a new existence discovery.
+
+There is a bibliographic inconsistency: Akitaya et al.'s 2019 extended abstract still cites thirteen as the convex-faced bound. Its smaller six-face and six-vertex examples contain nonconvex faces, so those do not answer the present question. The 2019 abstract also asserts lower bounds that the 2025 Demaine–O'Rourke update describes as still open in the unrestricted-face class. Consequently, the old abstract should not be treated as a reliable current statement of sharp minima. [ADETU19, DO25]
+
+## 2. What would constitute a complete sharp result
+
+If the known count triple is sharp in our class, the required lower bounds are
+
+\[
+  V\ge8,\qquad F\ge9
+\]
+
+for every edge-ununfoldable surface. Euler's formula then gives
+
+\[
+  E=V+F-2\ge15.
+\]
+
+Together with an actual obstruction of counts \((V,E,F)=(8,15,9)\), these would prove all three count minima. **These lower bounds are targets, not established results in this note.** A smaller example would change the target.
+
+The two lower-bound tasks are equivalent to proving edge unfoldability for every eligible geometric realization with either \(V\le7\) or \(F\le8\). A census of abstract graphs does not itself prove this geometric assertion.
+
+For the face bound, minimum degree three and Euler give
+
+\[
+  3V\le2E=2(V+F-2),\qquad V\le2F-4\le12,\qquad E\le3F-6\le18.
+\]
+
+For the vertex bound, face degree at least three gives \(E\le3V-6\le15\) and \(F\le2V-4\le10\).
+
+## 3. Exactly 314 combinatorial types occur in this reduction
+
+Three-connected planar graph duality exchanges vertices and faces and preserves edges. The published counts for orders four through eight are \(1,2,7,34,257\). Thus the \(F\le8\) task has 301 types, obtained by dualizing the graphs with at most eight vertices. The \(V\le7\) task has 44 types. Their intersection has 31, giving
+
+\[
+  301+44-31=314.
+\]
+
+Equivalently, add to the 301 face-bounded types just the eight types of counts \((7,14,9)\) and five types of counts \((7,15,10)\). These counts agree with Table 9 of Brinkmann–McKay. [BM07]
+
+The complete family table is:
+
+| Vertices | Edges | Faces | Types |
+|---:|---:|---:|---:|
+| 4 | 6 | 4 | 1 |
+| 5 | 8 | 5 | 1 |
+| 5 | 9 | 6 | 1 |
+| 6 | 9 | 5 | 1 |
+| 6 | 10 | 6 | 2 |
+| 6 | 11 | 7 | 2 |
+| 6 | 12 | 8 | 2 |
+| 7 | 11 | 6 | 2 |
+| 7 | 12 | 7 | 8 |
+| 7 | 13 | 8 | 11 |
+| 7 | 14 | 9 | 8 |
+| 7 | 15 | 10 | 5 |
+| 8 | 12 | 6 | 2 |
+| 8 | 13 | 7 | 11 |
+| 8 | 14 | 8 | 42 |
+| 9 | 14 | 7 | 8 |
+| 9 | 15 | 8 | 74 |
+| 10 | 15 | 7 | 5 |
+| 10 | 16 | 8 | 76 |
+| 11 | 17 | 8 | 38 |
+| 12 | 18 | 8 | 14 |
+| **Total** | | | **314** |
+
+### Local replay of the count
+
+The arithmetic was also checked directly against the restored repository file
+`data/vertex/minima/minima_cell_census.json.gz`, SHA-256
+`60d8b0b770c8f3c8e453dd95832f0ba5daf17fa70bd1a00775bb646f6627b43a`.
+
+The file contains 2,907 records, distributed by vertex count as
+`{4: 1, 5: 2, 6: 7, 7: 34, 8: 257, 9: 2606}`. A standalone Python replay:
+
+1. Selected all 301 records with at most eight vertices.
+2. Constructed each dual using the two incident face labels of every original boundary edge; checked that every edge had exactly two owners and that the dual retained the edge count.
+3. Added all 44 original graphs with at most seven vertices.
+4. Deduplicated using an exact backtracking graph-isomorphism test, with no probabilistic hash used as an equality test.
+5. Obtained 314 distinct graphs and the table above.
+6. Checked that deleting any zero, one, or two vertices leaves each graph connected.
+
+This is a check of the available combinatorial data and the reduction arithmetic. It does not certify geometric unfoldability, the Lean census proof, or all semantic hypotheses of the formal surface model. Planarity and the original census coverage are inherited from the existing census construction and the cited enumeration, not newly proved by this replay.
+
+The production exporter additionally retains full face cycles and vertex
+rotations and checks every source-to-representative vertex and face bijection.
+There are 345 source witnesses, including the 31 duplicates. The supplied
+data mark 14 families closed by the pyramid/cubic-dome argument and all other
+300 families open. The generated labels do not replace that mathematical proof.
+
+```bash
+python scripts/edge/convex_faced_minima_census.py --check
+```
+
+The data are in
+[`convex_faced_minima_census.json.gz`](../../../data/edge/convex_faced_minima_census.json.gz).
+
+## 4. Connected edge layouts, holes, and spanning trees
+
+Use a broad edge-layout definition: every original face is placed by a Euclidean isometry; placements agree pointwise on a selected set of whole original edges; the resulting **face adjacency graph through these edges** is connected; distinct face interiors are disjoint. Boundary contacts are allowed.
+
+**Tree reduction.** A layout in this broad model exists if and only if one exists retaining a spanning tree of the original dual graph.
+
+Proof: from a broad layout, choose any spanning tree of its connected retained-edge graph. Keep exactly those hinges, and change no face placement. Agreement along the remaining hinges still holds, the faces remain connected through them, and their interior intersections are unchanged. The converse is immediate. The abstract cut surface is a disk: root the tree and attach faces one at a time along their unique parent edges. Each step attaches a polygonal disk along one boundary edge. No claim about a simple embedded outer boundary follows if unrelated boundary points coincide in the plane.
+
+This deals with holes **under the boundary-contact convention**. Cutting additional hinges can open a hole in the abstract surface without opening a positive-width slit in its planar image. Hence the argument does not by itself turn a net with holes into a simple polygon with injectively embedded boundary. That stronger convention needs a separate argument. Conversely, proving unavoidable interior overlap for every dual spanning tree excludes hole-bearing edge-connected layouts too, since additional cuts preserve all face images and all interior overlaps.
+
+Connectivity through original vertices alone is insufficient for this reduction: it is the more permissive vertex-unfolding setting. Accidental planar contacts between unrelated faces also do not count as original edge hinges.
+
+For convex faces, any two nonoverlapping faces retained along an edge must lie on opposite sides of the edge's supporting line. Otherwise a small interior neighborhood of a point in the relative interior of that edge lies in both faces. Consequently, a rooted dual tree determines its nonoverlapping development uniquely up to a global plane isometry: each child's edge agreement fixes the two possible placements, and the opposite-side condition fixes the choice. Reflections need not be enumerated independently for each tree.
+
+### Relation to the current code
+
+`Ununfoldability/Edge/Definitions.lean` defines `EdgeUnfoldable` and `RigidEdgeUnfoldable` for the specific five-face pyramid, using a retained dual tree, normalized base placement, edge-length equations, and strict hinge-side constraints. It is not a generic definition for arbitrary convex-faced surfaces.
+
+`Ununfoldability/Vertex/VertexUnfolding.lean` is generic but deliberately allows arbitrary corner partitions and connectivity through retained corners. Its `HasVertexUnfolding` cannot serve as the generic edge-unfolding predicate. A new edge predicate should require connected whole-edge adjacency and isometric intact-face placements. The tree-reduction lemma above belongs between that broad predicate and a finite tree checker.
+
+The new uncompiled source module
+[`Model.lean`](../../../Ununfoldability/Edge/ConvexFaced/Model.lean) defines this
+generic edge predicate on actual surfaces and proves the same-placement tree
+restriction and the equivalence of broad and tree layouts. It also supplies
+the elementary Euler count reductions. The source has not been elaborated or
+kernel-checked. Neither the nine-face surface theorem nor the sharp minimum
+is a declaration in this new module.
+
+## 5. Discovery attempts and verification limits
+
+The eight-face octahedral family obtained by placing two off-plane apices
+over the earlier concave quadrilateral was searched in 3,000 random instances
+and 6,000 subsequent mutations. The best samples retained two nonoverlapping
+trees. Independently contracting an outer edge of the nine-face example also
+produced many nets. These tests found no smaller obstruction; they do not
+prove one is impossible.
+
+For the five-vertex triangular bipyramid, 20,000 exploratory metrics each
+had a net among twelve particular strips. The [local strip theorem](bipyramid-local-unfolding.md)
+proves only the local nonoverlap part. Five global face-pair collisions remain
+to control. A proposed six-tree shortcut was rejected after a counterexample
+to that shortcut was found.
+
+The selected discovery scripts and reports are retained under
+`scripts/edge/discovery/` and `data/edge/discovery/`. They use floating point
+and are not proof inputs. The three production certificate checks use exact
+integer/rational arithmetic and run without an optimizer or external graph
+enumerator. No Lean, Lake, build, compilation, comparator, or CI was run.
+
+## Sources
+
+- **[G02]** Branko Grünbaum, *No-Net Polyhedra*, Geombinatorics 11 (2002), 111–114, especially Conjectures 1–3. [Primary PDF](https://faculty.washington.edu/moishe/branko/BG244.Nonetpolyhedra.pdf)
+- **[LL05]** Anna Lubiw and Brendan Lucier, *Local Overlaps in Unfoldings of Polyhedra*, Fall Workshop on Computational Geometry, 2005/2006. The author-hosted abstract cites a 2005 thesis in preparation; Microsoft's publication record dates the workshop item January 2006. [Coauthor-hosted PDF](https://cs.uwaterloo.ca/~alubiw/papers/localunf.pdf) · [Author publication record](https://www.microsoft.com/en-us/research/publication/local-overlaps-unfoldings-polyhedra/)
+- **[L06]** Brendan Lucier, *Unfolding and Reconstructing Polyhedra*, M.Math. thesis, University of Waterloo (2006), §4.4 and §7. [University record](https://uwspace.uwaterloo.ca/items/69b70b9e-d3ba-4e86-98fc-042f61dea62f) · [University PDF](https://dspacemainprd01.lib.uwaterloo.ca/server/api/core/bitstreams/a6fcf674-1587-4f72-a74f-ca50ece1d230/content)
+- **[ADETU19]** Hugo A. Akitaya, Erik D. Demaine, David Eppstein, Tomohiro Tachi, and Ryuhei Uehara, *Minimal Ununfoldable Polyhedron*, JCDCGGG 2019 extended abstract. [Primary PDF](https://erikdemaine.org/papers/MinimalUnunfoldable_JCDCGGG2019/paper.pdf). The journal successor is *Ununfoldable polyhedra with 6 vertices or 6 faces*, Computational Geometry 103 (2022), 101857. [Author record](https://erikdemaine.org/papers/MinimalUnunfoldable_CGTA/)
+- **[DO25]** Erik D. Demaine and Joseph O'Rourke, *Updates to Chapter 22, Section 22.4: Ununfoldable Polyhedra*, September 3, 2025. [Primary update](https://gfalop.org/updates/22.4.pdf)
+- **[BM07]** Gunnar Brinkmann and Brendan D. McKay, *Fast generation of planar graphs*, expanded version of MATCH 58 (2007), 323–357, Table 9. [Primary PDF](https://users.cecs.anu.edu.au/~bdm/papers/plantri-full.pdf)

@@ -6,6 +6,9 @@
 
 - [The five-face pyramid](edge/pyramid.pdf) proves the obstruction, sharp size bounds, perturbation stability, and longitudinal family. [LaTeX](edge/pyramid.tex)
 - [Lean geometry](../../Ununfoldability/Edge/RigidPlacement) proves the relation between free rigid placements and the canonical development. [Interval and tree proofs](../../Ununfoldability/Edge) and [certificate data](../../Ununfoldability/Edge/Data) give the real parameter obstruction.
+- [Convex-faced minima: current status](edge/convex-faced-minima.md) records the corrected nine-face literature baseline and the unresolved geometric classification.
+- [Known nine-face obstruction, exact replay](edge/convex-faced-nine.md) gives explicit rational coordinates and checks all 1,815 dual trees.
+- [At most five convex faces unfold](edge/five-face-convex-lower-bound.md) gives the structural lower bound, including flat subdivisions.
 
 ## Vertex unfolding
 

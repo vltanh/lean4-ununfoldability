@@ -25,8 +25,8 @@ Each class is strictly contained in the class below it. A counterexample under a
 | Assumptions | Edge unfolding | Vertex unfolding |
 | --- | --- | --- |
 | Topologically convex, concave faces allowed | **This project.** Sharp minima of five vertices, eight edges, and five faces. One pyramid attains all three. Lean checks its rigid edge-tree obstruction and normalized real family. | **This project.** Sharp minima $V_{\min}=10$, $E_{\min}=15$, $F_{\min}=7$, attained by one example, and a family requiring exactly $k+1$ pieces. The full minimum theorem now has an **uncompiled Lean draft**, including actual surfaces, general vertex unfoldings, complete census coverage, every residual, and the sharp example. [Count-minima proof](docs/proof/vertex/count-minima.md) · [Exact Lean status](docs/proof/vertex/lean-formalization.md). |
-| Topologically convex, every original face convex | **Published examples.** Bern et al. give convex-faced spiked tetrahedra. Grünbaum gives a star-shaped example with thirteen convex faces. The sharp minima for the convex-faced class remain open. | **Open.** Does every such surface admit a vertex unfolding with its original polygonal faces intact? The published simplicial theorem answers yes when every original face is triangular. |
-| Geometrically convex | **External, Lean-verified.** Barish's registered triangulated counterexample refutes Dürer's conjecture. The sharp size minima remain open. | **Open.** Does every convex polyhedron admit a vertex unfolding of its original polygonal facets? The simplicial theorem applies to convex polyhedra with triangular facets, including Barish's example. |
+| Topologically convex, every original face convex | **Minimum still open.** Lubiw–Lucier give a star-shaped example with **nine** convex faces, improving Grünbaum's thirteen. This continuation supplies an [explicit exact replay](docs/proof/edge/convex-faced-nine.md) with counts `(8,15,9)` and a [proof that at most five faces unfold](docs/proof/edge/five-face-convex-lower-bound.md). Thus `6 ≤ F_min ≤ 9`; matching vertex, edge, and face minima are not proved. | **Open.** Does every such surface admit a vertex unfolding with its original polygonal faces intact? The published simplicial theorem answers yes when every original face is triangular. |
+| Geometrically convex | **External claim.** Barish's pinned repository reports a triangulated counterexample and local independent-kernel checks. Its README says official Palomar verification has not been performed; this project has not audited that proof. See [provenance](docs/prior-work.md). | **Open.** Does every convex polyhedron admit a vertex unfolding of its original polygonal facets? The simplicial theorem applies to convex polyhedra with triangular facets. |
 
 [Detailed results](docs/results.md) · [Sources and open questions](docs/prior-work.md)
 
@@ -38,6 +38,22 @@ The Palomar package selects these statements about `RigidEdgeUnfoldable`. The sp
 | `family_edgeCounterexample` | There is no nonoverlapping rigid edge-tree net for any real $0<r\le1$. |
 
 [Challenge](Palomar/Challenge.lean) · [Solution](Palomar/Solution.lean) · [Statement correspondence](docs/definitions.md#conventional-unfoldings)
+
+## Convex-faced minimum continuation
+
+The [current research note](docs/proof/edge/convex-faced-minima.md) corrects the
+literature baseline and separates the known upper bound from the unresolved
+minimum. The exact nine-face checker verifies all 1,815 dual spanning trees
+using only integer and rational arithmetic. The new
+[generic Lean edge model](Ununfoldability/Edge/ConvexFaced/Model.lean) is an
+**uncompiled draft** and proves the spanning-tree reduction at source level.
+No new sharp minimum or Lean theorem about the nine-face surface is claimed.
+
+```sh
+python scripts/edge/convex_faced_nine_certificate.py
+```
+
+No Lean, Lake, build, compilation, or kernel audit is part of this continuation.
 
 ## Proof outline
 
@@ -51,7 +67,7 @@ The Palomar package selects these statements about `RigidEdgeUnfoldable`. The sp
 
 Akitaya et al. published edge obstructions with six faces or six vertices and posed the five-face and five-vertex cases as Conjecture 9. Their vertex minimum question refers to the published twenty-vertex, twelve-face example of Abel, Demaine, and Demaine. The present manuscript gives the sharper results in the same topological class. [Akitaya et al.](https://doi.org/10.1016/j.comgeo.2021.101857) · [Abel et al.](https://erikdemaine.org/papers/VertexUnunfoldable_CCCG2011/)
 
-Bern et al. and Grünbaum address convex-faced surfaces. Barish addresses geometric convexity in an independent Palomar entry. Demaine et al.'s vertex-unfolding theorem assumes a simplicial surface. [Prior work and provenance](docs/prior-work.md)
+Bern et al., Grünbaum, and Lubiw–Lucier address convex-faced surfaces. Barish's independent repository addresses geometric convexity. Demaine et al.'s vertex-unfolding theorem assumes a simplicial surface. [Prior work and provenance](docs/prior-work.md)
 
 ## Layout
 

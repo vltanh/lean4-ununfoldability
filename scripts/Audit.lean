@@ -13,6 +13,9 @@ import all Ununfoldability.Edge
 import all Ununfoldability.Edge.Cells
 import all Ununfoldability.Edge.Certificate
 import all Ununfoldability.Edge.Combinatorics
+import all Ununfoldability.Edge.ConvexFaced
+import all Ununfoldability.Edge.ConvexFaced.AngleBudget
+import all Ununfoldability.Edge.ConvexFaced.Model
 import all Ununfoldability.Edge.Cover
 import all Ununfoldability.Edge.Data
 import all Ununfoldability.Edge.Data.Part00
