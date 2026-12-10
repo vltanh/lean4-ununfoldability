@@ -2,7 +2,9 @@
 
 Research draft, 9 December 2026. This note records the complete proof
 architecture, geometric residual arguments, and exact finite certificates.
-No Lean formalization or Lean compilation is claimed for this extension.
+Lean components have since been added for the finite support reductions and
+geometric ingredients. The unconditional minimum theorem remains unformalized;
+see the [exact Lean status](lean-formalization.md).
 
 ## 1. The sharp minima
 
@@ -395,7 +397,9 @@ certificates. Large JSON certificates may be distributed as deterministic
 gzip files; the verifiers accept these without an extra dependency.
 
 This is a computer-assisted finite classification combined with geometric
-proofs. It is not a Lean-checked result. The existing ten-vertex obstruction
+proofs. The full geometric theorem is not yet a Lean-checked result, although
+substantial components are now formalized in
+[the vertex library](lean-formalization.md). The existing ten-vertex obstruction
 and the earlier small-face/exceptional-face theorems remain mathematical
 dependencies. The edge-unfolding manuscript and its formalization are not
 altered by this extension.

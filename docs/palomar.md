@@ -19,3 +19,8 @@ edge library. [Verification commands](verification.md) · [Scope](definitions.md
 The dispatchable [preflight workflow](../.github/workflows/palomar_preflight.yml)
 supplies both package paths to the pinned verifier. Palomar submission uses a
 public GitHub repository and an immutable commit. [Registry policy](https://github.com/PalomarRegistry/PalomarPolicy/blob/main/CONTRIBUTING.md)
+
+The new vertex library is not a second Palomar submission. It formalizes
+finite support reductions and geometric ingredients, while the unconditional
+minimum theorem and its embedded-surface foundations remain unfinished.
+[Vertex formalization status](proof/vertex/lean-formalization.md).

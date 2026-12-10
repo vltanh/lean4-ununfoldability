@@ -10,7 +10,7 @@ python3 scripts/sync_challenge_defs.py --check
 lake env lake comparator --config=Palomar/comparator.json
 ```
 
-The axiom audit covers the edge library and Palomar Solution, including private declarations, and requires only `propext`, `Classical.choice`, and `Quot.sound`. The Challenge imports Mathlib and declares the statements to be compared. Its deliberate `sorry` proofs are outside the Solution and axiom audit.
+The axiom audit covers the edge and vertex libraries and Palomar Solution, including private declarations, and requires only `propext`, `Classical.choice`, and `Quot.sound`. The Challenge imports Mathlib and declares the statements to be compared. Its deliberate `sorry` proofs are outside the Solution and axiom audit.
 
 The family certificate is ordinary Lean data. Kernel reduction checks each parameter cell, and the real soundness proofs transfer the resulting inclusions and inequalities to strict interior overlap. The intervals cover $[0,1]$ and the physical family is $0<r\le1$.
 
@@ -49,4 +49,33 @@ The [count-minima proof](proof/vertex/count-minima.md) establishes that every to
 python3 scripts/vertex/minima/verify_minima.py
 ```
 
-This replay uses only the Python standard library, with third-party site packages disabled. It verifies the exhaustive incidence certificate, 1,604,625 support-model assignments, every weak-hull refinement and geometric completion alternative, and the smaller printed hand tables. The final count is zero unresolved cases. Coplanarity, notch, and affine-height arguments are proved in the companion notes and independently audited; they are mathematical premises of the finite replay. No Lean formalization or compilation is claimed for these new lower bounds.
+This replay uses only the Python standard library, with third-party site packages disabled. It verifies the exhaustive incidence certificate, 1,604,625 support-model assignments, every weak-hull refinement and geometric completion alternative, and the smaller printed hand tables. The final count is zero unresolved cases. Coplanarity, notch, and affine-height arguments are proved in the companion notes and independently audited; they are mathematical premises of this Python replay.
+
+The vertex Lean components have a separate build and axiom audit:
+
+```sh
+lake build Ununfoldability.Vertex
+lake env lean scripts/AuditVertex.lean
+python3 scripts/vertex/minima/export_lean_certificate.py --check
+python3 scripts/vertex/minima/export_lean_incidence.py --check
+python3 -S scripts/vertex/minima/noncrossing_trails.py
+```
+
+The source exporters are optional maintenance tools. Lean reads only committed
+Lean data and verifies its own certificate predicates. The geometry modules
+prove actual rigid placements, support-function results, the global-hull
+exclusion, and residual scalar implications. They do not yet prove the full
+geometric minimum theorem or the exhaustion of arbitrary embedded polyhedral
+inputs. [Statement boundaries and remaining obligations](proof/vertex/lean-formalization.md).
+
+To bound peak memory, the optional sequential build driver checks the same
+Lean files and resumes only from matching source, dependency, toolchain, and
+artifact hashes:
+
+```sh
+lake env python3 scripts/vertex/minima/check_lean.py
+```
+
+`scripts/AuditVertexGeometry.lean` separately audits the geometry and generic
+checkers without importing the generated finite data. The full vertex audit
+also covers every generated certificate proof and its private declarations.

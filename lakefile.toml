@@ -3,6 +3,9 @@ version = "0.1.0"
 defaultTargets = ["Ununfoldability", "Palomar"]
 fixedToolchain = true
 requiresModuleSystem = true
+# Bound the memory of the generated kernel-replay proofs. Lake can still
+# build independent modules in parallel.
+moreLeanArgs = ["-j1", "-DElab.async=false"]
 
 [[require]]
 name = "mathlib"

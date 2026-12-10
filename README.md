@@ -24,7 +24,7 @@ Each class is strictly contained in the class below it. A counterexample under a
 
 | Assumptions | Edge unfolding | Vertex unfolding |
 | --- | --- | --- |
-| Topologically convex, concave faces allowed | **This project.** Sharp minima of five vertices, eight edges, and five faces. One pyramid attains all three. Lean checks its rigid edge-tree obstruction and normalized real family. | **This project.** Sharp minima $V_{\min}=10$, $E_{\min}=15$, $F_{\min}=7$, attained by one example, and a family requiring exactly $k+1$ pieces. The vertex/edge lower bounds combine geometric proofs with independently replayed finite certificates; they are not Lean formalizations. [Count-minima proof](docs/proof/vertex/count-minima.md). |
+| Topologically convex, concave faces allowed | **This project.** Sharp minima of five vertices, eight edges, and five faces. One pyramid attains all three. Lean checks its rigid edge-tree obstruction and normalized real family. | **This project.** Sharp minima $V_{\min}=10$, $E_{\min}=15$, $F_{\min}=7$, attained by one example, and a family requiring exactly $k+1$ pieces. The vertex/edge lower bounds combine geometric proofs with independently replayed finite certificates. Lean now formalizes support certificates and geometric components; the full minimum theorem is not yet formalized. [Count-minima proof](docs/proof/vertex/count-minima.md) · [Exact Lean status](docs/proof/vertex/lean-formalization.md). |
 | Topologically convex, every original face convex | **Published examples.** Bern et al. give convex-faced spiked tetrahedra. Grünbaum gives a star-shaped example with thirteen convex faces. The sharp minima for the convex-faced class remain open. | **Open.** Does every such surface admit a vertex unfolding with its original polygonal faces intact? The published simplicial theorem answers yes when every original face is triangular. |
 | Geometrically convex | **External, Lean-verified.** Barish's registered triangulated counterexample refutes Dürer's conjecture. The sharp size minima remain open. | **Open.** Does every convex polyhedron admit a vertex unfolding of its original polygonal facets? The simplicial theorem applies to convex polyhedra with triangular facets, including Barish's example. |
 
@@ -58,6 +58,7 @@ Bern et al. and Grünbaum address convex-faced surfaces. Barish addresses geomet
 ```text
 Ununfoldability.lean        Lean library entry point
 Ununfoldability/Edge/       pyramid model, rigid placements, and certificate replay
+Ununfoldability/Vertex/     support geometry, count reduction, and finite certificates
 Palomar/                    Challenge, Solution, Comparator, and metadata
 docs/paper/                 manuscript and LaTeX sources
 docs/proof/                 detailed edge and vertex proofs
@@ -79,4 +80,9 @@ lake env lake comparator --config=Palomar/comparator.json
 ```
 
 [Verification guide](docs/verification.md) · [Palomar package](docs/palomar.md) · [Credits](docs/CREDITS.md) · [Apache-2.0 license](LICENSE)
+
+The vertex components can be checked separately with `lake build Ununfoldability.Vertex`
+and `lake env lean scripts/AuditVertex.lean`. Their statement boundaries and
+the remaining global proof obligations are documented in the
+[vertex formalization status](docs/proof/vertex/lean-formalization.md).
 
