@@ -784,781 +784,781 @@ def catalogue : List Entry :=
 
 theorem catalogue_checked (e : Entry) (he : e ∈ catalogue) :
     checkTreeEntry e = true := by
-  simp only [catalogue, List.mem_append] at he
-  rcases he with he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he
-  · exact Part00.entries_checked e he
-  · exact Part01.entries_checked e he
-  · exact Part02.entries_checked e he
-  · exact Part03.entries_checked e he
-  · exact Part04.entries_checked e he
-  · exact Part05.entries_checked e he
-  · exact Part06.entries_checked e he
-  · exact Part07.entries_checked e he
-  · exact Part08.entries_checked e he
-  · exact Part09.entries_checked e he
-  · exact Part10.entries_checked e he
-  · exact Part11.entries_checked e he
-  · exact Part12.entries_checked e he
-  · exact Part13.entries_checked e he
-  · exact Part14.entries_checked e he
-  · exact Part15.entries_checked e he
-  · exact Part16.entries_checked e he
-  · exact Part17.entries_checked e he
-  · exact Part18.entries_checked e he
-  · exact Part19.entries_checked e he
-  · exact Part20.entries_checked e he
-  · exact Part21.entries_checked e he
-  · exact Part22.entries_checked e he
-  · exact Part23.entries_checked e he
-  · exact Part24.entries_checked e he
-  · exact Part25.entries_checked e he
-  · exact Part26.entries_checked e he
-  · exact Part27.entries_checked e he
-  · exact Part28.entries_checked e he
-  · exact Part29.entries_checked e he
-  · exact Part30.entries_checked e he
-  · exact Part31.entries_checked e he
-  · exact Part32.entries_checked e he
-  · exact Part33.entries_checked e he
-  · exact Part34.entries_checked e he
-  · exact Part35.entries_checked e he
-  · exact Part36.entries_checked e he
-  · exact Part37.entries_checked e he
-  · exact Part38.entries_checked e he
-  · exact Part39.entries_checked e he
-  · exact Part40.entries_checked e he
-  · exact Part41.entries_checked e he
-  · exact Part42.entries_checked e he
-  · exact Part43.entries_checked e he
-  · exact Part44.entries_checked e he
-  · exact Part45.entries_checked e he
-  · exact Part46.entries_checked e he
-  · exact Part47.entries_checked e he
-  · exact Part48.entries_checked e he
-  · exact Part49.entries_checked e he
-  · exact Part50.entries_checked e he
-  · exact Part51.entries_checked e he
-  · exact Part52.entries_checked e he
-  · exact Part53.entries_checked e he
-  · exact Part54.entries_checked e he
-  · exact Part55.entries_checked e he
-  · exact Part56.entries_checked e he
-  · exact Part57.entries_checked e he
-  · exact Part58.entries_checked e he
-  · exact Part59.entries_checked e he
-  · exact Part60.entries_checked e he
-  · exact Part61.entries_checked e he
-  · exact Part62.entries_checked e he
-  · exact Part63.entries_checked e he
-  · exact Part64.entries_checked e he
-  · exact Part65.entries_checked e he
-  · exact Part66.entries_checked e he
-  · exact Part67.entries_checked e he
-  · exact Part68.entries_checked e he
-  · exact Part69.entries_checked e he
-  · exact Part70.entries_checked e he
-  · exact Part71.entries_checked e he
-  · exact Part72.entries_checked e he
-  · exact Part73.entries_checked e he
-  · exact Part74.entries_checked e he
-  · exact Part75.entries_checked e he
-  · exact Part76.entries_checked e he
-  · exact Part77.entries_checked e he
-  · exact Part78.entries_checked e he
-  · exact Part79.entries_checked e he
-  · exact Part80.entries_checked e he
-  · exact Part81.entries_checked e he
-  · exact Part82.entries_checked e he
-  · exact Part83.entries_checked e he
-  · exact Part84.entries_checked e he
-  · exact Part85.entries_checked e he
-  · exact Part86.entries_checked e he
-  · exact Part87.entries_checked e he
-  · exact Part88.entries_checked e he
-  · exact Part89.entries_checked e he
-  · exact Part90.entries_checked e he
-  · exact Part91.entries_checked e he
-  · exact Part92.entries_checked e he
-  · exact Part93.entries_checked e he
-  · exact Part94.entries_checked e he
-  · exact Part95.entries_checked e he
-  · exact Part96.entries_checked e he
-  · exact Part97.entries_checked e he
-  · exact Part98.entries_checked e he
-  · exact Part99.entries_checked e he
-  · exact Part100.entries_checked e he
-  · exact Part101.entries_checked e he
-  · exact Part102.entries_checked e he
-  · exact Part103.entries_checked e he
-  · exact Part104.entries_checked e he
-  · exact Part105.entries_checked e he
-  · exact Part106.entries_checked e he
-  · exact Part107.entries_checked e he
-  · exact Part108.entries_checked e he
-  · exact Part109.entries_checked e he
-  · exact Part110.entries_checked e he
-  · exact Part111.entries_checked e he
-  · exact Part112.entries_checked e he
-  · exact Part113.entries_checked e he
-  · exact Part114.entries_checked e he
-  · exact Part115.entries_checked e he
-  · exact Part116.entries_checked e he
-  · exact Part117.entries_checked e he
-  · exact Part118.entries_checked e he
-  · exact Part119.entries_checked e he
-  · exact Part120.entries_checked e he
-  · exact Part121.entries_checked e he
-  · exact Part122.entries_checked e he
-  · exact Part123.entries_checked e he
-  · exact Part124.entries_checked e he
-  · exact Part125.entries_checked e he
-  · exact Part126.entries_checked e he
-  · exact Part127.entries_checked e he
-  · exact Part128.entries_checked e he
-  · exact Part129.entries_checked e he
-  · exact Part130.entries_checked e he
-  · exact Part131.entries_checked e he
-  · exact Part132.entries_checked e he
-  · exact Part133.entries_checked e he
-  · exact Part134.entries_checked e he
-  · exact Part135.entries_checked e he
-  · exact Part136.entries_checked e he
-  · exact Part137.entries_checked e he
-  · exact Part138.entries_checked e he
-  · exact Part139.entries_checked e he
-  · exact Part140.entries_checked e he
-  · exact Part141.entries_checked e he
-  · exact Part142.entries_checked e he
-  · exact Part143.entries_checked e he
-  · exact Part144.entries_checked e he
-  · exact Part145.entries_checked e he
-  · exact Part146.entries_checked e he
-  · exact Part147.entries_checked e he
-  · exact Part148.entries_checked e he
-  · exact Part149.entries_checked e he
-  · exact Part150.entries_checked e he
-  · exact Part151.entries_checked e he
-  · exact Part152.entries_checked e he
-  · exact Part153.entries_checked e he
-  · exact Part154.entries_checked e he
-  · exact Part155.entries_checked e he
-  · exact Part156.entries_checked e he
-  · exact Part157.entries_checked e he
-  · exact Part158.entries_checked e he
-  · exact Part159.entries_checked e he
-  · exact Part160.entries_checked e he
-  · exact Part161.entries_checked e he
-  · exact Part162.entries_checked e he
-  · exact Part163.entries_checked e he
-  · exact Part164.entries_checked e he
-  · exact Part165.entries_checked e he
-  · exact Part166.entries_checked e he
-  · exact Part167.entries_checked e he
-  · exact Part168.entries_checked e he
-  · exact Part169.entries_checked e he
-  · exact Part170.entries_checked e he
-  · exact Part171.entries_checked e he
-  · exact Part172.entries_checked e he
-  · exact Part173.entries_checked e he
-  · exact Part174.entries_checked e he
-  · exact Part175.entries_checked e he
-  · exact Part176.entries_checked e he
-  · exact Part177.entries_checked e he
-  · exact Part178.entries_checked e he
-  · exact Part179.entries_checked e he
-  · exact Part180.entries_checked e he
-  · exact Part181.entries_checked e he
-  · exact Part182.entries_checked e he
-  · exact Part183.entries_checked e he
-  · exact Part184.entries_checked e he
-  · exact Part185.entries_checked e he
-  · exact Part186.entries_checked e he
-  · exact Part187.entries_checked e he
-  · exact Part188.entries_checked e he
-  · exact Part189.entries_checked e he
-  · exact Part190.entries_checked e he
-  · exact Part191.entries_checked e he
-  · exact Part192.entries_checked e he
-  · exact Part193.entries_checked e he
-  · exact Part194.entries_checked e he
-  · exact Part195.entries_checked e he
-  · exact Part196.entries_checked e he
-  · exact Part197.entries_checked e he
-  · exact Part198.entries_checked e he
-  · exact Part199.entries_checked e he
-  · exact Part200.entries_checked e he
-  · exact Part201.entries_checked e he
-  · exact Part202.entries_checked e he
-  · exact Part203.entries_checked e he
-  · exact Part204.entries_checked e he
-  · exact Part205.entries_checked e he
-  · exact Part206.entries_checked e he
-  · exact Part207.entries_checked e he
-  · exact Part208.entries_checked e he
-  · exact Part209.entries_checked e he
-  · exact Part210.entries_checked e he
-  · exact Part211.entries_checked e he
-  · exact Part212.entries_checked e he
-  · exact Part213.entries_checked e he
-  · exact Part214.entries_checked e he
-  · exact Part215.entries_checked e he
-  · exact Part216.entries_checked e he
-  · exact Part217.entries_checked e he
-  · exact Part218.entries_checked e he
-  · exact Part219.entries_checked e he
-  · exact Part220.entries_checked e he
-  · exact Part221.entries_checked e he
-  · exact Part222.entries_checked e he
-  · exact Part223.entries_checked e he
-  · exact Part224.entries_checked e he
-  · exact Part225.entries_checked e he
-  · exact Part226.entries_checked e he
-  · exact Part227.entries_checked e he
-  · exact Part228.entries_checked e he
-  · exact Part229.entries_checked e he
-  · exact Part230.entries_checked e he
-  · exact Part231.entries_checked e he
-  · exact Part232.entries_checked e he
-  · exact Part233.entries_checked e he
-  · exact Part234.entries_checked e he
-  · exact Part235.entries_checked e he
-  · exact Part236.entries_checked e he
-  · exact Part237.entries_checked e he
-  · exact Part238.entries_checked e he
-  · exact Part239.entries_checked e he
-  · exact Part240.entries_checked e he
-  · exact Part241.entries_checked e he
-  · exact Part242.entries_checked e he
-  · exact Part243.entries_checked e he
-  · exact Part244.entries_checked e he
-  · exact Part245.entries_checked e he
-  · exact Part246.entries_checked e he
-  · exact Part247.entries_checked e he
-  · exact Part248.entries_checked e he
-  · exact Part249.entries_checked e he
-  · exact Part250.entries_checked e he
-  · exact Part251.entries_checked e he
-  · exact Part252.entries_checked e he
-  · exact Part253.entries_checked e he
-  · exact Part254.entries_checked e he
-  · exact Part255.entries_checked e he
-  · exact Part256.entries_checked e he
-  · exact Part257.entries_checked e he
-  · exact Part258.entries_checked e he
-  · exact Part259.entries_checked e he
-  · exact Part260.entries_checked e he
-  · exact Part261.entries_checked e he
-  · exact Part262.entries_checked e he
-  · exact Part263.entries_checked e he
-  · exact Part264.entries_checked e he
-  · exact Part265.entries_checked e he
-  · exact Part266.entries_checked e he
-  · exact Part267.entries_checked e he
-  · exact Part268.entries_checked e he
-  · exact Part269.entries_checked e he
-  · exact Part270.entries_checked e he
-  · exact Part271.entries_checked e he
-  · exact Part272.entries_checked e he
-  · exact Part273.entries_checked e he
-  · exact Part274.entries_checked e he
-  · exact Part275.entries_checked e he
-  · exact Part276.entries_checked e he
-  · exact Part277.entries_checked e he
-  · exact Part278.entries_checked e he
-  · exact Part279.entries_checked e he
-  · exact Part280.entries_checked e he
-  · exact Part281.entries_checked e he
-  · exact Part282.entries_checked e he
-  · exact Part283.entries_checked e he
-  · exact Part284.entries_checked e he
-  · exact Part285.entries_checked e he
-  · exact Part286.entries_checked e he
-  · exact Part287.entries_checked e he
-  · exact Part288.entries_checked e he
-  · exact Part289.entries_checked e he
-  · exact Part290.entries_checked e he
-  · exact Part291.entries_checked e he
-  · exact Part292.entries_checked e he
-  · exact Part293.entries_checked e he
-  · exact Part294.entries_checked e he
-  · exact Part295.entries_checked e he
-  · exact Part296.entries_checked e he
-  · exact Part297.entries_checked e he
-  · exact Part298.entries_checked e he
-  · exact Part299.entries_checked e he
-  · exact Part300.entries_checked e he
-  · exact Part301.entries_checked e he
-  · exact Part302.entries_checked e he
-  · exact Part303.entries_checked e he
-  · exact Part304.entries_checked e he
-  · exact Part305.entries_checked e he
-  · exact Part306.entries_checked e he
-  · exact Part307.entries_checked e he
-  · exact Part308.entries_checked e he
-  · exact Part309.entries_checked e he
-  · exact Part310.entries_checked e he
-  · exact Part311.entries_checked e he
-  · exact Part312.entries_checked e he
-  · exact Part313.entries_checked e he
-  · exact Part314.entries_checked e he
-  · exact Part315.entries_checked e he
-  · exact Part316.entries_checked e he
-  · exact Part317.entries_checked e he
-  · exact Part318.entries_checked e he
-  · exact Part319.entries_checked e he
-  · exact Part320.entries_checked e he
-  · exact Part321.entries_checked e he
-  · exact Part322.entries_checked e he
-  · exact Part323.entries_checked e he
-  · exact Part324.entries_checked e he
-  · exact Part325.entries_checked e he
-  · exact Part326.entries_checked e he
-  · exact Part327.entries_checked e he
-  · exact Part328.entries_checked e he
-  · exact Part329.entries_checked e he
-  · exact Part330.entries_checked e he
-  · exact Part331.entries_checked e he
-  · exact Part332.entries_checked e he
-  · exact Part333.entries_checked e he
-  · exact Part334.entries_checked e he
-  · exact Part335.entries_checked e he
-  · exact Part336.entries_checked e he
-  · exact Part337.entries_checked e he
-  · exact Part338.entries_checked e he
-  · exact Part339.entries_checked e he
-  · exact Part340.entries_checked e he
-  · exact Part341.entries_checked e he
-  · exact Part342.entries_checked e he
-  · exact Part343.entries_checked e he
-  · exact Part344.entries_checked e he
-  · exact Part345.entries_checked e he
-  · exact Part346.entries_checked e he
-  · exact Part347.entries_checked e he
-  · exact Part348.entries_checked e he
-  · exact Part349.entries_checked e he
-  · exact Part350.entries_checked e he
-  · exact Part351.entries_checked e he
-  · exact Part352.entries_checked e he
-  · exact Part353.entries_checked e he
-  · exact Part354.entries_checked e he
-  · exact Part355.entries_checked e he
-  · exact Part356.entries_checked e he
-  · exact Part357.entries_checked e he
-  · exact Part358.entries_checked e he
-  · exact Part359.entries_checked e he
-  · exact Part360.entries_checked e he
-  · exact Part361.entries_checked e he
-  · exact Part362.entries_checked e he
-  · exact Part363.entries_checked e he
-  · exact Part364.entries_checked e he
-  · exact Part365.entries_checked e he
-  · exact Part366.entries_checked e he
-  · exact Part367.entries_checked e he
-  · exact Part368.entries_checked e he
-  · exact Part369.entries_checked e he
-  · exact Part370.entries_checked e he
-  · exact Part371.entries_checked e he
-  · exact Part372.entries_checked e he
-  · exact Part373.entries_checked e he
-  · exact Part374.entries_checked e he
-  · exact Part375.entries_checked e he
-  · exact Part376.entries_checked e he
-  · exact Part377.entries_checked e he
-  · exact Part378.entries_checked e he
-  · exact Part379.entries_checked e he
-  · exact Part380.entries_checked e he
-  · exact Part381.entries_checked e he
-  · exact Part382.entries_checked e he
-  · exact Part383.entries_checked e he
+  revert e
+  unfold catalogue
+  refine List.forall_mem_append.mpr ⟨?_, Part383.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part382.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part381.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part380.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part379.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part378.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part377.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part376.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part375.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part374.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part373.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part372.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part371.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part370.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part369.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part368.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part367.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part366.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part365.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part364.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part363.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part362.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part361.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part360.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part359.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part358.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part357.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part356.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part355.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part354.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part353.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part352.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part351.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part350.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part349.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part348.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part347.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part346.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part345.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part344.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part343.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part342.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part341.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part340.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part339.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part338.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part337.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part336.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part335.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part334.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part333.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part332.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part331.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part330.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part329.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part328.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part327.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part326.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part325.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part324.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part323.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part322.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part321.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part320.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part319.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part318.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part317.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part316.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part315.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part314.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part313.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part312.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part311.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part310.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part309.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part308.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part307.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part306.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part305.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part304.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part303.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part302.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part301.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part300.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part299.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part298.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part297.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part296.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part295.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part294.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part293.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part292.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part291.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part290.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part289.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part288.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part287.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part286.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part285.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part284.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part283.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part282.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part281.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part280.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part279.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part278.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part277.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part276.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part275.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part274.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part273.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part272.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part271.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part270.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part269.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part268.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part267.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part266.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part265.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part264.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part263.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part262.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part261.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part260.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part259.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part258.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part257.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part256.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part255.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part254.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part253.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part252.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part251.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part250.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part249.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part248.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part247.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part246.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part245.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part244.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part243.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part242.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part241.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part240.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part239.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part238.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part237.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part236.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part235.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part234.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part233.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part232.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part231.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part230.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part229.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part228.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part227.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part226.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part225.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part224.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part223.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part222.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part221.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part220.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part219.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part218.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part217.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part216.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part215.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part214.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part213.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part212.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part211.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part210.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part209.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part208.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part207.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part206.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part205.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part204.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part203.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part202.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part201.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part200.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part199.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part198.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part197.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part196.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part195.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part194.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part193.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part192.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part191.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part190.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part189.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part188.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part187.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part186.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part185.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part184.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part183.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part182.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part181.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part180.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part179.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part178.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part177.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part176.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part175.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part174.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part173.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part172.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part171.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part170.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part169.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part168.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part167.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part166.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part165.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part164.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part163.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part162.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part161.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part160.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part159.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part158.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part157.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part156.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part155.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part154.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part153.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part152.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part151.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part150.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part149.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part148.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part147.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part146.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part145.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part144.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part143.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part142.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part141.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part140.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part139.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part138.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part137.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part136.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part135.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part134.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part133.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part132.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part131.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part130.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part129.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part128.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part127.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part126.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part125.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part124.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part123.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part122.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part121.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part120.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part119.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part118.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part117.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part116.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part115.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part114.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part113.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part112.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part111.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part110.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part109.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part108.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part107.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part106.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part105.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part104.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part103.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part102.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part101.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part100.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part99.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part98.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part97.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part96.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part95.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part94.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part93.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part92.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part91.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part90.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part89.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part88.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part87.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part86.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part85.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part84.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part83.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part82.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part81.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part80.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part79.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part78.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part77.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part76.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part75.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part74.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part73.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part72.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part71.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part70.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part69.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part68.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part67.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part66.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part65.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part64.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part63.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part62.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part61.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part60.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part59.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part58.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part57.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part56.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part55.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part54.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part53.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part52.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part51.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part50.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part49.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part48.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part47.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part46.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part45.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part44.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part43.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part42.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part41.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part40.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part39.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part38.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part37.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part36.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part35.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part34.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part33.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part32.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part31.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part30.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part29.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part28.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part27.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part26.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part25.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part24.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part23.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part22.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part21.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part20.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part19.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part18.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part17.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part16.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part15.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part14.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part13.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part12.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part11.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part10.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part09.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part08.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part07.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part06.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part05.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part04.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part03.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part02.entries_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part01.entries_checked⟩
+  exact Part00.entries_checked
 
 theorem catalogue_noncrossing (e : Entry) (he : e ∈ catalogue) :
     ∃ rotations, checkNoncrossingWitnesses e.incidence rotations e.trails = true := by
-  simp only [catalogue, List.mem_append] at he
-  rcases he with he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he | he
-  · exact Part00.entries_noncrossing e he
-  · exact Part01.entries_noncrossing e he
-  · exact Part02.entries_noncrossing e he
-  · exact Part03.entries_noncrossing e he
-  · exact Part04.entries_noncrossing e he
-  · exact Part05.entries_noncrossing e he
-  · exact Part06.entries_noncrossing e he
-  · exact Part07.entries_noncrossing e he
-  · exact Part08.entries_noncrossing e he
-  · exact Part09.entries_noncrossing e he
-  · exact Part10.entries_noncrossing e he
-  · exact Part11.entries_noncrossing e he
-  · exact Part12.entries_noncrossing e he
-  · exact Part13.entries_noncrossing e he
-  · exact Part14.entries_noncrossing e he
-  · exact Part15.entries_noncrossing e he
-  · exact Part16.entries_noncrossing e he
-  · exact Part17.entries_noncrossing e he
-  · exact Part18.entries_noncrossing e he
-  · exact Part19.entries_noncrossing e he
-  · exact Part20.entries_noncrossing e he
-  · exact Part21.entries_noncrossing e he
-  · exact Part22.entries_noncrossing e he
-  · exact Part23.entries_noncrossing e he
-  · exact Part24.entries_noncrossing e he
-  · exact Part25.entries_noncrossing e he
-  · exact Part26.entries_noncrossing e he
-  · exact Part27.entries_noncrossing e he
-  · exact Part28.entries_noncrossing e he
-  · exact Part29.entries_noncrossing e he
-  · exact Part30.entries_noncrossing e he
-  · exact Part31.entries_noncrossing e he
-  · exact Part32.entries_noncrossing e he
-  · exact Part33.entries_noncrossing e he
-  · exact Part34.entries_noncrossing e he
-  · exact Part35.entries_noncrossing e he
-  · exact Part36.entries_noncrossing e he
-  · exact Part37.entries_noncrossing e he
-  · exact Part38.entries_noncrossing e he
-  · exact Part39.entries_noncrossing e he
-  · exact Part40.entries_noncrossing e he
-  · exact Part41.entries_noncrossing e he
-  · exact Part42.entries_noncrossing e he
-  · exact Part43.entries_noncrossing e he
-  · exact Part44.entries_noncrossing e he
-  · exact Part45.entries_noncrossing e he
-  · exact Part46.entries_noncrossing e he
-  · exact Part47.entries_noncrossing e he
-  · exact Part48.entries_noncrossing e he
-  · exact Part49.entries_noncrossing e he
-  · exact Part50.entries_noncrossing e he
-  · exact Part51.entries_noncrossing e he
-  · exact Part52.entries_noncrossing e he
-  · exact Part53.entries_noncrossing e he
-  · exact Part54.entries_noncrossing e he
-  · exact Part55.entries_noncrossing e he
-  · exact Part56.entries_noncrossing e he
-  · exact Part57.entries_noncrossing e he
-  · exact Part58.entries_noncrossing e he
-  · exact Part59.entries_noncrossing e he
-  · exact Part60.entries_noncrossing e he
-  · exact Part61.entries_noncrossing e he
-  · exact Part62.entries_noncrossing e he
-  · exact Part63.entries_noncrossing e he
-  · exact Part64.entries_noncrossing e he
-  · exact Part65.entries_noncrossing e he
-  · exact Part66.entries_noncrossing e he
-  · exact Part67.entries_noncrossing e he
-  · exact Part68.entries_noncrossing e he
-  · exact Part69.entries_noncrossing e he
-  · exact Part70.entries_noncrossing e he
-  · exact Part71.entries_noncrossing e he
-  · exact Part72.entries_noncrossing e he
-  · exact Part73.entries_noncrossing e he
-  · exact Part74.entries_noncrossing e he
-  · exact Part75.entries_noncrossing e he
-  · exact Part76.entries_noncrossing e he
-  · exact Part77.entries_noncrossing e he
-  · exact Part78.entries_noncrossing e he
-  · exact Part79.entries_noncrossing e he
-  · exact Part80.entries_noncrossing e he
-  · exact Part81.entries_noncrossing e he
-  · exact Part82.entries_noncrossing e he
-  · exact Part83.entries_noncrossing e he
-  · exact Part84.entries_noncrossing e he
-  · exact Part85.entries_noncrossing e he
-  · exact Part86.entries_noncrossing e he
-  · exact Part87.entries_noncrossing e he
-  · exact Part88.entries_noncrossing e he
-  · exact Part89.entries_noncrossing e he
-  · exact Part90.entries_noncrossing e he
-  · exact Part91.entries_noncrossing e he
-  · exact Part92.entries_noncrossing e he
-  · exact Part93.entries_noncrossing e he
-  · exact Part94.entries_noncrossing e he
-  · exact Part95.entries_noncrossing e he
-  · exact Part96.entries_noncrossing e he
-  · exact Part97.entries_noncrossing e he
-  · exact Part98.entries_noncrossing e he
-  · exact Part99.entries_noncrossing e he
-  · exact Part100.entries_noncrossing e he
-  · exact Part101.entries_noncrossing e he
-  · exact Part102.entries_noncrossing e he
-  · exact Part103.entries_noncrossing e he
-  · exact Part104.entries_noncrossing e he
-  · exact Part105.entries_noncrossing e he
-  · exact Part106.entries_noncrossing e he
-  · exact Part107.entries_noncrossing e he
-  · exact Part108.entries_noncrossing e he
-  · exact Part109.entries_noncrossing e he
-  · exact Part110.entries_noncrossing e he
-  · exact Part111.entries_noncrossing e he
-  · exact Part112.entries_noncrossing e he
-  · exact Part113.entries_noncrossing e he
-  · exact Part114.entries_noncrossing e he
-  · exact Part115.entries_noncrossing e he
-  · exact Part116.entries_noncrossing e he
-  · exact Part117.entries_noncrossing e he
-  · exact Part118.entries_noncrossing e he
-  · exact Part119.entries_noncrossing e he
-  · exact Part120.entries_noncrossing e he
-  · exact Part121.entries_noncrossing e he
-  · exact Part122.entries_noncrossing e he
-  · exact Part123.entries_noncrossing e he
-  · exact Part124.entries_noncrossing e he
-  · exact Part125.entries_noncrossing e he
-  · exact Part126.entries_noncrossing e he
-  · exact Part127.entries_noncrossing e he
-  · exact Part128.entries_noncrossing e he
-  · exact Part129.entries_noncrossing e he
-  · exact Part130.entries_noncrossing e he
-  · exact Part131.entries_noncrossing e he
-  · exact Part132.entries_noncrossing e he
-  · exact Part133.entries_noncrossing e he
-  · exact Part134.entries_noncrossing e he
-  · exact Part135.entries_noncrossing e he
-  · exact Part136.entries_noncrossing e he
-  · exact Part137.entries_noncrossing e he
-  · exact Part138.entries_noncrossing e he
-  · exact Part139.entries_noncrossing e he
-  · exact Part140.entries_noncrossing e he
-  · exact Part141.entries_noncrossing e he
-  · exact Part142.entries_noncrossing e he
-  · exact Part143.entries_noncrossing e he
-  · exact Part144.entries_noncrossing e he
-  · exact Part145.entries_noncrossing e he
-  · exact Part146.entries_noncrossing e he
-  · exact Part147.entries_noncrossing e he
-  · exact Part148.entries_noncrossing e he
-  · exact Part149.entries_noncrossing e he
-  · exact Part150.entries_noncrossing e he
-  · exact Part151.entries_noncrossing e he
-  · exact Part152.entries_noncrossing e he
-  · exact Part153.entries_noncrossing e he
-  · exact Part154.entries_noncrossing e he
-  · exact Part155.entries_noncrossing e he
-  · exact Part156.entries_noncrossing e he
-  · exact Part157.entries_noncrossing e he
-  · exact Part158.entries_noncrossing e he
-  · exact Part159.entries_noncrossing e he
-  · exact Part160.entries_noncrossing e he
-  · exact Part161.entries_noncrossing e he
-  · exact Part162.entries_noncrossing e he
-  · exact Part163.entries_noncrossing e he
-  · exact Part164.entries_noncrossing e he
-  · exact Part165.entries_noncrossing e he
-  · exact Part166.entries_noncrossing e he
-  · exact Part167.entries_noncrossing e he
-  · exact Part168.entries_noncrossing e he
-  · exact Part169.entries_noncrossing e he
-  · exact Part170.entries_noncrossing e he
-  · exact Part171.entries_noncrossing e he
-  · exact Part172.entries_noncrossing e he
-  · exact Part173.entries_noncrossing e he
-  · exact Part174.entries_noncrossing e he
-  · exact Part175.entries_noncrossing e he
-  · exact Part176.entries_noncrossing e he
-  · exact Part177.entries_noncrossing e he
-  · exact Part178.entries_noncrossing e he
-  · exact Part179.entries_noncrossing e he
-  · exact Part180.entries_noncrossing e he
-  · exact Part181.entries_noncrossing e he
-  · exact Part182.entries_noncrossing e he
-  · exact Part183.entries_noncrossing e he
-  · exact Part184.entries_noncrossing e he
-  · exact Part185.entries_noncrossing e he
-  · exact Part186.entries_noncrossing e he
-  · exact Part187.entries_noncrossing e he
-  · exact Part188.entries_noncrossing e he
-  · exact Part189.entries_noncrossing e he
-  · exact Part190.entries_noncrossing e he
-  · exact Part191.entries_noncrossing e he
-  · exact Part192.entries_noncrossing e he
-  · exact Part193.entries_noncrossing e he
-  · exact Part194.entries_noncrossing e he
-  · exact Part195.entries_noncrossing e he
-  · exact Part196.entries_noncrossing e he
-  · exact Part197.entries_noncrossing e he
-  · exact Part198.entries_noncrossing e he
-  · exact Part199.entries_noncrossing e he
-  · exact Part200.entries_noncrossing e he
-  · exact Part201.entries_noncrossing e he
-  · exact Part202.entries_noncrossing e he
-  · exact Part203.entries_noncrossing e he
-  · exact Part204.entries_noncrossing e he
-  · exact Part205.entries_noncrossing e he
-  · exact Part206.entries_noncrossing e he
-  · exact Part207.entries_noncrossing e he
-  · exact Part208.entries_noncrossing e he
-  · exact Part209.entries_noncrossing e he
-  · exact Part210.entries_noncrossing e he
-  · exact Part211.entries_noncrossing e he
-  · exact Part212.entries_noncrossing e he
-  · exact Part213.entries_noncrossing e he
-  · exact Part214.entries_noncrossing e he
-  · exact Part215.entries_noncrossing e he
-  · exact Part216.entries_noncrossing e he
-  · exact Part217.entries_noncrossing e he
-  · exact Part218.entries_noncrossing e he
-  · exact Part219.entries_noncrossing e he
-  · exact Part220.entries_noncrossing e he
-  · exact Part221.entries_noncrossing e he
-  · exact Part222.entries_noncrossing e he
-  · exact Part223.entries_noncrossing e he
-  · exact Part224.entries_noncrossing e he
-  · exact Part225.entries_noncrossing e he
-  · exact Part226.entries_noncrossing e he
-  · exact Part227.entries_noncrossing e he
-  · exact Part228.entries_noncrossing e he
-  · exact Part229.entries_noncrossing e he
-  · exact Part230.entries_noncrossing e he
-  · exact Part231.entries_noncrossing e he
-  · exact Part232.entries_noncrossing e he
-  · exact Part233.entries_noncrossing e he
-  · exact Part234.entries_noncrossing e he
-  · exact Part235.entries_noncrossing e he
-  · exact Part236.entries_noncrossing e he
-  · exact Part237.entries_noncrossing e he
-  · exact Part238.entries_noncrossing e he
-  · exact Part239.entries_noncrossing e he
-  · exact Part240.entries_noncrossing e he
-  · exact Part241.entries_noncrossing e he
-  · exact Part242.entries_noncrossing e he
-  · exact Part243.entries_noncrossing e he
-  · exact Part244.entries_noncrossing e he
-  · exact Part245.entries_noncrossing e he
-  · exact Part246.entries_noncrossing e he
-  · exact Part247.entries_noncrossing e he
-  · exact Part248.entries_noncrossing e he
-  · exact Part249.entries_noncrossing e he
-  · exact Part250.entries_noncrossing e he
-  · exact Part251.entries_noncrossing e he
-  · exact Part252.entries_noncrossing e he
-  · exact Part253.entries_noncrossing e he
-  · exact Part254.entries_noncrossing e he
-  · exact Part255.entries_noncrossing e he
-  · exact Part256.entries_noncrossing e he
-  · exact Part257.entries_noncrossing e he
-  · exact Part258.entries_noncrossing e he
-  · exact Part259.entries_noncrossing e he
-  · exact Part260.entries_noncrossing e he
-  · exact Part261.entries_noncrossing e he
-  · exact Part262.entries_noncrossing e he
-  · exact Part263.entries_noncrossing e he
-  · exact Part264.entries_noncrossing e he
-  · exact Part265.entries_noncrossing e he
-  · exact Part266.entries_noncrossing e he
-  · exact Part267.entries_noncrossing e he
-  · exact Part268.entries_noncrossing e he
-  · exact Part269.entries_noncrossing e he
-  · exact Part270.entries_noncrossing e he
-  · exact Part271.entries_noncrossing e he
-  · exact Part272.entries_noncrossing e he
-  · exact Part273.entries_noncrossing e he
-  · exact Part274.entries_noncrossing e he
-  · exact Part275.entries_noncrossing e he
-  · exact Part276.entries_noncrossing e he
-  · exact Part277.entries_noncrossing e he
-  · exact Part278.entries_noncrossing e he
-  · exact Part279.entries_noncrossing e he
-  · exact Part280.entries_noncrossing e he
-  · exact Part281.entries_noncrossing e he
-  · exact Part282.entries_noncrossing e he
-  · exact Part283.entries_noncrossing e he
-  · exact Part284.entries_noncrossing e he
-  · exact Part285.entries_noncrossing e he
-  · exact Part286.entries_noncrossing e he
-  · exact Part287.entries_noncrossing e he
-  · exact Part288.entries_noncrossing e he
-  · exact Part289.entries_noncrossing e he
-  · exact Part290.entries_noncrossing e he
-  · exact Part291.entries_noncrossing e he
-  · exact Part292.entries_noncrossing e he
-  · exact Part293.entries_noncrossing e he
-  · exact Part294.entries_noncrossing e he
-  · exact Part295.entries_noncrossing e he
-  · exact Part296.entries_noncrossing e he
-  · exact Part297.entries_noncrossing e he
-  · exact Part298.entries_noncrossing e he
-  · exact Part299.entries_noncrossing e he
-  · exact Part300.entries_noncrossing e he
-  · exact Part301.entries_noncrossing e he
-  · exact Part302.entries_noncrossing e he
-  · exact Part303.entries_noncrossing e he
-  · exact Part304.entries_noncrossing e he
-  · exact Part305.entries_noncrossing e he
-  · exact Part306.entries_noncrossing e he
-  · exact Part307.entries_noncrossing e he
-  · exact Part308.entries_noncrossing e he
-  · exact Part309.entries_noncrossing e he
-  · exact Part310.entries_noncrossing e he
-  · exact Part311.entries_noncrossing e he
-  · exact Part312.entries_noncrossing e he
-  · exact Part313.entries_noncrossing e he
-  · exact Part314.entries_noncrossing e he
-  · exact Part315.entries_noncrossing e he
-  · exact Part316.entries_noncrossing e he
-  · exact Part317.entries_noncrossing e he
-  · exact Part318.entries_noncrossing e he
-  · exact Part319.entries_noncrossing e he
-  · exact Part320.entries_noncrossing e he
-  · exact Part321.entries_noncrossing e he
-  · exact Part322.entries_noncrossing e he
-  · exact Part323.entries_noncrossing e he
-  · exact Part324.entries_noncrossing e he
-  · exact Part325.entries_noncrossing e he
-  · exact Part326.entries_noncrossing e he
-  · exact Part327.entries_noncrossing e he
-  · exact Part328.entries_noncrossing e he
-  · exact Part329.entries_noncrossing e he
-  · exact Part330.entries_noncrossing e he
-  · exact Part331.entries_noncrossing e he
-  · exact Part332.entries_noncrossing e he
-  · exact Part333.entries_noncrossing e he
-  · exact Part334.entries_noncrossing e he
-  · exact Part335.entries_noncrossing e he
-  · exact Part336.entries_noncrossing e he
-  · exact Part337.entries_noncrossing e he
-  · exact Part338.entries_noncrossing e he
-  · exact Part339.entries_noncrossing e he
-  · exact Part340.entries_noncrossing e he
-  · exact Part341.entries_noncrossing e he
-  · exact Part342.entries_noncrossing e he
-  · exact Part343.entries_noncrossing e he
-  · exact Part344.entries_noncrossing e he
-  · exact Part345.entries_noncrossing e he
-  · exact Part346.entries_noncrossing e he
-  · exact Part347.entries_noncrossing e he
-  · exact Part348.entries_noncrossing e he
-  · exact Part349.entries_noncrossing e he
-  · exact Part350.entries_noncrossing e he
-  · exact Part351.entries_noncrossing e he
-  · exact Part352.entries_noncrossing e he
-  · exact Part353.entries_noncrossing e he
-  · exact Part354.entries_noncrossing e he
-  · exact Part355.entries_noncrossing e he
-  · exact Part356.entries_noncrossing e he
-  · exact Part357.entries_noncrossing e he
-  · exact Part358.entries_noncrossing e he
-  · exact Part359.entries_noncrossing e he
-  · exact Part360.entries_noncrossing e he
-  · exact Part361.entries_noncrossing e he
-  · exact Part362.entries_noncrossing e he
-  · exact Part363.entries_noncrossing e he
-  · exact Part364.entries_noncrossing e he
-  · exact Part365.entries_noncrossing e he
-  · exact Part366.entries_noncrossing e he
-  · exact Part367.entries_noncrossing e he
-  · exact Part368.entries_noncrossing e he
-  · exact Part369.entries_noncrossing e he
-  · exact Part370.entries_noncrossing e he
-  · exact Part371.entries_noncrossing e he
-  · exact Part372.entries_noncrossing e he
-  · exact Part373.entries_noncrossing e he
-  · exact Part374.entries_noncrossing e he
-  · exact Part375.entries_noncrossing e he
-  · exact Part376.entries_noncrossing e he
-  · exact Part377.entries_noncrossing e he
-  · exact Part378.entries_noncrossing e he
-  · exact Part379.entries_noncrossing e he
-  · exact Part380.entries_noncrossing e he
-  · exact Part381.entries_noncrossing e he
-  · exact Part382.entries_noncrossing e he
-  · exact Part383.entries_noncrossing e he
+  revert e
+  unfold catalogue
+  refine List.forall_mem_append.mpr ⟨?_, Part383.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part382.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part381.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part380.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part379.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part378.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part377.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part376.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part375.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part374.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part373.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part372.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part371.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part370.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part369.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part368.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part367.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part366.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part365.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part364.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part363.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part362.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part361.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part360.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part359.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part358.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part357.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part356.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part355.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part354.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part353.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part352.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part351.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part350.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part349.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part348.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part347.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part346.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part345.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part344.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part343.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part342.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part341.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part340.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part339.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part338.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part337.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part336.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part335.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part334.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part333.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part332.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part331.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part330.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part329.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part328.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part327.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part326.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part325.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part324.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part323.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part322.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part321.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part320.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part319.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part318.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part317.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part316.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part315.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part314.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part313.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part312.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part311.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part310.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part309.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part308.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part307.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part306.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part305.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part304.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part303.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part302.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part301.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part300.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part299.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part298.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part297.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part296.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part295.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part294.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part293.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part292.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part291.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part290.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part289.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part288.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part287.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part286.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part285.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part284.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part283.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part282.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part281.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part280.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part279.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part278.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part277.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part276.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part275.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part274.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part273.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part272.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part271.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part270.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part269.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part268.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part267.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part266.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part265.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part264.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part263.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part262.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part261.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part260.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part259.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part258.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part257.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part256.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part255.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part254.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part253.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part252.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part251.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part250.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part249.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part248.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part247.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part246.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part245.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part244.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part243.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part242.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part241.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part240.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part239.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part238.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part237.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part236.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part235.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part234.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part233.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part232.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part231.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part230.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part229.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part228.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part227.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part226.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part225.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part224.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part223.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part222.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part221.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part220.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part219.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part218.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part217.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part216.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part215.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part214.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part213.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part212.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part211.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part210.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part209.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part208.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part207.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part206.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part205.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part204.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part203.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part202.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part201.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part200.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part199.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part198.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part197.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part196.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part195.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part194.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part193.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part192.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part191.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part190.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part189.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part188.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part187.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part186.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part185.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part184.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part183.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part182.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part181.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part180.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part179.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part178.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part177.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part176.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part175.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part174.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part173.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part172.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part171.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part170.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part169.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part168.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part167.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part166.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part165.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part164.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part163.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part162.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part161.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part160.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part159.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part158.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part157.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part156.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part155.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part154.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part153.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part152.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part151.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part150.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part149.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part148.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part147.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part146.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part145.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part144.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part143.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part142.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part141.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part140.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part139.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part138.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part137.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part136.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part135.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part134.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part133.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part132.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part131.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part130.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part129.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part128.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part127.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part126.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part125.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part124.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part123.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part122.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part121.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part120.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part119.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part118.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part117.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part116.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part115.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part114.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part113.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part112.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part111.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part110.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part109.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part108.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part107.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part106.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part105.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part104.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part103.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part102.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part101.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part100.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part99.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part98.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part97.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part96.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part95.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part94.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part93.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part92.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part91.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part90.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part89.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part88.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part87.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part86.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part85.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part84.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part83.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part82.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part81.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part80.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part79.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part78.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part77.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part76.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part75.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part74.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part73.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part72.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part71.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part70.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part69.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part68.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part67.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part66.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part65.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part64.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part63.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part62.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part61.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part60.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part59.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part58.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part57.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part56.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part55.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part54.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part53.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part52.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part51.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part50.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part49.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part48.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part47.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part46.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part45.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part44.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part43.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part42.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part41.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part40.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part39.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part38.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part37.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part36.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part35.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part34.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part33.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part32.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part31.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part30.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part29.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part28.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part27.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part26.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part25.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part24.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part23.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part22.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part21.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part20.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part19.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part18.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part17.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part16.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part15.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part14.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part13.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part12.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part11.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part10.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part09.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part08.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part07.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part06.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part05.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part04.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part03.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part02.entries_noncrossing⟩
+  refine List.forall_mem_append.mpr ⟨?_, Part01.entries_noncrossing⟩
+  exact Part00.entries_noncrossing
 
 theorem catalogue_size : catalogue.length = 1533 := by decide +kernel
 

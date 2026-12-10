@@ -531,17 +531,19 @@ and resolution of the printed residuals are separate mathematical claims. -/
         f"{p}.entries" for p in parts) + "\n\n"
     top += '''theorem catalogue_checked (e : Entry) (he : e ∈ catalogue) :
     checkTreeEntry e = true := by
-  simp only [catalogue, List.mem_append] at he
+  revert e
+  unfold catalogue
 '''
-    top += "  rcases he with " + " | ".join("he" for _ in parts) + "\n"
-    top += "".join(f"  · exact {p}.entries_checked e he\n" for p in parts)
+    top += "".join(f"  refine List.forall_mem_append.mpr ⟨?_, {p}.entries_checked⟩\n" for p in reversed(parts[1:]))
+    top += f"  exact {parts[0]}.entries_checked\n"
     top += '''
 theorem catalogue_noncrossing (e : Entry) (he : e ∈ catalogue) :
     ∃ rotations, checkNoncrossingWitnesses e.incidence rotations e.trails = true := by
-  simp only [catalogue, List.mem_append] at he
+  revert e
+  unfold catalogue
 '''
-    top += "  rcases he with " + " | ".join("he" for _ in parts) + "\n"
-    top += "".join(f"  · exact {p}.entries_noncrossing e he\n" for p in parts)
+    top += "".join(f"  refine List.forall_mem_append.mpr ⟨?_, {p}.entries_noncrossing⟩\n" for p in reversed(parts[1:]))
+    top += f"  exact {parts[0]}.entries_noncrossing\n"
     top += f'''
 theorem catalogue_size : catalogue.length = {len(graphs)} := by decide +kernel
 

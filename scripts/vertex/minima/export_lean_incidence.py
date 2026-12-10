@@ -79,14 +79,14 @@ set_option maxHeartbeats 0
 
 namespace Ununfoldability.Vertex.Minima.IncidenceData
 
-/-- All 1,533 listed candidate records satisfy the exact finite incidence
-laws. This does not assert that every spherical map with the relevant
-counts occurs in the catalogue. -/
+/-- Each catalogue entry satisfies the finite incidence laws. -/
 theorem catalogue_wellFormed (e : Entry) (he : e ∈ Data.catalogue) :
     Incidence.WellFormed e.incidence := by
-  simp only [Data.catalogue, List.mem_append] at he
-  rcases he with """ + " | ".join("he" for _ in parts) + "\n"
-    top += "".join(f"  · exact {part}.entries_wellFormed e he\n" for part, _ in parts)
+  revert e
+  unfold Data.catalogue
+"""
+    top += "".join(f"  refine List.forall_mem_append.mpr ⟨?_, {part}.entries_wellFormed⟩\n" for part, _ in reversed(parts[1:]))
+    top += f"  exact {parts[0][0]}.entries_wellFormed\n"
     top += """
 /-- The checked numerical incidence data of an arbitrary catalogue entry. -/
 def catalogueCounts (e : Entry) (he : e ∈ Data.catalogue) : IncidenceCounts :=

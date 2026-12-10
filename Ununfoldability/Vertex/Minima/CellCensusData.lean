@@ -197,99 +197,99 @@ def rows : List (Nat × List Move) :=
 
 theorem rows_checked (row : Nat × List Move) (hr : row ∈ rows) :
     MovesComplete Maps.maps (Maps.maps.getD row.1 default) row.2 := by
-  simp only [rows, List.mem_append] at hr
-  rcases hr with hr | hr | hr | hr | hr | hr | hr | hr | hr | hr | hr | hr | hr | hr | hr | hr | hr | hr | hr | hr | hr | hr | hr | hr | hr | hr | hr | hr | hr | hr | hr | hr | hr | hr | hr | hr | hr | hr | hr | hr | hr | hr | hr | hr | hr | hr | hr | hr | hr | hr | hr | hr | hr | hr | hr | hr | hr | hr | hr | hr | hr | hr | hr | hr | hr | hr | hr | hr | hr | hr | hr | hr | hr | hr | hr | hr | hr | hr | hr | hr | hr | hr | hr | hr | hr | hr | hr | hr | hr | hr | hr
-  · exact Moves.Part00.rows_checked row hr
-  · exact Moves.Part01.rows_checked row hr
-  · exact Moves.Part02.rows_checked row hr
-  · exact Moves.Part03.rows_checked row hr
-  · exact Moves.Part04.rows_checked row hr
-  · exact Moves.Part05.rows_checked row hr
-  · exact Moves.Part06.rows_checked row hr
-  · exact Moves.Part07.rows_checked row hr
-  · exact Moves.Part08.rows_checked row hr
-  · exact Moves.Part09.rows_checked row hr
-  · exact Moves.Part10.rows_checked row hr
-  · exact Moves.Part11.rows_checked row hr
-  · exact Moves.Part12.rows_checked row hr
-  · exact Moves.Part13.rows_checked row hr
-  · exact Moves.Part14.rows_checked row hr
-  · exact Moves.Part15.rows_checked row hr
-  · exact Moves.Part16.rows_checked row hr
-  · exact Moves.Part17.rows_checked row hr
-  · exact Moves.Part18.rows_checked row hr
-  · exact Moves.Part19.rows_checked row hr
-  · exact Moves.Part20.rows_checked row hr
-  · exact Moves.Part21.rows_checked row hr
-  · exact Moves.Part22.rows_checked row hr
-  · exact Moves.Part23.rows_checked row hr
-  · exact Moves.Part24.rows_checked row hr
-  · exact Moves.Part25.rows_checked row hr
-  · exact Moves.Part26.rows_checked row hr
-  · exact Moves.Part27.rows_checked row hr
-  · exact Moves.Part28.rows_checked row hr
-  · exact Moves.Part29.rows_checked row hr
-  · exact Moves.Part30.rows_checked row hr
-  · exact Moves.Part31.rows_checked row hr
-  · exact Moves.Part32.rows_checked row hr
-  · exact Moves.Part33.rows_checked row hr
-  · exact Moves.Part34.rows_checked row hr
-  · exact Moves.Part35.rows_checked row hr
-  · exact Moves.Part36.rows_checked row hr
-  · exact Moves.Part37.rows_checked row hr
-  · exact Moves.Part38.rows_checked row hr
-  · exact Moves.Part39.rows_checked row hr
-  · exact Moves.Part40.rows_checked row hr
-  · exact Moves.Part41.rows_checked row hr
-  · exact Moves.Part42.rows_checked row hr
-  · exact Moves.Part43.rows_checked row hr
-  · exact Moves.Part44.rows_checked row hr
-  · exact Moves.Part45.rows_checked row hr
-  · exact Moves.Part46.rows_checked row hr
-  · exact Moves.Part47.rows_checked row hr
-  · exact Moves.Part48.rows_checked row hr
-  · exact Moves.Part49.rows_checked row hr
-  · exact Moves.Part50.rows_checked row hr
-  · exact Moves.Part51.rows_checked row hr
-  · exact Moves.Part52.rows_checked row hr
-  · exact Moves.Part53.rows_checked row hr
-  · exact Moves.Part54.rows_checked row hr
-  · exact Moves.Part55.rows_checked row hr
-  · exact Moves.Part56.rows_checked row hr
-  · exact Moves.Part57.rows_checked row hr
-  · exact Moves.Part58.rows_checked row hr
-  · exact Moves.Part59.rows_checked row hr
-  · exact Moves.Part60.rows_checked row hr
-  · exact Moves.Part61.rows_checked row hr
-  · exact Moves.Part62.rows_checked row hr
-  · exact Moves.Part63.rows_checked row hr
-  · exact Moves.Part64.rows_checked row hr
-  · exact Moves.Part65.rows_checked row hr
-  · exact Moves.Part66.rows_checked row hr
-  · exact Moves.Part67.rows_checked row hr
-  · exact Moves.Part68.rows_checked row hr
-  · exact Moves.Part69.rows_checked row hr
-  · exact Moves.Part70.rows_checked row hr
-  · exact Moves.Part71.rows_checked row hr
-  · exact Moves.Part72.rows_checked row hr
-  · exact Moves.Part73.rows_checked row hr
-  · exact Moves.Part74.rows_checked row hr
-  · exact Moves.Part75.rows_checked row hr
-  · exact Moves.Part76.rows_checked row hr
-  · exact Moves.Part77.rows_checked row hr
-  · exact Moves.Part78.rows_checked row hr
-  · exact Moves.Part79.rows_checked row hr
-  · exact Moves.Part80.rows_checked row hr
-  · exact Moves.Part81.rows_checked row hr
-  · exact Moves.Part82.rows_checked row hr
-  · exact Moves.Part83.rows_checked row hr
-  · exact Moves.Part84.rows_checked row hr
-  · exact Moves.Part85.rows_checked row hr
-  · exact Moves.Part86.rows_checked row hr
-  · exact Moves.Part87.rows_checked row hr
-  · exact Moves.Part88.rows_checked row hr
-  · exact Moves.Part89.rows_checked row hr
-  · exact Moves.Part90.rows_checked row hr
+  revert row
+  unfold rows
+  refine List.forall_mem_append.mpr ⟨?_, Moves.Part90.rows_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Moves.Part89.rows_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Moves.Part88.rows_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Moves.Part87.rows_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Moves.Part86.rows_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Moves.Part85.rows_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Moves.Part84.rows_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Moves.Part83.rows_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Moves.Part82.rows_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Moves.Part81.rows_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Moves.Part80.rows_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Moves.Part79.rows_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Moves.Part78.rows_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Moves.Part77.rows_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Moves.Part76.rows_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Moves.Part75.rows_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Moves.Part74.rows_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Moves.Part73.rows_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Moves.Part72.rows_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Moves.Part71.rows_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Moves.Part70.rows_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Moves.Part69.rows_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Moves.Part68.rows_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Moves.Part67.rows_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Moves.Part66.rows_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Moves.Part65.rows_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Moves.Part64.rows_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Moves.Part63.rows_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Moves.Part62.rows_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Moves.Part61.rows_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Moves.Part60.rows_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Moves.Part59.rows_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Moves.Part58.rows_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Moves.Part57.rows_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Moves.Part56.rows_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Moves.Part55.rows_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Moves.Part54.rows_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Moves.Part53.rows_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Moves.Part52.rows_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Moves.Part51.rows_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Moves.Part50.rows_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Moves.Part49.rows_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Moves.Part48.rows_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Moves.Part47.rows_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Moves.Part46.rows_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Moves.Part45.rows_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Moves.Part44.rows_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Moves.Part43.rows_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Moves.Part42.rows_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Moves.Part41.rows_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Moves.Part40.rows_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Moves.Part39.rows_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Moves.Part38.rows_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Moves.Part37.rows_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Moves.Part36.rows_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Moves.Part35.rows_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Moves.Part34.rows_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Moves.Part33.rows_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Moves.Part32.rows_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Moves.Part31.rows_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Moves.Part30.rows_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Moves.Part29.rows_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Moves.Part28.rows_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Moves.Part27.rows_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Moves.Part26.rows_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Moves.Part25.rows_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Moves.Part24.rows_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Moves.Part23.rows_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Moves.Part22.rows_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Moves.Part21.rows_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Moves.Part20.rows_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Moves.Part19.rows_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Moves.Part18.rows_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Moves.Part17.rows_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Moves.Part16.rows_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Moves.Part15.rows_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Moves.Part14.rows_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Moves.Part13.rows_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Moves.Part12.rows_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Moves.Part11.rows_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Moves.Part10.rows_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Moves.Part09.rows_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Moves.Part08.rows_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Moves.Part07.rows_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Moves.Part06.rows_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Moves.Part05.rows_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Moves.Part04.rows_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Moves.Part03.rows_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Moves.Part02.rows_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, Moves.Part01.rows_checked⟩
+  exact Moves.Part00.rows_checked
 
 theorem rows_indices : rows.map Prod.fst = List.range Maps.maps.length := by
   decide +kernel

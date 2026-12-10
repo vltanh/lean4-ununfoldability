@@ -106,9 +106,11 @@ namespace Ununfoldability.Vertex.Minima.SupplementalData
     ]:
         top += f'''theorem catalogue_{prop} (e : Entry) (he : e ∈ catalogue) :
     {goal} := by
-  simp only [catalogue, List.mem_append] at he
-  rcases he with ''' + " | ".join("he" for _ in parts) + "\n"
-        top += "".join(f"  · exact {p}.entries_{prop} e he\n" for p in parts) + "\n"
+  revert e
+  unfold catalogue
+'''
+        top += "".join(f"  refine List.forall_mem_append.mpr ⟨?_, {p}.entries_{prop}⟩\n" for p in reversed(parts[1:]))
+        top += f"  exact {parts[0]}.entries_{prop}\n\n"
     top += '''theorem catalogue_size : catalogue.length = 1374 := by decide +kernel
 
 /-- This is the unique explicit residual in the supplemental replay. -/

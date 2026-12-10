@@ -113,11 +113,22 @@ def main():
     out = "module\n\n" + "".join(f"public import Ununfoldability.Vertex.Minima.TriangulationData.{name}\n" for _, _, name in parts)
     out += "\n@[expose] public section\n\n/-! Exhaustive normalized triangulations of orders four through nine. -/\n\nnamespace Ununfoldability.Vertex.Minima.TriangulationData\n\nopen TriangulationSearch\n\n"
     out += "def witnesses : List LeafWitness :=\n  " + " ++\n  ".join(name + ".witnesses" for _, _, name in parts) + "\n\n"
+    out += "private def censusOrder (n d : Nat) : Prop :=\n    "
+    out += " ∨\n    ".join(f"(n = {n} ∧ d = {d})" for n, d, _ in parts)
+    out += "\n\nprivate instance (n d : Nat) : Decidable (censusOrder n d) := by\n  unfold censusOrder\n  infer_instance\n\n"
+    out += "private theorem census_orders {n d : Nat} (hn : 4 ≤ n) (hn' : n ≤ 9)\n    (hd : d < n) (hmax : 6 * n - 12 ≤ n * d) : censusOrder n d := by\n"
+    out += "  have h : ∀ n ∈ List.range 10, ∀ d ∈ List.range 9,\n      4 ≤ n → d < n → 6 * n - 12 ≤ n * d → censusOrder n d := by\n    decide +kernel\n"
+    out += "  exact h n (List.mem_range.mpr (by omega)) d (List.mem_range.mpr (by omega)) hn hd hmax\n\n"
     out += "theorem normalized_census {n d : Nat} {T : TriangulationSearch.Complex}\n    (hn : 4 ≤ n) (hn' : n ≤ 9) (hd : d < n)\n    (hmax : 6 * n - 12 ≤ n * d)\n    (hseed : fan d ⊆ T) (hvalid : PartialValid n d (fan d) T)\n    (hclosed : ∀ e ∈ allEdges n, edgeCount T e = 0 ∨ edgeCount T e = 2)\n    (hdual : DualConnected n T) (hsize : T.card = 2 * n - 4)\n    (hlinks : CyclicLinks n T) :\n    ∃ w ∈ witnesses, w.vertices = n ∧ w.source = T ∧ ValidWitness targets w := by\n"
-    out += "  have hcases :\n      " + " ∨\n      ".join(f"(n = {n} ∧ d = {d})" for n, d, _ in parts) + " := by\n    interval_cases n <;> norm_num at hmax <;> omega\n"
-    out += "  rcases hcases with " + " | ".join("h" for _ in parts) + "\n"
-    for n, d, name in parts:
-        out += f"  · rcases h with ⟨rfl, rfl⟩\n    obtain ⟨w, hw, hn, hs, hv⟩ := checked_normalized_target\n      (by omega : 0 < {d}) hseed hvalid hclosed hdual hsize hlinks {name}.search_checked\n    exact ⟨w, by simp only [witnesses, List.mem_append]; tauto, hn, hs, hv⟩\n"
+    out += "  rcases census_orders hn hn' hd hmax with " + " | ".join("h" for _ in parts) + "\n"
+    for index, (_, d, name) in enumerate(parts):
+        out += f"  · rcases h with ⟨rfl, rfl⟩\n    obtain ⟨w, hw, hn, hs, hv⟩ := checked_normalized_target\n      (by decide : 0 < {d}) hseed hvalid hclosed hdual hsize hlinks {name}.search_checked\n"
+        out += "    refine ⟨w, ?_, hn, hs, hv⟩\n    unfold witnesses\n"
+        out += "    apply List.mem_append_left _\n" * (len(parts) - index - 1)
+        if index:
+            out += "    exact List.mem_append_right _ hw\n"
+        else:
+            out += "    exact hw\n"
     out += "\nend Ununfoldability.Vertex.Minima.TriangulationData\n"
     (DEST.parent / "TriangulationData.lean").write_text(out)
     print(json.dumps({"parts": len(parts), "targets": len(targets), "witnesses": sum(map(len, groups.values()))}))
