@@ -51,7 +51,7 @@ theorem BothReverseRays.affineImage_iff {cycle : List Nat} (P : PolygonRegion cy
           (P.affineImage e).region ↔
         AffineMap.lineMap (P.vertex v) (P.vertex w) (-q) ∈ P.region := by
     change AffineMap.lineMap (e (P.vertex v)) (e (P.vertex w)) (-q) ∈ e '' P.region ↔ _
-    rw [← e.toAffineMap.apply_lineMap]
+    rw [← e.apply_lineMap]
     constructor
     · rintro ⟨p, hp, heq⟩
       simpa only [e.injective heq] using hp
@@ -75,11 +75,11 @@ theorem PentagonFrontier.reverse {cycle : List Nat} {P : PolygonRegion cycle}
     PentagonFrontier P.reverse b y x a c := by
   intro p hp
   rcases h p hp with hax | hxy | hyb | hbc | hca
-  · exact Or.inr (Or.inr (Or.inl (by simpa only [segment_symm] using hax)))
-  · exact Or.inr (Or.inl (by simpa only [segment_symm] using hxy))
-  · exact Or.inl (by simpa only [segment_symm] using hyb)
-  · exact Or.inr (Or.inr (Or.inr (Or.inr (by simpa only [segment_symm] using hbc))))
-  · exact Or.inr (Or.inr (Or.inr (Or.inl (by simpa only [segment_symm] using hca))))
+  · exact Or.inr (Or.inr (Or.inl (by simpa only [PolygonRegion.reverse, segment_symm] using hax)))
+  · exact Or.inr (Or.inl (by simpa only [PolygonRegion.reverse, segment_symm] using hxy))
+  · exact Or.inl (by simpa only [PolygonRegion.reverse, segment_symm] using hyb)
+  · exact Or.inr (Or.inr (Or.inr (Or.inr (by simpa only [PolygonRegion.reverse, segment_symm] using hbc))))
+  · exact Or.inr (Or.inr (Or.inr (Or.inl (by simpa only [PolygonRegion.reverse, segment_symm] using hca))))
 
 /-- An actual pentagonal boundary `a-x-y-b-c-a` contained in its hull
 triangle `a-b-c`. No condition describes a corner's filled sector. -/
@@ -116,11 +116,9 @@ theorem TriangularHullPentagon.reverse {cycle : List Nat} {P : PolygonRegion cyc
     h.corner_a.reverse, by simpa only [List.mem_reverse] using h.c_mem, h.frontier.reverse, ?_⟩
   · have hn := h.labels_nodup
     simp_all [List.nodup_cons, ne_comm]
-  · convert h.hull_containment using 1
-    congr 1
-    ext p
-    simp only [Set.mem_insert_iff, Set.mem_singleton_iff]
-    tauto
+  · change P.region ⊆ convexHull ℝ ({P.vertex b, P.vertex a, P.vertex c} : Set Plane)
+    rw [Set.insert_comm (P.vertex b) (P.vertex a)]
+    exact h.hull_containment
 
 theorem TriangularHullPentagon.affineImage {cycle : List Nat} {P : PolygonRegion cycle}
     {a x y b c : Nat} (h : TriangularHullPentagon P a x y b c)
@@ -128,9 +126,10 @@ theorem TriangularHullPentagon.affineImage {cycle : List Nat} {P : PolygonRegion
   refine ⟨h.labels_nodup, h.corner_a, h.corner_x, h.corner_y, h.corner_b,
     h.c_mem, h.frontier.affineImage e, ?_⟩
   rintro p ⟨q, hq, rfl⟩
-  have himage := Set.mem_image_of_mem e (h.hull_containment hq)
+  have himage := Set.mem_image_of_mem e.toAffineMap (h.hull_containment hq)
   rw [e.toAffineMap.image_convexHull] at himage
-  simpa only [Set.image_insert_eq, Set.image_singleton] using himage
+  change e q ∈ convexHull ℝ ({e (P.vertex a), e (P.vertex b), e (P.vertex c)} : Set Plane)
+  simpa only [AffineEquiv.coe_toAffineMap, Set.image_insert_eq, Set.image_singleton] using himage
 
 theorem TriangularHullPentagon.coefficients {cycle : List Nat} {P : PolygonRegion cycle}
     {a x y b c : Nat} (h : TriangularHullPentagon P a x y b c) (v : Nat)
@@ -146,9 +145,21 @@ theorem TriangularHullPentagon.coefficients {cycle : List Nat} {P : PolygonRegio
     rcases hv with rfl | rfl <;> simp_all [List.nodup_cons, ne_comm]
   apply Minima.exists_strict_bracketing_coefficients
     (a := P.vertex a) (b := P.vertex b) (c := P.vertex c)
-  · intro heq; exact h.noncollinear (by simp [heq, planarArea])
-  · intro heq; exact h.noncollinear (by simp [heq, planarArea])
-  · intro heq; exact h.noncollinear (by simp [heq, planarArea])
+  · intro heq
+    apply h.noncollinear
+    rw [heq]
+    unfold planarArea
+    ring
+  · intro heq
+    apply h.noncollinear
+    rw [heq]
+    unfold planarArea
+    ring
+  · intro heq
+    apply h.noncollinear
+    rw [heq]
+    unfold planarArea
+    ring
   · exact h.hull_containment (P.vertex_mem v hvmem)
   · have hnot := P.vertex_not_mem_boundary_segment v c a hvmem
       h.corner_a.preceding_edge hvdistinct.2.2 hvdistinct.1
@@ -202,11 +213,13 @@ theorem TriangularHullPentagon.normalized_backward_second
   have hex : Q.vertex x = (1 - r - s, s) := by
     have heq := Minima.affine_map_of_three_point_combination e.toAffineMap (by ring) hxcomb
     change e (P.vertex x) = _
+    simp only [AffineEquiv.coe_toAffineMap] at heq
     rw [heq, hea, heb, hec]
     ext <;> simp
   have hey : Q.vertex y = (1 - u - w, w) := by
     have heq := Minima.affine_map_of_three_point_combination e.toAffineMap (by ring) hycomb
     change e (P.vertex y) = _
+    simp only [AffineEquiv.coe_toAffineMap] at heq
     rw [heq, hea, heb, hec]
     ext <;> simp
   have hrays := hQ.normalized_backward_first heb hea hec
@@ -237,7 +250,7 @@ theorem TriangularHullPentagon.normalized_backward_dichotomy
       by_cases hs0 : s = 0
       · have hr1 : r < 1 := by linarith
         nlinarith [mul_pos (sub_pos.mpr hr1) hwpos]
-      · have hspos : 0 < s := lt_of_le_of_ne hs hs0.symm
+      · have hspos : 0 < s := lt_of_le_of_ne hs (Ne.symm hs0)
         obtain ⟨α, β, γ, hα, _, _, hsum, hpoint⟩ :=
           P.normalized_pentagon_notch_coefficients a x y b h.corner_x
             h.corner_y.following_edge ha hb r s u w hx hy hspos hwpos hdetpos
@@ -247,7 +260,6 @@ theorem TriangularHullPentagon.normalized_backward_dichotomy
         have hfirstw := congrArg (fun z : ℝ => z * w) hfirst
         have hsecondu := congrArg (fun z : ℝ => z * u) hsecond
         have hsumw := congrArg (fun z : ℝ => z * w) hsum
-        dsimp at hfirstw hsecondu hsumw
         nlinarith [mul_pos hα hwpos]
     exact Or.inr (h.normalized_backward_second ha hb hc r s u w hx hy hr hs hu hw
       hxs hyw hsecond.le)
@@ -265,11 +277,13 @@ theorem TriangularHullPentagon.backward_dichotomy
   have hex : (P.affineImage e).vertex x = (βx, γx) := by
     have heq := Minima.affine_map_of_three_point_combination e.toAffineMap hsumx hx
     change e (P.vertex x) = _
+    simp only [AffineEquiv.coe_toAffineMap] at heq
     rw [heq, hea, heb, hec]
     ext <;> simp
   have hey : (P.affineImage e).vertex y = (βy, γy) := by
     have heq := Minima.affine_map_of_three_point_combination e.toAffineMap hsumy hy
     change e (P.vertex y) = _
+    simp only [AffineEquiv.coe_toAffineMap] at heq
     rw [heq, hea, heb, hec]
     ext <;> simp
   have hcases := (h.affineImage e).normalized_backward_dichotomy hea heb hec
@@ -294,17 +308,20 @@ theorem TriangularHullPentagon.flat_backward_both
   have hex : (P.affineImage e).vertex x = (βx, γx) := by
     have heq := Minima.affine_map_of_three_point_combination e.toAffineMap hsumx hx
     change e (P.vertex x) = _
+    simp only [AffineEquiv.coe_toAffineMap] at heq
     rw [heq, hea, heb, hec]
     ext <;> simp
   have hey : (P.affineImage e).vertex y = (βy, γy) := by
     have heq := Minima.affine_map_of_three_point_combination e.toAffineMap hsumy hy
     change e (P.vertex y) = _
+    simp only [AffineEquiv.coe_toAffineMap] at heq
     rw [heq, hea, heb, hec]
     ext <;> simp
   have hzero (v : Nat) (β γ : ℝ) (heq : e (P.vertex v) = (β, γ))
       (hflat : P.vertex v ∈ segment ℝ (P.vertex a) (P.vertex b)) : γ = 0 := by
-    have himage := Set.mem_image_of_mem e hflat
-    rw [image_segment ℝ e.toAffineMap, hea, heb, heq] at himage
+    have himage := Set.mem_image_of_mem e.toAffineMap hflat
+    rw [image_segment ℝ e.toAffineMap] at himage
+    simp only [AffineEquiv.coe_toAffineMap, hea, heb, heq] at himage
     obtain ⟨s, t, _, _, _, hpoint⟩ := himage
     have hsnd := congrArg Prod.snd hpoint
     simpa using hsnd.symm
@@ -343,9 +360,9 @@ theorem TriangularHullPentagon.exists_positive_tip_coefficient
         · simpa only [hy0, add_zero] using hsumy
         · simpa only [hy0, zero_smul, add_zero] using hy.symm
     · exact ⟨y, Or.inr rfl, αy, βy, γy, hαy, hβy,
-        lt_of_le_of_ne hγy hy0.symm, hsumy, hy⟩
+        lt_of_le_of_ne hγy (Ne.symm hy0), hsumy, hy⟩
   · exact ⟨x, Or.inl rfl, αx, βx, γx, hαx, hβx,
-      lt_of_le_of_ne hγx hx0.symm, hsumx, hx⟩
+      lt_of_le_of_ne hγx (Ne.symm hx0), hsumx, hx⟩
 
 theorem TriangularHullPentagon.weak_notch_coefficients
     {cycle : List Nat} {P : PolygonRegion cycle} {a x y b c : Nat}

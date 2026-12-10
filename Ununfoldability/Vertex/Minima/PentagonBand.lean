@@ -238,7 +238,9 @@ theorem heights_zero (height : Space →ᵃ[ℝ] ℝ)
       (B.pentagon i).c_mem hsum' hpoint'
     have heq := affine_height_of_three_point_combination height hsum' hspatial
     rw [hvzero, houter i, houter (bandNext i), mul_zero, mul_zero, zero_add] at heq
-    exact (mul_eq_zero.mp heq.symm).resolve_left (ne_of_gt hc)
+    have hzero : c * height (S.point (B.tip i)) = 0 := by
+      simpa only [zero_add] using heq.symm
+    exact (mul_eq_zero.mp hzero).resolve_left (ne_of_gt hc)
   intro v hv
   obtain ⟨i, hvi⟩ := B.covers v hv
   have hvoriented : v ∈ orientedFaceCycle S (B.face i) (B.reverse i) :=
