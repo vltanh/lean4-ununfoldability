@@ -19,3 +19,18 @@ edge library. [Verification commands](verification.md) · [Scope](definitions.md
 The dispatchable [preflight workflow](../.github/workflows/palomar_preflight.yml)
 supplies both package paths to the pinned verifier. Palomar submission uses a
 public GitHub repository and an immutable commit. [Registry policy](https://github.com/PalomarRegistry/PalomarPolicy/blob/main/CONTRIBUTING.md)
+
+## Separate vertex-minimum draft
+
+[Palomar/VertexSolution.lean](../Palomar/VertexSolution.lean) now exports
+`UnunfoldabilityVertexChallenge.smallSurfaceVertexUnfolding`, the three
+minimum statements, `sharpMinima`, and the matching `sharpExample`. Their
+proofs come from the full actual-surface theorem in
+[Ununfoldability/Vertex/Minimum.lean](../Ununfoldability/Vertex/Minimum.lean).
+
+This is an **uncompiled draft**, with no admitted proof or custom axiom in
+the vertex library. It has not undergone Lean elaboration, kernel checking,
+comparator execution, or registry review. The existing edge comparator and
+submission metadata remain the edge package; they are not evidence of
+verification of the new vertex entry points.
+[Exact vertex formalization status](proof/vertex/lean-formalization.md).

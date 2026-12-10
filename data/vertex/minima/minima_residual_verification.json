@@ -1,0 +1,15 @@
+{
+  "status": "all_residual_finite_completions_verified",
+  "conservative_residual_models": 29,
+  "open_residual_models": 0,
+  "counts": {
+    "geometric_weak_pair_trails": 27,
+    "weak_pair_geometric_cases": 17,
+    "refined_assignments": 140,
+    "refined_support_trails": 84,
+    "global_hull_exclusions": 16,
+    "notch_lemma_exclusions": 10,
+    "shared_edge_exclusions": 13
+  },
+  "geometric_premises": "Proofs in count-minima-lower-tables.md, count-minima-residuals.md, and count-minima-audit.md; the checker validates their finite incidence inputs and all completion alternatives."
+}

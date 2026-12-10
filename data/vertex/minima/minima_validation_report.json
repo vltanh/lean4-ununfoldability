@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "checks": 6,
+  "incidence_types": 1533,
+  "support_model_assignments": 1604625,
+  "support_trails": 120859,
+  "conservative_residuals": 29,
+  "refined_residual_assignments": 140,
+  "unresolved": 0,
+  "verification_scope": "Exact finite data and all geometric-lemma completion alternatives; geometric lemmas are proved in the accompanying notes, not formalized in this checker.",
+  "lean_compiled": false
+}
