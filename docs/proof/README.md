@@ -22,7 +22,9 @@
 - [Limit of the supported-cap extension](edge/four-face-cap-support-obstruction.md) gives an exact eight-tree counterexample to the proposed stronger support lemma; it is not an unfolding obstruction.
 
 
-- [Family-by-family global lower-bound ledger](edge/family-by-family.md): the 31 active labels, reflex-edge localization, exact nine-parameter CF004 reduction, and a certified counterexample to common-support gluing (with a separate exact successful net).
+- [Family-by-family global lower-bound ledger](edge/family-by-family.md): the 31 active labels, reflex-edge localization, exact CF004 reductions, and the remaining global obligations.
+- [CF004's convex hull and complete nonconvex domain](edge/cf004-hull-and-parameter-reduction.md) proves the tetrahedral-dent description, closes the planar-side stratum, and gives a simpler parameterization of every remaining strict realization.
+- [Nine UV paired-star nets are insufficient](edge/cf004-fixed-hinge-obstruction.md) gives an integer CF004 example defeating that entire subfamily, with a short exact overlap proof and a separate successful AU net. This is not an ununfoldability witness or a family closure.
 
 ## Vertex unfolding
 

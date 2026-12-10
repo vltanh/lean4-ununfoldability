@@ -281,3 +281,47 @@ the universal disjunction over either family. CF004 remains open.
 The 31-family ledger therefore has not changed its closure counts.
 
 No Lean files were changed and no Lean or CI was run.
+
+## 7. Continuation: complete dent description and a fixed-hinge obstruction
+
+The [convex-hull and parameter reduction](cf004-hull-and-parameter-reduction.md)
+proves three additional facts:
+
+- Replacing ABP and ABQ by APQ and BPQ exchanges the signs of convexity.
+  Every strict nonconvex CF004 solid is its convex hull with the tetrahedral
+  dent ABPQ removed. This geometric replacement does not preserve the two
+  caps' intrinsic metrics.
+- The entire `ad=cf` stratum unfolds: merge the coplanar triangles into
+  the convex quadrilateral APBQ, apply the proved five-face theorem, and
+  restore AB as an uncut hinge.
+- Up to a symmetry and similarity, every remaining strict nonconvex case
+  has `U=0,T=(1,0,0),P=(p,h,0),A=(x,y,z)`,
+  `B=epsilon P+(1-epsilon)T`, `V=sT`, `Q=vT+eA`, where
+  `h,z>0`, `epsilon,s` lie in `(0,1)`, `v,e>0`, and `v+e>1`.
+  This is the whole domain, not a sampled subfamily. A virtual-tetrahedron
+  argument also guarantees a supported AU or UV fan on one side, after
+  the indicated relabeling.
+- The weakly convex boundary reduces conditionally to the strict case:
+  perturb the nonnegative affine coefficients to positive ones, choose a
+  constant retained tree along a subsequence, and pass to its continuous
+  development. Positive face areas and edge lengths persist, and an
+  interior overlap in the limit would persist nearby. This does not mark
+  the flat cases as unfolded before a strict universal theorem is proved.
+
+The attempted restriction to the **nine paired-star trees retaining UV**
+is now [exactly disproved](cf004-fixed-hinge-obstruction.md). The integer
+fixture in that note makes both possible copies of triangle ABP overlap
+the fixed opposite quadrilateral. Three small square-root intervals and
+eleven positive determinant bounds prove failure of all nine trees.
+A different original-edge net, joined along AU, is proved nonoverlapping
+for that same fixture. The accompanying exact standard-library replay is
+`scripts/edge/cf004_fixed_hinge_certificate.py`.
+
+Consequently neither a fixed UV joining edge nor the stronger proposed
+infinite-wedge avoidance lemma can complete the proof. The full 36-tree
+paired-star family remains a possible sufficient family; its universal
+coverage has not been proved. No claim about the 130-tree universal
+disjunction or a smaller global obstruction follows.
+
+**Current count remains 15 universally unfoldable active types and 31
+open active types. CF004 is not closed.** No Lean changes or execution.
