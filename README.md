@@ -26,20 +26,20 @@ Sharp minima are listed in vertex, edge, and face order.
 
 | Surface class | Edge unfolding | Vertex unfolding |
 | --- | --- | --- |
-| Topologically convex | Sharp minima $(5,8,5)$ | Sharp minima $(10,15,7)$ |
-| Convex-faced and topologically convex | Published counterexamples. Sharp minima open. | Open for polygonal faces. Proved for triangular faces. |
-| Geometrically convex | Barish's Lean-verified counterexample. Sharp minima open. | Open for polygonal facets. Proved for triangular facets. |
+| Topologically convex | **Sharp minima $(5,8,5)$.** A single concave pyramid attains them. Lean verifies its rigid edge-tree obstruction and its scaled family. | **Sharp minima $(10,15,7)$.** A single surface attains them. Lean proves that every surface in the model with at most nine vertices admits a vertex unfolding. [Lean minimum theorem](Ununfoldability/Vertex/Minimum.lean) |
+| Convex-faced and topologically convex | Bern et al.'s spiked tetrahedra and Grünbaum's star-shaped example. Sharp minima remain open. | **Open for general polygonal faces.** The simplicial theorem covers surfaces with triangular original faces. |
+| Geometrically convex | Barish's Lean-verified triangulated counterexample to Dürer's conjecture. Sharp minima remain open. | **Open for general polygonal facets.** The simplicial theorem covers convex polyhedra with triangular facets. |
 
-Lean proves vertex unfoldability through nine vertices in the embedded polyhedral-sphere model. An obstruction with fifteen edges or seven faces attains all the vertex-unfolding minima and has degree three at every vertex. [Lean minimum theorem](Ununfoldability/Vertex/Minimum.lean)
+A vertex-ununfoldable surface with fifteen edges or seven faces attains all the vertex-unfolding minima and has degree three at every vertex. [Cubic equality case](Palomar/Vertex/TopologicallyConvex/Solution.lean)
 
 [Detailed results](docs/results.md) · [Sources and open questions](docs/prior-work.md)
 
 ## Palomar
 
-| Topologically convex package | Files |
-| --- | --- |
-| Edge | [Challenge](Palomar/Edge/TopologicallyConvex/Challenge.lean) · [Solution](Palomar/Edge/TopologicallyConvex/Solution.lean) · [Comparator](Palomar/Edge/TopologicallyConvex/comparator.json) · [Metadata](Palomar/Edge/TopologicallyConvex/formalization.yaml) |
-| Vertex | [Challenge](Palomar/Vertex/TopologicallyConvex/Challenge.lean) · [Solution](Palomar/Vertex/TopologicallyConvex/Solution.lean) · [Comparator](Palomar/Vertex/TopologicallyConvex/comparator.json) · [Metadata](Palomar/Vertex/TopologicallyConvex/formalization.yaml) |
+| Topologically convex package | Lean files | Submission files |
+| --- | --- | --- |
+| Edge | [Challenge](Palomar/Edge/TopologicallyConvex/Challenge.lean) · [Solution](Palomar/Edge/TopologicallyConvex/Solution.lean) | [Comparator](Palomar/Edge/TopologicallyConvex/comparator.json) · [Metadata](Palomar/Edge/TopologicallyConvex/formalization.yaml) |
+| Vertex | [Challenge](Palomar/Vertex/TopologicallyConvex/Challenge.lean) · [Solution](Palomar/Vertex/TopologicallyConvex/Solution.lean) | [Comparator](Palomar/Vertex/TopologicallyConvex/comparator.json) · [Metadata](Palomar/Vertex/TopologicallyConvex/formalization.yaml) |
 
 The Edge package compares `edgeCounterexample` for the integer-coordinate pyramid and `family_edgeCounterexample` for the family obtained by mapping each vertex $(x,y,z)$ to $(x,\sqrt r\,y,\sqrt r\,z)$ for real $0<r\le1$. [Edge statement correspondence](docs/definitions.md#conventional-unfoldings)
 
