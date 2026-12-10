@@ -22,20 +22,24 @@ Each class is strictly contained in the class below it. A counterexample under a
 
 ## Results
 
-| Assumptions | Edge unfolding | Vertex unfolding |
+Sharp minima are listed in vertex, edge, and face order.
+
+| Surface class | Edge unfolding | Vertex unfolding |
 | --- | --- | --- |
-| Topologically convex, concave faces allowed | **This project.** Sharp minima of five vertices, eight edges, and five faces. One pyramid attains all three. Lean checks its rigid edge-tree obstruction and normalized real family. | **This project.** Lean proves that every surface in the embedded polyhedral-sphere model with at most nine vertices admits a vertex unfolding. One example attains the sharp minima $V_{\min}=10$, $E_{\min}=15$, and $F_{\min}=7$. Every obstruction with fifteen edges or seven faces attains these counts and has degree three at every vertex. The manuscript also gives a family requiring exactly $k+1$ pieces. [Lean minimum theorem](Ununfoldability/Vertex/Minimum.lean) · [Component proof](docs/proof/vertex/components.md) |
-| Topologically convex, every original face convex | **Published examples.** Bern et al. give convex-faced spiked tetrahedra. Grünbaum gives a star-shaped example with thirteen convex faces. The sharp minima for the convex-faced class remain open. | **Open.** Does every such surface admit a vertex unfolding with its original polygonal faces intact? The published simplicial theorem answers yes when every original face is triangular. |
-| Geometrically convex | **External, Lean-verified.** Barish's registered triangulated counterexample refutes Dürer's conjecture. The sharp size minima remain open. | **Open.** Does every convex polyhedron admit a vertex unfolding of its original polygonal facets? The simplicial theorem applies to convex polyhedra with triangular facets, including Barish's example. |
+| Topologically convex | Sharp minima $(5,8,5)$ | Sharp minima $(10,15,7)$ |
+| Convex-faced and topologically convex | Published counterexamples. Sharp minima open. | Open for polygonal faces. Proved for triangular faces. |
+| Geometrically convex | Barish's Lean-verified counterexample. Sharp minima open. | Open for polygonal facets. Proved for triangular facets. |
+
+Lean proves vertex unfoldability through nine vertices in the embedded polyhedral-sphere model. An obstruction with fifteen edges or seven faces attains all the vertex-unfolding minima and has degree three at every vertex. [Lean minimum theorem](Ununfoldability/Vertex/Minimum.lean)
 
 [Detailed results](docs/results.md) · [Sources and open questions](docs/prior-work.md)
 
 ## Palomar
 
-| Package | Statements | Proofs | Comparator | Metadata |
-| --- | --- | --- | --- | --- |
-| Edge, topologically convex | [Challenge](Palomar/Edge/TopologicallyConvex/Challenge.lean) | [Solution](Palomar/Edge/TopologicallyConvex/Solution.lean) | [Configuration](Palomar/Edge/TopologicallyConvex/comparator.json) | [Metadata](Palomar/Edge/TopologicallyConvex/formalization.yaml) |
-| Vertex, topologically convex | [Challenge](Palomar/Vertex/TopologicallyConvex/Challenge.lean) | [Solution](Palomar/Vertex/TopologicallyConvex/Solution.lean) | [Configuration](Palomar/Vertex/TopologicallyConvex/comparator.json) | [Metadata](Palomar/Vertex/TopologicallyConvex/formalization.yaml) |
+| Topologically convex package | Files |
+| --- | --- |
+| Edge | [Challenge](Palomar/Edge/TopologicallyConvex/Challenge.lean) · [Solution](Palomar/Edge/TopologicallyConvex/Solution.lean) · [Comparator](Palomar/Edge/TopologicallyConvex/comparator.json) · [Metadata](Palomar/Edge/TopologicallyConvex/formalization.yaml) |
+| Vertex | [Challenge](Palomar/Vertex/TopologicallyConvex/Challenge.lean) · [Solution](Palomar/Vertex/TopologicallyConvex/Solution.lean) · [Comparator](Palomar/Vertex/TopologicallyConvex/comparator.json) · [Metadata](Palomar/Vertex/TopologicallyConvex/formalization.yaml) |
 
 The Edge package compares `edgeCounterexample` for the integer-coordinate pyramid and `family_edgeCounterexample` for the family obtained by mapping each vertex $(x,y,z)$ to $(x,\sqrt r\,y,\sqrt r\,z)$ for real $0<r\le1$. [Edge statement correspondence](docs/definitions.md#conventional-unfoldings)
 
