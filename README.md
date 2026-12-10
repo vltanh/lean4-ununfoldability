@@ -24,15 +24,26 @@ Each class is strictly contained in the class below it. A counterexample under a
 
 Sharp minima are listed in vertex, edge, and face order.
 
-| Surface class | Edge unfolding | Vertex unfolding |
+### Edge unfolding
+
+| Prior results | Our contribution |
+| --- | --- |
+| Akitaya et al. gave six-vertex and six-face obstructions and conjectured edge unfoldability below either bound. [Akitaya et al.](https://doi.org/10.1016/j.comgeo.2021.101857) | A single concave pyramid attains the sharp minima $(5,8,5)$ for topologically convex polyhedra. Lean verifies its rigid edge-tree obstruction and its scaled family. [Pyramid proof](docs/proof/edge/pyramid.pdf) · [Lean Solution](Palomar/Edge/TopologicallyConvex/Solution.lean) |
+
+Bern et al.'s spiked tetrahedra and Grünbaum's star-shaped example have convex original faces. Barish's Lean-verified counterexample to Dürer's conjecture is geometrically convex. The sharp edge-obstruction minima remain open in both classes. [Prior work](docs/prior-work.md)
+
+### Vertex unfolding
+
+| Problem | Prior results | Our contribution |
 | --- | --- | --- |
-| Topologically convex | **This project.** A single concave pyramid attains the sharp minima $(5,8,5)$. Lean verifies its rigid edge-tree obstruction and its scaled family. | **This project.** A single surface attains the sharp minima $(10,15,7)$. Lean proves that every surface in the model with at most nine vertices admits a vertex unfolding. [Lean minimum theorem](Ununfoldability/Vertex/Minimum.lean) |
-| Convex-faced and topologically convex | Bern et al.'s spiked tetrahedra and Grünbaum's star-shaped example. Sharp minima remain open. | **Open for general polygonal faces.** The simplicial theorem covers surfaces with triangular original faces. |
-| Geometrically convex | Barish's Lean-verified triangulated counterexample to Dürer's conjecture. Sharp minima remain open. | **Open for general polygonal facets.** The simplicial theorem covers convex polyhedra with triangular facets. |
+| Smallest obstruction | Abel, Demaine, and Demaine gave a vertex obstruction with twenty vertices and twelve faces. Akitaya et al. asked about minimality. [Abel et al.](https://erikdemaine.org/papers/VertexUnunfoldable_CCCG2011/) · [Akitaya et al.](https://doi.org/10.1016/j.comgeo.2021.101857) | A single topologically convex surface attains the sharp minima $(10,15,7)$. Lean proves that every surface in the model with at most nine vertices admits a vertex unfolding. [Lean minimum theorem](Ununfoldability/Vertex/Minimum.lean) |
+| Unfolding pieces | Demaine, Demaine, and Eppstein gave examples that require arbitrarily many pieces for edge unfolding. [Demaine et al.](https://erikdemaine.org/papers/VeryUnunfoldable_CCCG2020/) | For each integer $k\ge1$, the chain construction requires exactly $k+1$ pieces even with vertex hinges. [Component proof](docs/proof/vertex/components.md) |
 
 A vertex-ununfoldable surface with fifteen edges or seven faces attains all the vertex-unfolding minima and has degree three at every vertex. [Cubic equality case](Palomar/Vertex/TopologicallyConvex/Solution.lean)
 
-[Detailed results](docs/results.md) · [Sources and open questions](docs/prior-work.md)
+The simplicial theorem guarantees vertex unfoldings for triangular original faces. With general polygonal faces kept intact, vertex unfoldability remains open for convex-faced and geometrically convex polyhedra. [Simplicial theorem](https://erikdemaine.org/papers/VertexUnfolding_SoCG2002/) · [Open questions](docs/prior-work.md)
+
+[Detailed results](docs/results.md)
 
 ## Palomar
 
@@ -52,12 +63,6 @@ The Vertex package compares `smallSurfaceVertexUnfolding`, `sharpMinima`, `sharp
 - **Vertex obstruction and lower bound.** In the seven-face example, every hinge connecting the two face groups forces interior overlap, by an angle sum or a crossing under every locally permitted rotation. For the lower bound, every incidence type with at most six faces admits a construction by suitable face strips. [Construction](docs/proof/vertex/seven-face-construction.pdf) · [Lower bound and tables](docs/proof/vertex/six-face-lower-bound.pdf)
 - **Vertex and edge count minima.** An exhaustive incidence certificate covers the original cell decompositions of surfaces with at most nine vertices. Exact support tables reduce vertex unfolding of their geometric realizations to coplanarity, corner, and weak-support arguments. The ten-vertex example attains the vertex, edge, and face minima simultaneously. [Count-minima proof](docs/proof/vertex/count-minima.md)
 - **Component count.** A chain of copies of a vertex obstruction has $12k$ vertices, $18k$ edges, and $6k+2$ maximal planar faces. One group spans the light faces, while each dark group requires a separate piece. Matching layouts give exactly $k+1$ pieces. [Component proof](docs/proof/vertex/components.md)
-
-## Prior work
-
-Akitaya et al. published edge obstructions with six faces or six vertices and posed the five-face and five-vertex cases as Conjecture 9. Their vertex minimum question refers to the published twenty-vertex, twelve-face example of Abel, Demaine, and Demaine. The present manuscript gives the sharper results in the same topological class. [Akitaya et al.](https://doi.org/10.1016/j.comgeo.2021.101857) · [Abel et al.](https://erikdemaine.org/papers/VertexUnunfoldable_CCCG2011/)
-
-Bern et al. and Grünbaum address convex-faced surfaces. Barish addresses geometric convexity in an independent Palomar entry. Demaine et al.'s vertex-unfolding theorem assumes a simplicial surface. [Prior work and provenance](docs/prior-work.md)
 
 ## Layout
 
