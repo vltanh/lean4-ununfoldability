@@ -274,7 +274,7 @@ def Corner.facePoint {S : PolyhedralSurface} (c : S.Corner) : S.FacePoint :=
 theorem boundaryEdge_endpoints_mem {cycle : List Nat} {u v : Nat}
     (h : boundaryEdge cycle u v = true) : u ∈ cycle ∧ v ∈ cycle := by
   obtain ⟨i, hi, hends⟩ := (boundaryEdge_true_iff cycle u v).mp h
-  have hn : (i + 1) % cycle.length < cycle.length := Nat.mod_lt _ (by omega)
+  have hn : (i + 1) % cycle.length < cycle.length := Nat.mod_lt _ (Nat.zero_lt_of_lt hi)
   rcases hends with ⟨hu, hv⟩ | ⟨hv, hu⟩
   · exact ⟨hu ▸ polygon_getD_mem cycle i hi, hv ▸ polygon_getD_mem cycle _ hn⟩
   · exact ⟨hu ▸ polygon_getD_mem cycle _ hn, hv ▸ polygon_getD_mem cycle i hi⟩
