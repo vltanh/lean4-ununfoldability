@@ -85,6 +85,37 @@ An [exact common refinement](docs/proof/edge/stacked-six-vertex-reduction.md)
 also reduces four small types to one eight-triangle template with prescribed
 uncut diagonals, and proves that every CF004 realization is star-shaped.
 
+For the vertex minimum alone, only **CF004, CF006, CF007, CF008, and
+CF009** remain. The [exact real-algebraic reduction](docs/proof/edge/six-vertex-real-algebraic.md)
+accounts for all 1,283 original dual trees; its audited compact encoding
+shares 1,535 potentially overlapping dual paths. This is an exhaustive
+formulation, not a solved feasibility problem.
+
+The latest pen-and-paper results give a
+[complete ten-parameter CF007 domain](docs/proof/edge/cf007-complete-coordinate-domain.md),
+including its weak boundary, and
+[one fixed net for an open nonconvex region](docs/proof/edge/cf007-supported-petal-region.md).
+For CF008, [every centered twist of an arbitrary scalene triangular
+prism unfolds](docs/proof/edge/cf008-scalene-twisted-prism.md), at any
+positive height whenever the surface is embedded. Three parallelogram
+panels and explicit corner-angle inequalities prove global separation.
+The [equilateral strip theorem](docs/proof/edge/cf008-parallelogram-strip.md)
+also permits any prescribed matching of edges to remain uncut.
+These are geometric subcase theorems; all five complete six-vertex
+incidence families remain open, and `6 <= V_min <= 7` is unchanged.
+
+A stronger intrinsic argument closes the **entire nonnegative-curvature
+strata of CF007, CF008, and CF009**, including nonconvex spatial
+realizations. An [original universal vertex](docs/proof/edge/nonnegative-universal-vertex.md)
+gives the prescribed star cuts for CF007/009. For
+[arbitrary CF008](docs/proof/edge/cf008-nonnegative-curvature.md), a
+maximum-curvature vertex provides an empty angular region in a classical
+star unfolding. Moving one triangular piece into that region restores
+the original faces and yields one of 24 original-edge trees. The same
+proof gives explicit curvature regions for CF004/006. Any obstruction in
+CF007/008/009 must therefore have a negative-curvature vertex; those
+remaining cases are not excluded.
+
 The [Lean modules](Ununfoldability/Edge/ConvexFaced.lean) remain **uncompiled
 drafts**. They include the exact original-face incidence and connected-graph
 obstruction for both new examples, all fourteen coordinate-derived corner

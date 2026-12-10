@@ -62,6 +62,62 @@ both residual trees pass every local angle test but have certified remote
 interior overlaps. Thus the proposed local-to-global implication for
 those two trees is false, rather than merely unproved.
 
+### Current six-vertex proof frontier
+
+Only CF004, CF006, CF007, CF008, and CF009 need a universal unfolding
+theorem to establish `V_min=7`; the other 26 open active types concern
+the independent edge and face minima. The [exact algebraic formulation](six-vertex-real-algebraic.md)
+includes all 1,283 original dual trees and all eligible weakly convex
+realizations. Its compact version uses eight independent local face-frame
+variables per map and 1,535 shared overlap predicates after a proved
+trivalent-fan pruning step. No solver has established infeasibility or
+produced a smaller obstruction.
+
+The new [complete CF007 coordinate domain](cf007-complete-coordinate-domain.md)
+uses ten parameters and three elementary quadrilateral inequalities;
+every point is embedded, and every remaining nonflat metric is represented.
+It also proves that solving the strict domain would settle the weak
+boundary by a finite-tree limit. The [supported-petal theorem](cf007-supported-petal-region.md)
+provides a prescribed original-edge net on a full-dimensional nonconvex
+region of that domain, with an exact extension by three radical
+inequalities.
+
+For CF008, a [three-panel strip proof](cf008-scalene-twisted-prism.md)
+covers every embedded centered twist of any scalene triangular prism,
+with arbitrary positive height. It also covers congruent-base,
+equal-spoke metrics whenever the two retained corresponding vertex pairs
+have nonnegative curvature. The [equilateral version](cf008-parallelogram-strip.md)
+gives 27 successful trees and permits any prescribed edge matching to
+stay uncut. The octahedral refinement identities for CF004 and CF006
+are recorded there with their required uncut diagonals.
+
+Independent mathematical audits found these statements correct. The
+compact encoding's regression checker agrees with independent planar
+developments and polygon clipping on five ordinary and three flat-corner
+fixtures; that check is implementation evidence, not a universal proof.
+**No complete incidence family is newly closed: 15 active types are
+universally unfoldable and 31 remain open.**
+
+The later [intrinsic star argument](nonnegative-universal-vertex.md)
+closes **all nonnegative-curvature realizations of CF007 and CF009**.
+Their universal original vertices provide shortest-path stars consisting
+entirely of original edges. The separate
+[octahedral surgery theorem](cf008-nonnegative-curvature.md) closes
+**all nonnegative-curvature CF008 realizations**, without symmetry or
+metric equalities: choose a vertex with curvature at least `2*pi/3`,
+star-unfold from its opposite, and move one triangular end piece of angle
+less than `pi/2` into the globally empty angular region. This restores
+the two original triangles and gives one of 24 specified cut trees.
+The proof includes zero-curvature labels and flat convex metric carriers.
+
+The appendix gives additional all-nonnegative-curvature regions:
+CF004 is covered if `kappa(0)>=pi/2` or `kappa(2)>=pi/2`; CF006 is
+covered if `kappa(2)>=pi/2`, `kappa(3)>=pi/2`,
+`kappa(0)>=2*pi/3`, or `kappa(1)>=2*pi/3`. More precise face-angle
+criteria are stated in the proof. These are statements about whole
+curvature regions, not sampled nets. All five complete six-vertex
+families still remain open, so the global count bounds do not change.
+
 ### The local minimum is resolved
 
 The new [local minimum theorem](local-overlap-minima.md) proves that every

@@ -4,6 +4,8 @@
 Relaxed mode keeps all face metrics but omits spatial intersections. In exact
 mode all original polygons are triangulated for the embedding check ONLY;
 all unfoldings still use intact polygons and the original dual graph.
+Compact mode uses positively scaled face frames and removes three-face
+trivalent fans whose endpoint faces provably never overlap.
 """
 from itertools import combinations, product
 from collections import Counter
@@ -76,6 +78,12 @@ def tree_paths(g):
                 if b not in p:q.append(p+(b,))
     return paths
 
+def trivalent_face_stars(fs):
+    """Three-face vertex stars, for the rigorous fan pruning lemma."""
+    vertices=set().union(*(set(f) for f in fs))
+    stars=[frozenset(i for i,f in enumerate(fs) if v in f) for v in vertices]
+    return {star for star in stars if len(star)==3}
+
 class Smt:
     def __init__(self):self.lines=['(set-logic QF_NRA)']
     def var(self,n):self.lines.append(f'(declare-const {n} Real)');return n
@@ -88,7 +96,8 @@ class Smt:
     def assert_(self,e):self.lines.append(f'(assert {e})')
 
 
-def generate(case, exact=True, limit=None):
+def generate(case, exact=True, limit=None, compact=False):
+    if limit is not None and limit<0:raise ValueError('limit must be nonnegative')
     fs=orient(CASES[case]); m=len(fs); sm=Smt()
     # Normalize any triangular original face, which exists in every case.
     a,b,c=next(f for f in fs if len(f)==3)
@@ -101,14 +110,28 @@ def generate(case, exact=True, limit=None):
         d[i,j]=sm.bind(f'd{i}{j}',sqnorm(vsub(coords[i],coords[j])))
         sm.assert_(gt(d[i,j]))
     def dist(i,j):return d[tuple(sorted((i,j)))]
-    # Intrinsic rigid coordinates with a consistently CCW boundary.
-    local=[]
+    # Intrinsic face frames with a consistently CCW boundary.
+    local=[]; frame_scale2=[]
     for k,f in enumerate(fs):
-        a,b,*tail=f; ell=sm.var(f'l{k}')
-        sm.assert_(gt(ell));sm.assert_(eq(mul(ell,ell),dist(a,b)))
-        xy={a:('0','0'),b:(ell,'0')}
-        for i in tail:xy[i]=(sm.var(f'x{k}_{i}'),sm.var(f'y{k}_{i}'))
-        for i,j in combinations(f,2):sm.assert_(eq(sqnorm(vsub(xy[i],xy[j])),dist(i,j)))
+        a,b,*tail=f
+        if compact:
+            # q_f is sqrt(d_ab) times an ordinary rigid face frame.
+            # Its x coordinates are explicit; only its heights are variables.
+            S=dist(a,b); xy={a:('0','0'),b:(S,'0')}
+            for i in tail:
+                x=sm.define(f'x{k}_{i}',mul('(/ 1 2)',sub(add(S,dist(a,i)),dist(b,i))))
+                xy[i]=(x,sm.var(f'y{k}_{i}'))
+                sm.assert_(eq(sqnorm(xy[i]),mul(S,dist(a,i))))
+            for i,j in combinations(tail,2):
+                sm.assert_(eq(dot(xy[i],xy[j]),mul('(/ 1 2)',S,sub(add(dist(a,i),dist(a,j)),dist(i,j)))))
+            frame_scale2.append(S)
+        else:
+            ell=sm.var(f'l{k}')
+            sm.assert_(gt(ell));sm.assert_(eq(mul(ell,ell),dist(a,b)))
+            xy={a:('0','0'),b:(ell,'0')}
+            for i in tail:xy[i]=(sm.var(f'x{k}_{i}'),sm.var(f'y{k}_{i}'))
+            for i,j in combinations(f,2):sm.assert_(eq(sqnorm(vsub(xy[i],xy[j])),dist(i,j)))
+            frame_scale2.append('1')
         for i,j in zip(f,f[1:]+f[:1]):
             for k0 in f:
                 if k0 not in (i,j):sm.assert_(ge(det(vsub(xy[j],xy[i]),vsub(xy[k0],xy[i]))))
@@ -141,7 +164,8 @@ def generate(case, exact=True, limit=None):
                         constraints += [lt(val(v)) for v in B if v not in common]
             branches.append(conj(*constraints))
         sm.assert_(disj(*branches))
-    # Scaled transition p=(r*q+t)/D. D is positive squared hinge length.
+    # Transition p=(r*q+t)/D. D is the positive squared hinge length in
+    # the source frame (which is itself scaled in compact mode).
     # No variable divisions or trigonometric functions.
     trans={}
     for i,j in combinations(range(m),2):
@@ -151,7 +175,7 @@ def generate(case, exact=True, limit=None):
         for f,g in [(i,j),(j,i)]:
             p,q=local[f],local[g]
             tag=f'h{f}_{g}'
-            D=dist(a,b)
+            D=sm.define(tag+'d',mul(frame_scale2[g],dist(a,b))) if compact else dist(a,b)
             r=sm.vec(tag+'r',cmul(vsub(p[b],p[a]),cconj(vsub(q[b],q[a]))))
             t=sm.vec(tag+'t',vsub(scale(D,p[a]),cmul(r,q[a])))
             trans[f,g]=(r,t,D)
@@ -166,6 +190,9 @@ def generate(case, exact=True, limit=None):
         return cache[path]
     trees=list(enumerate_trees(fs)); pathlists=[tree_paths(g) for g in trees]
     if limit is not None:pathlists=pathlists[:limit]
+    if compact:
+        stars=trivalent_face_stars(fs)
+        pathlists=[[p for p in paths if not (len(p)==3 and frozenset(p) in stars)] for paths in pathlists]
     paths=sorted(set(p for lst in pathlists for p in lst),key=lambda p:(len(p),p)); bad={}
     for path in paths:
         i,j=path[0],path[-1];r,t,D=develop(path);tag='b'+'_'.join(map(str,path))
@@ -184,5 +211,6 @@ def generate(case, exact=True, limit=None):
     return '\n'.join(sm.lines)+'\n',len(trees),len(paths),dict(Counter(len(p)-1 for p in paths))
 
 if __name__=='__main__':
-    ap=argparse.ArgumentParser();ap.add_argument('case',choices=CASES);ap.add_argument('--relaxed',action='store_true');ap.add_argument('--limit',type=int);ap.add_argument('-o','--output',required=True);args=ap.parse_args()
-    s,*info=generate(args.case,not args.relaxed,args.limit);open(args.output,'w').write(s);print(args.case,info,len(s))
+    ap=argparse.ArgumentParser();ap.add_argument('case',choices=CASES);ap.add_argument('--relaxed',action='store_true');ap.add_argument('--compact',action='store_true',help='use scaled face frames and prune provably safe trivalent fans');ap.add_argument('--limit',type=int);ap.add_argument('-o','--output',required=True);args=ap.parse_args()
+    if args.limit is not None and args.limit<0:ap.error('--limit must be nonnegative')
+    s,*info=generate(args.case,not args.relaxed,args.limit,args.compact);open(args.output,'w').write(s);print(args.case,info,len(s))

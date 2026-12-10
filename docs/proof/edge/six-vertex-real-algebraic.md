@@ -227,3 +227,130 @@ finite tree count can be added. There is no guarantee that a practical
 solver will finish the real-algebraic decisions.
 
 No Lean files, build, or CI were run.
+
+## 6. An equivalent smaller face-frame system and a proved pruning rule
+
+The generator now has an opt-in `--compact` mode. Its mathematical
+decision problem is identical to the original one. Default mode retains
+the original output and all counts in Sections 1--5. No unsatisfiability
+result or solver speedup is claimed for the new mode.
+
+### Scaled face frames
+
+For the initial edge `ab` of a face `f`, write `S_f=d_ab>0`, and replace
+the rigid local frame by a frame scaled by `sqrt(S_f)`:
+
+\[
+ q_f(a)=(0,0),\qquad q_f(b)=(S_f,0),\qquad
+ x_f(i)=\frac{S_f+d_{ai}-d_{bi}}2.
+\]
+
+Only the remaining heights `y_f(i)` are variables. Impose
+
+\[
+ x_f(i)^2+y_f(i)^2=S_f d_{ai},\qquad
+ x_f(i)x_f(j)+y_f(i)y_f(j)
+ =\frac{S_f}{2}(d_{ai}+d_{aj}-d_{ij})
+\]
+
+for each remaining vertex and each pair of remaining vertices. These
+identities imply every pair-distance identity
+`|q_f(i)-q_f(j)|^2=S_f*d_ij`: pairs involving `a` use the first equation;
+pairs involving `b` also use the explicit x-coordinate; the other pairs
+follow by polarization. Conversely every scaled rigid face satisfies
+these equations. Keep all directed-edge convexity inequalities and the
+positive-area condition. Thus division by the positive `sqrt(S_f)`
+recovers exactly the old admissible local frames, including flat corners.
+The temporary spatial triangulation tests are unchanged, because positive
+scaling preserves each triangle's orientation and nondegeneracy.
+
+For a hinge `ab` joining faces `f,g`, its squared length in the frame
+of `g` is `S_g*d_ab`. Therefore use
+
+\[
+ D_{fg}=S_gd_{ab},\quad
+ r=(q_f(b)-q_f(a))\overline{(q_g(b)-q_g(a))},\quad
+ t=D_{fg}q_f(a)-r q_g(a).
+\]
+
+The map `(r*z+t)/D_fg` matches both hinge endpoints and is an
+orientation-preserving similarity of ratio `sqrt(S_f/S_g)`.
+Along a path these scale ratios telescope. Every developed face is
+therefore at the same scale as the root face. The polynomial composition
+formula and the separating-axis overlap predicate are unchanged.
+This proves exact equivalence of the scaled and unscaled formulations.
+
+All five maps need exactly eight face-height variables. More generally,
+for a spherical map with `V` vertices, their number is
+`sum_f(|f|-2)=2E-2F=2V-4`. The original 22--24 local frame variables are
+reduced to eight; this count excludes spatial coordinates, separator
+witnesses, and polynomial evaluation auxiliaries.
+
+### Entire trivalent fans are safe
+
+**Lemma.** A dual path through all three faces incident to a trivalent
+vertex has nonoverlapping first and last face interiors in its coherent
+development. The faces may be intact convex quadrilaterals, and flat
+corners are allowed.
+
+**Proof.** Let `u,v,w` be the three unit spatial edge directions at the
+vertex. Their three spherical distances are the three planar face
+corner angles. The spherical triangle inequality through `-w` gives
+
+\[
+ d(u,v)\le d(u,-w)+d(-w,v)
+ =2\pi-d(u,w)-d(v,w).
+\]
+
+Hence the three corner angles sum to at most `2*pi`. In a coherent
+development they occupy three consecutive angular sectors. Convexity
+places each entire face inside its corner sector. The sectors have
+disjoint interiors because their total angle is at most one full turn,
+so their face interiors are disjoint. Equality only permits contact
+along the first and last boundary rays. QED.
+
+Consequently every corresponding length-two path has `Bad(path)=false`
+identically and can be deleted from every tree clause. This is a global
+statement about those three intact faces; it does not exclude overlap
+with any other face of the net.
+
+| Map | Original predicates | Provably safe predicates removed | Remaining predicates |
+| --- | ---: | ---: | ---: |
+| CF004 | 176 | 12 | 164 |
+| CF006 | 282 | 6 | 276 |
+| CF007 | 272 | 9 | 263 |
+| CF008 | 432 | 0 | 432 |
+| CF009 | 406 | 6 | 400 |
+| Total | 1568 | 33 | 1535 |
+
+All 1283 tree clauses remain. The pruning rule therefore changes
+neither the allowed original cuts nor the quantified geometric domain.
+
+### Implementation verification
+
+Generate the equivalent formula with
+
+```sh
+python scripts/edge/six_vertex_nra.py CF004 --compact -o /tmp/CF004-compact.smt2
+python scripts/edge/check_six_vertex_nra.py
+```
+
+The checker uses only the Python standard library. It evaluates the
+actual generated metric, transition, and overlap expressions at
+100-digit Decimal precision, and independently develops each dual path
+by circle intersections and computes intersection area by convex polygon
+clipping. The two generator modes agree on every path predicate retained
+in both modes and on every tree outcome for five rational-coordinate
+fixtures, one per map, and three additional fixtures with a marked flat
+quadrilateral corner. It also checks that all deleted trivalent-fan
+predicates are false on the fixtures. The maximum coordinate discrepancy
+was below `2e-49`, including the flat cases. The default-mode output sizes
+still match the five historical sizes in Section 5 exactly.
+The installed Z3 library also parsed all five exact-mode compact formulas
+successfully after removing `check-sat`; this checked syntax and sorts
+without starting a solver.
+
+These are implementation regression checks, not a universal geometric
+certificate. The equivalence and pruning statements above are proved
+mathematically. No family closure, Lean work, build, or CI follows from
+this continuation.

@@ -406,3 +406,77 @@ and the total is still **15 closed incidence types and 31 open types**.
 ## 10. Vertex minimum: five exact real-algebraic instances
 
 The [six-vertex reduction](six-vertex-real-algebraic.md) isolates the five cases CF004/006/007/008/009, with 1,283 original cut trees and 1,568 shared dual-path overlap predicates. It gives an exact existential polynomial encoding of a smaller obstruction, including proper spatial intersections and flat corners. All five preliminary Z3 instances returned unknown (timeout); no universal closure is claimed. The vertex minimum remains between six and seven. No Lean changes.
+
+## 11. Complete CF007 parameter domain and new positive geometric regions
+
+The latest mathematical continuation supplies the following coverage.
+
+| Incidence | Proved result | Remaining universal obligation |
+| --- | --- | --- |
+| CF007 | Every nonflat metric has a representative in the explicit ten-parameter domain; the weak quadrilateral boundary follows conditionally from a strict-case theorem | Prove a successful tree exists throughout that strict domain |
+| CF007 | The prescribed tree `{03,04,12,14,23,34}` unfolds a full-dimensional nonconvex region, with a larger exact radical support criterion | The support inequalities are not automatic in the full domain |
+| CF008 | All embedded centered twists of arbitrary scalene triangular prisms unfold, at every positive height; three specified double-star cut trees work | Arbitrary noncongruent bases and unequal spokes are not covered |
+| CF008 | Congruent-base, equal-spoke metrics unfold when at most one corresponding vertex pair contains a negative-curvature vertex | The metric equalities and curvature hypotheses are substantive |
+| CF008, with conditional application to refinements of CF004/CF006 | The equilateral strip theorem gives 27 successful trees and can retain any prescribed edge matching | A refined metric must satisfy the strip theorem's metric equalities; inserted diagonals must be positive-area and remain uncut |
+
+Full proofs:
+
+- [Complete CF007 domain and weak-boundary reduction](cf007-complete-coordinate-domain.md).
+- [Supported-petal region, explicit fixed net, and strict nonconvex example](cf007-supported-petal-region.md).
+- [Scalene twisted-prism theorem and intrinsic curvature criterion](cf008-scalene-twisted-prism.md).
+- [Equilateral strip, prescribed matching, and octahedral refinement identities](cf008-parallelogram-strip.md).
+
+The [algebraic encoding](six-vertex-real-algebraic.md) also has an audited
+compact mode. Positive face scaling reduces the independent local-frame
+variables to eight per map. A proved three-face fan lemma removes 33
+identically nonoverlapping path predicates, leaving **1,535 predicates**;
+all **1,283 tree clauses remain**. The independent 100-digit development
+and polygon-clipping regression check passes for five ordinary and three
+flat-corner fixtures. The unoptimized output is preserved byte for byte.
+These checks validate the implementation on stated fixtures, not the
+universal geometric assertion; no SAT or UNSAT certificate is claimed.
+
+**All five complete six-vertex incidence families remain open.** The
+current global bounds and the count of **15 closed / 31 open** active
+types are unchanged. The new positive arguments are pen-and-paper proofs;
+no Lean files, builds, or CI were run in this continuation.
+
+## 12. Entire nonnegative-curvature strata of three six-vertex types
+
+Write `kappa(v)=2*pi-sum_f angle_f(v)`. The
+[universal-vertex star theorem](nonnegative-universal-vertex.md) and the
+[octahedral surgery theorem](cf008-nonnegative-curvature.md) give the
+following general statements. In every row **all original vertex
+curvatures are assumed nonnegative**; the given solid may be nonconvex.
+
+| Incidence | Proved coverage | Original-edge construction |
+| --- | --- | --- |
+| CF007 | Entire nonnegative-curvature stratum | Cut the five spokes from vertex 5 |
+| CF009 | Entire nonnegative-curvature stratum | Cut the five spokes from vertex 4 or from vertex 5; both choices work |
+| CF008 | Entire nonnegative-curvature stratum | Select a maximum-curvature vertex B, take its opposite A, cut all four A-spokes and one B-spoke; one of 24 specified trees works |
+| CF004 | `kappa(0)>=pi/2` or `kappa(2)>=pi/2`, with a sharper face-angle version | Replace a star's quadrilateral diagonal cut by an original boundary edge |
+| CF006 | `kappa(2)>=pi/2`, `kappa(3)>=pi/2`, `kappa(0)>=2*pi/3`, or `kappa(1)>=2*pi/3` | The diagonal surgery or its degree-three-target extension |
+
+The octahedral proof supplies a global separation argument. Every
+opposite-vertex shortest path crosses just one equatorial edge, so the
+last star cut splits only two original triangles. The two triangular end
+pieces have angles summing to less than `pi` at B. One has angle less
+than `pi/2`, while the maximum vertex curvature is at least `2*pi/3`.
+The classical star-unfolding theorem supplies an empty angular region
+of that curvature containing no part of the net. Moving the smaller piece
+there and regluing the temporary seams restores both original triangles.
+All cuts in the final net are original edges.
+
+The sources, marked flat vertices, and doubly covered convex metric
+carriers are handled explicitly in the proofs. The conclusion does not
+assert that the original spatial solid is convex or that its edges become
+edges of Alexandrov's convex realization. The proof uses intrinsic
+shortest paths and preserves the prescribed original faces at the end.
+
+Consequently, an obstruction in **CF007, CF008, or CF009 must have a
+negative-curvature vertex**. An uncovered CF006 realization with all
+curvatures nonnegative must have `kappa(0),kappa(1)<2*pi/3` and
+`kappa(2),kappa(3)<pi/2`; hence `kappa(4)+kappa(5)>5*pi/3`.
+These remaining regions are not closed. No entire incidence label is
+removed from the open census, and `6 <= V_min <= 7` remains the proved
+global interval.
