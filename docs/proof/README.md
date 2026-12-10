@@ -34,8 +34,9 @@
 
 - [Convex-faced vertex research](vertex/convex-faced-frontier.md) records the general open question and current positive theorems.
 - [Every convex-faced sphere with at most seven faces unfolds](vertex/convex-faced-seven-faces.md): a complete pen-and-paper proof using the [dual classification](vertex/seven-face-dual-classification.md), [contraction transfer](vertex/convex-support-and-contraction.md), and [32 explicit paths](vertex/convex-faced-seven-face-tables.md).
+- [The eight-face computer-assisted extension](vertex/convex-faced-eight-faces.md): complete [support models](vertex/convex-support-models.md), a hand [fourteen-type classification](vertex/eight-face-dual-classification.md), and [163 explicit paths](vertex/convex-faced-eight-face-tables.md) covering 21,583,641 conservative assignments.
 - [Every convex-faced combinatorial prism unfolds](vertex/convex-faced-prisms.md), with any number of sides and no parallel-cap assumption.
-- [Three convex nontriangular faces](vertex/convex-faced-three-exceptions.md) unfold unless all three pairs meet; a two-patch extension covers another four-exception class.
+- [At most three convex nontriangular faces always unfold](vertex/convex-faced-three-exceptions.md), including [ring](vertex/convex-faced-three-face-ring.md) and [common-vertex](vertex/convex-faced-three-face-star.md) configurations; a two-patch extension covers another four-exception class.
 - [The seven-vertex edge family has a vertex unfolding](vertex/convex-faced-edge-family.md), given by one explicit chain for the entire incidence.
 - [Pyramids unfold at vertices](vertex/unfolding.md) proves the general supporting-line strip construction.
 - [Seven faces are sufficient](vertex/seven-face-construction.pdf) gives the compact obstruction, the full mixed-hinge argument, and a continuous family. [Coordinates and hinges](vertex/seven-faces.md) · [Geometry](vertex/strengthen-geometry.md) · [LaTeX](vertex/seven-face-construction.tex)

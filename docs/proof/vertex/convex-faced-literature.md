@@ -116,17 +116,25 @@ theorem, and exact prescribed-port trapezoid obstructions. The elementary
 arguments above confirm their relevant geometric scope; they are not
 additional new results.
 
-The existing [two-exception theorem](lower-bounds.md), combined with the
-tight theorem, requires any convex-faced obstruction to contain at least
-three nontriangular faces and an incident pair. The separate
-[count-minimum proof](count-minima.md) provides the existing vertex and edge
-lower bounds. These are repository results, not published convex-faced
-bounds discovered in this audit.
+The starting [two-exception theorem](lower-bounds.md), combined with the
+tight theorem, required an obstruction to contain at least three
+nontriangular faces and an incident pair. The complete
+[three-exception theorem](convex-faced-three-exceptions.md) now rules out
+all configurations with at most three convex nontriangular faces, with
+arbitrarily many triangles. Its ring and common-vertex constructions are
+pen-and-paper proofs. Any convex-faced obstruction therefore needs at least
+four nontriangular faces.
 
 The new [seven-face theorem](convex-faced-seven-faces.md) has its own
 pen-and-paper proof, independent of the earlier computational incidence
 classification. Targeted searches found no primary source stating that
-small-face theorem; this remains a search outcome, not a priority claim.
+small-face theorem or the complete three-exception theorem; this remains
+a search outcome, not a priority claim. The separate
+[exact eight-face extension](convex-faced-eight-faces.md) uses a finite
+computer-assisted certificate and gives `F >= 9`. Combining it with the
+existing [nine-vertex theorem](count-minima.md) gives `V >= 10` and
+`E >= 17`. These are repository results, not published convex-faced bounds
+discovered in this audit.
 
 A new convex-faced obstruction would answer the specific 2011 question.
 Failure to find a support trail or a failed optimization of hinge rotations

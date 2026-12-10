@@ -22,6 +22,10 @@ In particular, any convex-faced vertex-ununfoldable polyhedron in this
 topological class would need **at least eight original faces**. The
 existence of such an obstruction remains unresolved here.
 
+The later [eight-face extension](convex-faced-eight-faces.md) raises this
+necessary face count to nine using an exact finite certificate. The
+present note preserves the separate complete hand argument.
+
 ## 1. Complete the dual without changing any geometric face
 
 Let `f` be the number of original faces. The planar dual is a simple

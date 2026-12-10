@@ -3,7 +3,8 @@
 This note records the earlier 9 December 2026 results. The
 [10 December continuation](proof/vertex/convex-faced-frontier.md) adds a
 complete seven-face hand theorem, arbitrary combinatorial prisms, and a
-three-nontriangle incidence restriction. The unrestricted convex-faced
+complete theorem for at most three nontriangular faces, followed by an exact
+computer-assisted eight-face extension. The unrestricted convex-faced
 problem remains open. The PDF linked below contains the earlier results.
 
 ## Global results obtained
@@ -101,7 +102,8 @@ For a positive theorem on arbitrary convex quadrilaterals without the
 parity restriction, the next
 specific target is a facet path whose entry and exit vertices are weakly
 antipodal on every face. Both diagonal pairs of a convex quadrilateral
-are strictly antipodal. An adjacent pair is permitted exactly when its
+are weakly antipodal, and strictly so when all four corners are extreme.
+An adjacent pair is permitted exactly when its
 two interior angles sum to at most \(\pi\). At most two adjacent pairs are
 forbidden, and if there are two they share a corner. The graph theorem
 used here does not enforce these additional local restrictions.

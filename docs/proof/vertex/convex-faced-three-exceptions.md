@@ -1,16 +1,45 @@
-# Three convex nontriangular faces: an incidence restriction
+# At most three convex nontriangular faces always vertex-unfold
 
-**Theorem.** If an embedded topologically convex sphere has exactly three
-convex nontriangular original faces, and those faces are not pairwise
-incident, then it admits an original-face vertex unfolding. In particular,
-a counterexample with exactly three nontriangular faces would require
-all three pairs to share an original vertex.
+## Main theorem
 
-This pen-and-paper proof uses the repository's
+**Theorem.** Every embedded, topologically convex polyhedral sphere with
+at most three nontriangular original faces, all convex, admits a
+nonoverlapping vertex unfolding preserving every original face.
+
+There is no bound on the number of triangular faces. Flat marked corners
+are allowed. The solid need not be geometrically convex. Connections use
+original edges or vertices and retain the noncrossing source cyclic order;
+face interiors are disjoint, while additional boundary contacts are allowed.
+
+Thus any convex-faced vertex-ununfoldable polyhedron in this class would
+need **at least four nontriangular original faces**. This is an unbounded
+pen-and-paper theorem, independent of the finite seven- and eight-face
+certificates.
+
+### Exhaustion of the possibilities
+
+The [two-exception theorem](lower-bounds.md) handles at most two
+nontriangular faces. With exactly three, name them `Q,R,S`. Their incidence
+graph joins a pair when they share an original vertex.
+
+| Configuration | Construction and proof |
+| --- | --- |
+| No pair meets | The published [tight-polyhedron theorem](https://arxiv.org/pdf/1109.0001) |
+| One or two pairs meet | A two-face terminal piece, a triangulated strip, and the third terminal face; Section 2 below |
+| All pairs meet, but no vertex belongs to all three | The [ring proof](convex-faced-three-face-ring.md): `Q – D0 – R – D1 – S`, where `D0,D1` are the two complementary triangulated disks |
+| All three share a vertex, and some pair meets only there | The [common-vertex proof](convex-faced-three-face-star.md): a two-face terminal piece and a single complementary disk |
+| Every pair shares an edge through the common vertex | The [common-vertex fan](convex-faced-three-face-star.md): the three convex corner angles sum to at most `2 pi`, giving one terminal piece |
+
+These alternatives are exhaustive. The component proofs use the
 [prescribed-endpoint triangulated-disk construction](lower-bounds.md),
 based on Demaine, Eppstein, Erickson, Hart, and O'Rourke's disk theorem.
-Connections retain the original noncrossing cyclic order. Boundary
-contacts are allowed, and only face-interior overlaps are forbidden.
+The ring case additionally uses the elementary fact that a convex
+polygon's weak support graph is connected. Every limit, contact, and
+noncrossing requirement is addressed in those proofs; no enumeration of
+realizations or program output is used.
+
+The next two sections give the terminal-piece lemma and the one/two-contact
+case. Section 3 records a further useful four-exception application.
 
 ## 1. A terminal block made from two convex faces
 
@@ -37,7 +66,7 @@ repository's unfolding convention.
 After a rigid motion, the entire two-face layout consequently lies in
 x≤0 and its intersection with x=0 is only a.
 
-## 2. Three exceptional faces: a new positive class
+## 2. One or two contacts between the exceptional faces
 
 **Theorem.** Let a topologically convex polyhedral sphere have convex
 original faces and at most three nontriangular faces. If its three
@@ -103,11 +132,11 @@ copies, so no triangular transition interlaces it. A retained common edge
 has the usual two adjacent face sectors. All other transitions are those
 of the disk theorem. No original polygon is subdivided. ∎
 
-**Scope.** A convex-faced counterexample with exactly three nontriangular
-faces would therefore require those three faces to be pairwise incident.
-This theorem does not settle that remaining configuration. In particular,
-it does not replace pairwise incidence by a requirement that the three
-faces share one common vertex.
+**Completion.** The remaining pairwise-incident configurations are settled
+by the [ring](convex-faced-three-face-ring.md) and
+[common-vertex](convex-faced-three-face-star.md) proofs. Pairwise incidence
+is distinguished from the existence of a common vertex; both possibilities
+are included in the main theorem.
 
 ## 3. A general two-terminal-patch version
 
@@ -116,7 +145,9 @@ Suppose two vertex-disjoint closed disk patches contain every nontriangular
 face. Suppose each patch has a connected planar development of its intact
 faces with disjoint interiors and noncrossing original connections, and
 has a boundary vertex copy which is the unique exposed point for some
-support line. Then the whole sphere vertex-unfolds.
+support line. Require this copy to be accessible through the patch's
+original exterior boundary sector, without crossing any retained local
+connection of the patch. Then the whole sphere vertex-unfolds.
 
 The complement is a triangulated annulus. Cut it to a disk, use the two
 specified exposed boundary vertices as strip endpoints, and attach the two

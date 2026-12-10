@@ -40,19 +40,33 @@ These starting results give inherited bounds `V >= 10`, `E >= 15`, `F >= 7`.
 | --- | --- |
 | Every convex-faced sphere with at most seven faces vertex-unfolds | [Elementary dual classification, contraction transfer, and 32 printed paths](convex-faced-seven-faces.md) |
 | Every convex-faced combinatorial prism vertex-unfolds, for every cap size | [One support chain, with a parity adjustment for even size](convex-faced-prisms.md) |
-| Exactly three nontriangular faces unfold whenever they are not pairwise incident | [Two terminal pieces and a triangulated strip](convex-faced-three-exceptions.md) |
+| At most three nontriangular faces always unfold, regardless of how they meet | [Complete hand proof, including ring and common-vertex cases](convex-faced-three-exceptions.md) |
 | Two disjoint edge-adjacent pairs of nontriangles unfold | [The two-terminal-patch extension](convex-faced-three-exceptions.md#3-a-general-two-terminal-patch-version) |
 
-The new face bound is `F >= 8`. Combining it with the inherited vertex
-bound gives `V >= 10`, `E >= 16`, `F >= 8` for any hypothetical convex-faced
-vertex obstruction. At least three nontriangles are necessary; if there
-are exactly three, every pair must meet. No upper bound is asserted,
+The hand theorem gives `F >= 8`. The independently checked
+[eight-face extension](convex-faced-eight-faces.md) strengthens this to
+`F >= 9`. Combining it with the inherited vertex bound gives
+`V >= 10`, `E >= 17`, `F >= 9` for any hypothetical convex-faced
+vertex obstruction. At least four nontriangular faces are necessary by
+the complete three-exception theorem. No upper bound is asserted,
 because no convex-faced vertex obstruction has been constructed.
 
 The seven-face hand proof does not depend on the earlier computational
 nine-vertex classification. Its optional script checks the printed paths
 and their 2,779 conservative support-model assignments. Flat corners are
 covered directly, without a limiting argument.
+
+## Exact eight-face extension
+
+Every convex-faced surface with eight original faces vertex-unfolds.
+This extension has a complete mathematical model and incidence reduction,
+followed by an exact computer-assisted coverage check. Fourteen cubic
+types and 21,583,641 conservative model assignments are covered by 163
+explicit paths. The [main proof](convex-faced-eight-faces.md) gives all
+dependencies, the printed tables, and standalone reproduction commands.
+Its model-completeness proof covers flat and repeated corners by a
+positive-width weak-support limit. This is a rigorous finite certificate,
+with a different proof level from the shorter seven-face hand argument.
 
 ## The edge obstruction vertex-unfolds explicitly
 
@@ -89,12 +103,14 @@ whole original edges.
 
 ## The next boundary
 
-The eight-face extension is undergoing an independent finite-certificate
-check. The seven-face theorem above is the completed hand argument.
-Beyond the size bounds, the first unsettled three-exception configuration
-has all three pairs of nontriangular faces incident. Failure of a support
-path would still need a separate argument to rule out every admissible
-branching or retained-edge unfolding.
+The general existence question now starts with at least four interacting
+nontriangular faces and at least nine faces in total. The complete
+three-exception proof is an unbounded structural reduction, rather than
+another fixed-size search. Some four-exception configurations are already
+covered by the terminal-patch and tight theorems, but the full four-face
+interaction problem remains open here. Failure of a support path would
+still need a separate argument to rule out every admissible branching or
+retained-edge unfolding.
 
 The earlier [positive family results](../../CONVEX_FACED_POSITIVE.md) and
 [prescribed-hinge obstructions](../../CONVEX_FACED_OBSTRUCTIONS.md) remain

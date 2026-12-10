@@ -25,7 +25,7 @@ Each class is strictly contained in the class below it. A counterexample under a
 | Assumptions | Edge unfolding | Vertex unfolding |
 | --- | --- | --- |
 | Topologically convex, concave faces allowed | **This project.** Sharp minima of five vertices, eight edges, and five faces. One pyramid attains all three. Lean checks its rigid edge-tree obstruction and normalized real family. | **This project.** Sharp minima $V_{\min}=10$, $E_{\min}=15$, $F_{\min}=7$, attained by one example, and a family requiring exactly $k+1$ pieces. The full minimum theorem now has an **uncompiled Lean draft**, including actual surfaces, general vertex unfoldings, complete census coverage, every residual, and the sharp example. [Count-minima proof](docs/proof/vertex/count-minima.md) · [Exact Lean status](docs/proof/vertex/lean-formalization.md). |
-| Topologically convex, every original face convex | **New integer obstruction `(7,13,8)`**, with [a short forced-cut-cycle proof](docs/proof/edge/convex-faced-seven-vertices.md). It is embedded and star-shaped, with six triangles and two strictly convex quadrilaterals. **Sharp global minima remain open:** `6 ≤ V_min ≤ 7`, `10 ≤ E_min ≤ 13`, `6 ≤ F_min ≤ 8`. The current lower-bound target has 46 incidence types: 15 proved unfoldable and 31 open. | **Existence of an obstruction remains open.** New pen-and-paper proofs cover [every surface with at most seven faces](docs/proof/vertex/convex-faced-seven-faces.md), [every combinatorial prism](docs/proof/vertex/convex-faced-prisms.md), and [three nontriangular faces unless all pairs meet](docs/proof/vertex/convex-faced-three-exceptions.md). [Research frontier](docs/proof/vertex/convex-faced-frontier.md). |
+| Topologically convex, every original face convex | **New integer obstruction `(7,13,8)`**, with [a short forced-cut-cycle proof](docs/proof/edge/convex-faced-seven-vertices.md). It is embedded and star-shaped, with six triangles and two strictly convex quadrilaterals. **Sharp global minima remain open:** `6 ≤ V_min ≤ 7`, `10 ≤ E_min ≤ 13`, `6 ≤ F_min ≤ 8`. The current lower-bound target has 46 incidence types: 15 proved unfoldable and 31 open. | **Existence of an obstruction remains open.** [At most three nontriangular faces always unfold](docs/proof/vertex/convex-faced-three-exceptions.md), with arbitrarily many triangles. Every surface with at most eight faces also unfolds: [seven-face hand proof](docs/proof/vertex/convex-faced-seven-faces.md), then an [exact eight-face certificate](docs/proof/vertex/convex-faced-eight-faces.md). All [combinatorial prisms](docs/proof/vertex/convex-faced-prisms.md) unfold. [Research frontier](docs/proof/vertex/convex-faced-frontier.md). |
 | Geometrically convex | **External claim.** Barish's pinned repository reports a triangulated counterexample and local independent-kernel checks. Its README says official Palomar verification has not been performed; this project has not audited that proof. See [provenance](docs/prior-work.md). | **Open.** Does every convex polyhedron admit a vertex unfolding of its original polygonal facets? The simplicial theorem applies to convex polyhedra with triangular facets. |
 
 [Detailed results](docs/results.md) · [Sources and open questions](docs/prior-work.md)
@@ -49,9 +49,17 @@ then transfer 32 explicitly printed support paths back to the original
 surface. The reduction includes flat corners and needs no coordinate
 sampling or computational classification.
 
+An [exact computer-assisted extension covers eight faces](docs/proof/vertex/convex-faced-eight-faces.md).
+The geometric support models and fourteen-type dual classification are
+proved separately; 163 explicit paths cover all 21,583,641 model
+assignments. Any convex-faced vertex obstruction must therefore have
+`F >= 9`; with the existing vertex bound, `V >= 10` and `E >= 17`.
+
 Two unbounded positive classes also have direct proofs: all convex-faced
-combinatorial prisms, and surfaces with exactly three nontriangular faces
-whose incidence graph is not a triangle. The entire `(7,13,8)` edge
+combinatorial prisms, and **every surface with at most three nontriangular
+faces**, with no restriction on how those faces meet. The ring and
+common-vertex configurations are both settled. Thus any counterexample
+would need at least four nontriangular faces. The entire `(7,13,8)` edge
 obstruction family has an [explicit eight-face vertex unfolding](docs/proof/vertex/convex-faced-edge-family.md).
 
 The earlier [parallelogram and diagonal-parity theorems](docs/CONVEX_FACED_POSITIVE.md)
