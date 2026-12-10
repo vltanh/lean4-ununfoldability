@@ -21,6 +21,9 @@
 - [Convexity with at most one nontrivalent vertex](edge/one-exception-convexity.md) handles flat subdivisions and closes sixteen additional dome families.
 - [Limit of the supported-cap extension](edge/four-face-cap-support-obstruction.md) gives an exact eight-tree counterexample to the proposed stronger support lemma; it is not an unfolding obstruction.
 
+
+- [Family-by-family global lower-bound ledger](edge/family-by-family.md): the 31 active labels, reflex-edge localization, exact nine-parameter CF004 reduction, and a certified counterexample to common-support gluing (with a separate exact successful net).
+
 ## Vertex unfolding
 
 - [Pyramids unfold at vertices](vertex/unfolding.md) proves the general supporting-line strip construction.
