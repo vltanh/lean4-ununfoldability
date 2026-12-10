@@ -203,7 +203,7 @@ private theorem deletionPair_exists (removed : Finset Nat) (hcard : removed.card
       intro hv
       have hv' : v.val ∈ s := Finset.mem_filter.mpr ⟨hv, v.isLt⟩
       rw [hempty] at hv'
-      exact Finset.not_mem_empty _ hv'
+      exact Finset.notMem_empty _ hv'
     change v.val ∈ removed ↔ v.val = 10 ∨ v.val = 10
     simp [hnot, ne_of_lt v.isLt]
   · by_cases ho : s.card = 1

@@ -4,9 +4,10 @@
 
 The latest PR #3 continuation was reviewed at source level only. No Lean or
 Lake process, build, elaboration, axiom audit, or CI was run. The commands
-below are for a later verification pass. The new geometry and vertex-copy
-modules have been added to each relevant audit's imports, but those audits
-have not been executed for this checkpoint.
+below are for a later verification pass. The full minimum theorem is now
+assembled in `Ununfoldability/Vertex/Minimum.lean`. The new modules and separate
+vertex proof entry point have been added to the relevant audit imports, but
+those audits have not been executed for this checkpoint.
 
 Source-only checks cover whitespace, local import existence and cycles,
 audit-module coverage, and the absence of admitted proofs, custom axioms, or
@@ -75,11 +76,11 @@ python3 -S scripts/vertex/minima/noncrossing_trails.py
 ```
 
 The source exporters are optional maintenance tools. Lean reads only committed
-Lean data and verifies its own certificate predicates. The geometry modules
-prove actual rigid placements, support-function results, the global-hull
-exclusion, and residual scalar implications. They do not yet prove the full
-geometric minimum theorem or the exhaustion of arbitrary embedded polyhedral
-inputs. [Statement boundaries and remaining obligations](proof/vertex/lean-formalization.md).
+Lean data and verifies its own certificate predicates. The draft now composes
+the actual polygon geometry, complete incidence census, every residual case,
+general whole-face unfoldings, and the sharp spherical example into the full
+minimum theorem. These source proofs have not been elaborated or kernel
+checked. [Statement boundaries and source map](proof/vertex/lean-formalization.md).
 
 To bound peak memory, the optional sequential build driver checks the same
 Lean files and resumes only from matching source, dependency, toolchain, and

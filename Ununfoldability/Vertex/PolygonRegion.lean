@@ -106,6 +106,17 @@ theorem vertex_not_mem_boundary_segment (v u w : Nat)
     P.vertex v ∉ segment ℝ (P.vertex u) (P.vertex w) :=
   P.simple_boundary.vertex_not_mem_boundary_segment v u w hv hedge hvu hvw
 
+/-- Reverse the boundary traversal without changing any original vertex
+or any point of the filled face. -/
+def reverse : PolygonRegion cycle.reverse where
+  region := P.region
+  vertex := P.vertex
+  simple_boundary := P.simple_boundary.reverse
+  interior_connected := P.interior_connected
+  closure_interior := P.closure_interior
+  frontier_eq := P.frontier_eq.trans (polygonBoundary_reverse cycle P.vertex).symm
+  hull_containment := by simpa only [List.toFinset_reverse] using P.hull_containment
+
 /-- An invertible affine change of coordinates transports the entire
 intact polygon and its actual boundary, preserving every primitive region
 condition. It is used for proofs, without changing the original surface. -/

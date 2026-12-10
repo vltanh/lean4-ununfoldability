@@ -1,78 +1,112 @@
-# Current uncompiled minimum-theorem draft
+# Full minimum theorem: uncompiled draft
 
-This checkpoint contains source proofs only. No Lean invocation, elaboration,
-build, compilation, axiom audit, or CI run was performed for this continuation.
-The full unconditional minimum theorem is **not yet assembled**.
+The complete source proof is assembled in
+[`Ununfoldability/Vertex/Minimum.lean`](../../../Ununfoldability/Vertex/Minimum.lean).
+No Lean invocation, elaboration, compilation, build, axiom audit, or CI was run
+for this continuation. The declarations and finite kernel-reduction expressions
+are **uncompiled drafts**, not kernel-verified results.
 
-## New geometric bridges
+## Public statements
 
-- `PolyhedralSurface` records actual simple polygon regions, affine Euclidean
-  face charts, exact common cells, a spherical carrier, and a 3-connected
-  original graph. It has no census-coverage or unfoldability field.
-- `PolygonSupportOrder` derives the boundary-order condition for strict
-  antipodal pairs from the actual simple polygon boundary. Its crossing
-  argument is proved in `RectangleCrossing`; alternation is no longer an
-  assumption supplied by the caller.
-- `CornerExclusion.surface_not_cubicCornerExcluded` rules out the cubic
-  omitted-corner cases using actual polygon regions and exact spatial face
-  intersections, including flat corners.
-- `WholeFaceGluing.supportTrail_wholeFace_vertex_unfolding` constructs a
-  connected quotient of all points of the intact original faces, rigid
-  disjoint planar placements, and noninterlacing original vertex copies.
-- The tetrahedral, quadrilateral, 009, and 068 residual modules derive actual
-  additional weak support pairs and select stored completion trails. The
-  complementary-notch cases and the three-pentagon band remain to be joined
-  to the actual-surface hypotheses.
+All names below are in `Ununfoldability.Vertex`.
 
-## Seven-face obstruction
+| Declaration | Statement |
+| --- | --- |
+| `unfolds_of_vertices_le_nine` | Every `PolyhedralSurface` with at most nine original vertices has a vertex unfolding. |
+| `ten_le_vertices` | A vertex-ununfoldable surface has at least ten vertices. |
+| `fifteen_le_edges` | A vertex-ununfoldable surface has at least fifteen original edges. |
+| `seven_le_faces` | A vertex-ununfoldable surface has at least seven original faces. |
+| `exists_sharp_ununfoldable_surface` | One actual spherical surface has counts `(10,15,7)` and no vertex unfolding. |
+| `sharp_minima` | The three obstruction-order sets have least elements `10`, `15`, and `7`. |
+| `seven_face_equality_case` | A seven-face obstruction has ten vertices, fifteen edges, and all vertices cubic. |
+| `fifteen_edge_equality_case` | A fifteen-edge obstruction has ten vertices, seven faces, and all vertices cubic. |
 
-`SevenFaceHinge`, `SevenFaceCorner`, `RigidPlaneMaps`, and
-`SevenFaceRigidObstruction` treat arbitrary Euclidean rigid placements,
-including reflections. `SevenFaceSurface.no_connected_original_hinge_layout`
-shows that no nonoverlapping layout can join its light and dark face groups
-through original vertices.
+The positive edge/face corollaries are `unfolds_of_edges_le_fourteen` and
+`unfolds_of_faces_le_six`.
 
-The exact incidence data, 3-connectivity, spatial coordinates, and seven
-isometric face charts are explicit. `SevenFaceRadial` gives the radial
-homeomorphism with a sphere, and `SevenFaceSpatial.surfaceChart_sphere`
-identifies the actual union of the seven charted regions with that sphere.
-The remaining construction work is the canonical polygon-region certificates,
-exact pairwise common cells, and assembly into `PolyhedralSurface`.
+## Exact geometric scope
 
-## Census extension
+`PolyhedralSurface` contains actual simple, positive-area planar polygon
+regions, compatible affine Euclidean face charts, distinct spatial vertices
+spanning three-space, exact common face cells, a spherical carrier, and a
+simple three-connected original graph with valid cyclic links. Concave faces
+and marked flat corners are allowed. This is the repository's embedded,
+topologically convex class; it does not impose geometric convexity or convex
+original faces.
 
-The supplemental support table covers 1,374 additional listed incidence types,
-with 79,404 conservative assignments. Its only residual is the all-four-port
-cube; `CubeCompletion` supplies a quadrilateral weak-support completion.
-Together with the original 1,533 types, this removes the need to invoke a
-separate small-face or triangulated-disk unfolding theorem for listed maps.
+`HasVertexUnfolding` uses arbitrary noncrossing partitions of original face
+corners and arbitrary retained whole original edges. Its source is the
+connected topological quotient of all points of all intact original faces.
+The planar maps are Euclidean rigid motions, including reflections, and
+distinct face interiors are disjoint. The definition imposes no support-trail
+or catalogue restriction.
 
-The normalized-star triangulation replay has 13 order/maximum-degree cases:
-28,321 partial states, 956 labeled completions, and 73 target triangulation
-types of orders four through nine. Every leaf stores an explicit vertex
-permutation whose triangle image is checked exactly.
+Neither model contains a census, rejection-soundness, or unfoldability field.
+The public lower theorem takes only an actual surface and its vertex bound.
 
-`TriangulationSearch.check_complete` proves the boundary-extension algorithm
-complete for a normalized, dual-connected closed target. The proof follows
-one missing target triangle at each extension and inducts on the number still
-missing. `TriangulationData.normalized_census` connects that theorem to the
-literal finite table. These Lean checks have not been executed.
+## Complete proof chain
 
-What remains is the bridge from an arbitrary original incidence structure to
-one of those normalized triangulations, and transport through the finite
-edge-deletion catalogue. The data replay alone does not establish this bridge.
+1. **Original-cell census.** `IncidenceFan`, `FanEdgeIncidence`,
+   `FanConnectivity`, and `FanLinks` build a combinatorial fan subdivision on
+   the original vertices. These subdivisions are used for classification;
+   they do not cut a concave geometric face in an unfolding.
+2. **Normalized search.** `TriangulationDegree`, `TriangulationRename`, and
+   `NormalizedStar` construct a maximal-degree star and its cyclic ordering,
+   extend its labels to an actual permutation, and transport all search
+   predicates. `TriangulationSearch.check_complete` proves the boundary
+   extension search complete. Its literal data have 13 order/degree cases,
+   28,321 partial states, 956 labeled completions, and 73 triangle-complex
+   targets of orders four through nine.
+3. **Return to original faces.** `FanCellMerge` and `FanDeletionPath` remove
+   exactly the added diagonals, retaining every original edge and therefore
+   three-connectivity. `CellCensusData` covers all 2,907 listed cell maps:
+   19,766 deletions have explicit target permutations, and 31,334 blocked
+   deletions have explicit separating cuts. Every permutation preserves
+   entire face boundary codes. `CensusCompleteness.surface_cell_census`
+   composes this argument without an external census-completeness premise.
+4. **Actual geometry under relabeling.** `BoundaryReindexing` and
+   `SurfaceReindexing` preserve each filled region, chart, original boundary,
+   and the spherical carrier. `SurfaceReindexingUnfolding` pulls a general
+   unfolding back to the original labels.
+5. **Supported model selection.** `PolygonSupportOrder` derives alternating
+   strict antipodal ports directly from a simple polygon boundary, using
+   `RectangleCrossing`. Model indices and support functionals are constructed
+   from the actual polygons. `CornerExclusion` proves the geometric
+   cubic-corner and shared-triangle-corner exclusions, including flat cases.
+6. **All residuals.** The strengthened original refinement table has 140
+   rows: 84 direct trails, 16 global-hull exclusions, 13 shared-corner
+   exclusions, 10 notch-band exclusions, and 17 additional-pair cases.
+   `ResidualSurfaceGeometry` derives the additional pairs from actual
+   complete hulls. `PentagonCorners`, `PentagonBand`, and `ResidualBand`
+   derive the band contradiction from actual polygons and intersections.
+   `StrictRefinementGeometry` covers every actual larger hull; its table
+   has 213 larger-hull direct-trail assignments and 56 small-hull rows
+   matched exactly to the original table. `CubeSurfaceGeometry` closes
+   the supplemental cube case.
+7. **Whole-face unfolding.** `WholeFaceGluing`, `VertexUnfolding`, and
+   `TrailVertexUnfolding` turn each supported noncrossing trail into a
+   connected quotient and rigid placements of the intact faces.
+   `CatalogueGeometry.catalogue_surface_hasVertexUnfolding` closes every
+   catalogue branch. `unfolds_of_vertices_le_nine` combines it with the
+   complete census and geometric relabeling.
+8. **Matching obstruction and counts.** `SevenFacePolygons`,
+   `SevenFaceIntersections`, and the spatial/radial modules construct
+   `SevenFace.surface`, including all 21 pairwise common-cell checks and
+   its sphere homeomorphism. `SevenFaceUnunfoldable` excludes general
+   connected vertex unfoldings. The incidence inequalities then give the
+   three sharp minima and cubic equality cases.
 
-## What is still needed for the final theorem
+## Verification status
 
-1. Original-map triangulation, normalized-star relabeling, deletion closure,
-   and transport of face geometry and unfoldings under incidence relabeling.
-2. Selection of the refined support models from actual hull geometry, plus
-   the remaining complementary-notch and three-pentagon residual arguments.
-3. The completed seven-face `PolyhedralSurface` and the global faithful
-   vertex-unfolding statement.
-4. Composition of the at-most-nine-vertex theorem with that example. The
-   already written incidence inequalities then give the sharp counts
-   `(vertices, edges, faces) = (10, 15, 7)` and the cubic equality cases.
+The current continuation used source review, static import/token checks,
+and Python exact arithmetic/combinatorial replay. The replay checks literal
+permutations, face boundaries, support choices, trails, and separating cuts.
+Python and graph-isomorphism software are not premises of any Lean theorem.
+The finite Lean proofs use ordinary `decide +kernel` expressions, which were
+not executed in this continuation.
 
-The checkpoint deliberately keeps these obligations visible. None is replaced
-by a custom axiom, an admitted proof, or a field asserting the desired result.
+All theorem declarations in the vertex library have proof text. There are no
+admitted proofs, custom axioms, or native evaluation proof shortcuts in that
+library. The audit import lists include the new modules, but the audits have
+not been run. Successful elaboration, kernel acceptance, and the practical
+resource cost of the large finite checks remain unverified.

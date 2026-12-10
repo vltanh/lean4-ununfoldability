@@ -85,7 +85,7 @@ theorem PolygonRegion.exists_ball_frontier_incident
   exact False.elim ((hball hp) (Set.mem_iUnion.mpr
     ⟨i, Set.mem_iUnion.mpr ⟨himem, hedge⟩⟩))
 
-private theorem nonneg_min_on_segment {a b p : Plane}
+theorem nonneg_min_on_segment {a b p : Plane}
     (ha : 0 ≤ a.1 ∧ 0 ≤ a.2) (hb : 0 ≤ b.1 ∧ 0 ≤ b.2)
     (hp : p ∈ segment ℝ a b) : 0 ≤ min p.1 p.2 := by
   obtain ⟨u, w, hu, hw, _, rfl⟩ := hp
@@ -94,7 +94,7 @@ private theorem nonneg_min_on_segment {a b p : Plane}
     (add_nonneg (mul_nonneg hu ha.1) (mul_nonneg hw hb.1))
     (add_nonneg (mul_nonneg hu ha.2) (mul_nonneg hw hb.2))
 
-private theorem outside_quadrant_ball_preconnected {r : ℝ} (hr : 0 < r) :
+theorem outside_quadrant_ball_preconnected {r : ℝ} (hr : 0 < r) :
     IsPreconnected (ball (0 : Plane) r ∩ {p | min p.1 p.2 < 0}) := by
   have hcx : Convex ℝ {p : Plane | p.1 < 0} :=
     (convex_Iio (0 : ℝ)).linear_preimage (LinearMap.fst ℝ ℝ ℝ)
@@ -462,7 +462,7 @@ theorem PolygonRegion.triangle_hull_corner_reverse_rays
     exact ⟨ε, hε, fun q hq hqε =>
       ⟨interior_subset (hray q hq hqε).1, interior_subset (hray q hq hqε).2⟩⟩
 
-private theorem reverse_point_eq_lineMap (v w : Plane) (q : ℝ) :
+theorem reverse_point_eq_lineMap (v w : Plane) (q : ℝ) :
     v - q • (w - v) = AffineMap.lineMap v w (-q) := by
   ext <;> simp [AffineMap.lineMap_apply_module] <;> ring
 
@@ -516,24 +516,23 @@ theorem TriangularHullCorner.reverse_ray {cycle : List Nat}
     (hne _ h.neighbors.following_mem h.omitted.2.1)
     (hne _ h.third_mem h.omitted.2.2) h.noncollinear h.hull_containment hwv hedge
 
-/-- Two actual faces meeting only in their prescribed common edge cannot
-both have an omitted triangular-hull corner at the same endpoint. The proof
-constructs a common spatial point strictly beyond that endpoint. It covers
-flat and nonflat corners uniformly. -/
-theorem shared_edge_triangle_hull_corners_impossible
+/-- Two filled faces meeting only in a common closed edge cannot both
+contain a short extension beyond the same endpoint of that edge. -/
+theorem shared_edge_reverse_rays_impossible
     {first second : List Nat} (P : PolygonRegion first) (Q : PolygonRegion second)
-    (v w : Nat) (hwv : w ≠ v)
-    (hP : TriangularHullCorner P v) (hQ : TriangularHullCorner Q v)
-    (hedgeP : Minima.boundaryEdge first v w = true)
-    (hedgeQ : Minima.boundaryEdge second v w = true)
+    (v w : Nat)
+    (hP : ∃ ε > 0, ∀ q : ℝ, 0 < q → q < ε →
+      AffineMap.lineMap (P.vertex v) (P.vertex w) (-q) ∈ P.region)
+    (hQ : ∃ ε > 0, ∀ q : ℝ, 0 < q → q < ε →
+      AffineMap.lineMap (Q.vertex v) (Q.vertex w) (-q) ∈ Q.region)
     (chartP chartQ : Plane →ᵃ[ℝ] Minima.Space)
     (pointV pointW : Minima.Space) (hne : pointV ≠ pointW)
     (hPv : chartP (P.vertex v) = pointV) (hPw : chartP (P.vertex w) = pointW)
     (hQv : chartQ (Q.vertex v) = pointV) (hQw : chartQ (Q.vertex w) = pointW)
     (hmeet : chartP '' P.region ∩ chartQ '' Q.region ⊆ segment ℝ pointV pointW) :
     False := by
-  obtain ⟨εP, hεP, hrayP⟩ := hP.reverse_ray w hwv hedgeP
-  obtain ⟨εQ, hεQ, hrayQ⟩ := hQ.reverse_ray w hwv hedgeQ
+  obtain ⟨εP, hεP, hrayP⟩ := hP
+  obtain ⟨εQ, hεQ, hrayQ⟩ := hQ
   let q := min εP εQ / 2
   have hq : 0 < q := div_pos (lt_min hεP hεQ) (by norm_num)
   have hqP : q < εP := by
@@ -558,6 +557,25 @@ theorem shared_edge_triangle_hull_corners_impossible
   have ht0 := ht.1
   rw [htq] at ht0
   linarith
+
+/-- Two actual faces meeting only in their prescribed common edge cannot
+both have an omitted triangular-hull corner at the same endpoint. The proof
+covers flat and nonflat corners uniformly. -/
+theorem shared_edge_triangle_hull_corners_impossible
+    {first second : List Nat} (P : PolygonRegion first) (Q : PolygonRegion second)
+    (v w : Nat) (hwv : w ≠ v)
+    (hP : TriangularHullCorner P v) (hQ : TriangularHullCorner Q v)
+    (hedgeP : Minima.boundaryEdge first v w = true)
+    (hedgeQ : Minima.boundaryEdge second v w = true)
+    (chartP chartQ : Plane →ᵃ[ℝ] Minima.Space)
+    (pointV pointW : Minima.Space) (hne : pointV ≠ pointW)
+    (hPv : chartP (P.vertex v) = pointV) (hPw : chartP (P.vertex w) = pointW)
+    (hQv : chartQ (Q.vertex v) = pointV) (hQw : chartQ (Q.vertex w) = pointW)
+    (hmeet : chartP '' P.region ∩ chartQ '' Q.region ⊆ segment ℝ pointV pointW) :
+    False :=
+  shared_edge_reverse_rays_impossible P Q v w
+    (hP.reverse_ray w hwv hedgeP) (hQ.reverse_ray w hwv hedgeQ)
+    chartP chartQ pointV pointW hne hPv hPw hQv hQw hmeet
 
 end Ununfoldability.Vertex
 

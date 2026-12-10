@@ -65,17 +65,27 @@ private theorem noncollinear_of_positive_region_in_triangle
       rcases hz with rfl | rfl | rfl <;>
         apply harea <;> dsimp [planarArea] at heq ⊢ <;> nlinarith
 
-/-- The actual stored forced-corner predicate yields the geometric
-triangular-hull corner data. Full triangle containment is deduced from the
-enumeration and the omission witnesses; it is not an extra premise. -/
-theorem forcedCorner_triangularHullCorner_of_triangle
+/-- The hull labels occur in their original boundary order, and the
+omission list contains every original label outside that hull. This is
+finite model data, independent of any geometric corner conclusion. -/
+def CompleteHullModel (cycle : List Nat) (m : Model) : Prop :=
+  m.hull.Sublist cycle ∧ m.omitted = cycle.filter (fun v => !m.hull.contains v)
+
+instance (cycle : List Nat) (m : Model) : Decidable (CompleteHullModel cycle m) := by
+  unfold CompleteHullModel
+  infer_instance
+
+/-- The actual stored forced-corner predicate yields a geometric corner
+when the complete selected hull has three vertices. This formulation also
+applies to refinements whose pair list differs from `triangularModel`. -/
+theorem forcedCorner_triangularHullCorner_of_complete_triangle
     {g : Incidence} (geom : FaceGeometry g) (f : Fin g.faces.length)
     (P : PolygonRegion (g.faces.getD f.val []))
     (hregion : geom.region f = P.region)
     (hvertex : ∀ v, geom.vertex f v = P.vertex v)
     (m : Model)
-    (htriangle : ∃ hull : List Nat, hull.Sublist (g.faces.getD f.val []) ∧
-      hull.length = 3 ∧ m = triangularModel (g.faces.getD f.val []) hull)
+    (hcomplete : CompleteHullModel (g.faces.getD f.val []) m)
+    (hlen : m.hull.length = 3)
     (hreal : FaceModelRealized geom f m) (v : Nat)
     (hforced : forcedCorner (g.faces.getD f.val []) m v = true) :
     Nonempty (TriangularHullCorner P v) := by
@@ -91,10 +101,8 @@ theorem forcedCorner_triangularHullCorner_of_triangle
   have ha : a ∈ m.hull := haprev
   have hb : b ∈ m.hull := hbnext
   have hab : a ≠ b := hcorner.neighbor_distinct P.cycle_nodup P.cycle_length_ge_three
-  obtain ⟨hull, hsub, hlen, heqm⟩ := htriangle
-  have hmhull : m.hull = hull := by rw [heqm]; rfl
   have hcard : m.hull.toFinset.card = 3 := by
-    rw [hmhull, List.toFinset_card_of_nodup (P.cycle_nodup.sublist hsub), hlen]
+    rw [List.toFinset_card_of_nodup (P.cycle_nodup.sublist hcomplete.1), hlen]
   have hthird : ∃ c ∈ m.hull.toFinset, c ≠ a ∧ c ≠ b := by
     by_contra hn
     push_neg at hn
@@ -134,9 +142,8 @@ theorem forcedCorner_triangularHullCorner_of_triangle
     · exact subset_convexHull ℝ _ ⟨x, List.mem_toFinset.mpr hxhull, rfl⟩
     · have hxomit : x ∈ m.omitted := by
         have hxcycle := List.mem_toFinset.mp hx
-        have hxnot : x ∉ hull := by simpa only [hmhull] using hxhull
-        rw [heqm]
-        simp [triangularModel, hxcycle, hxnot]
+        rw [hcomplete.2]
+        simp [hxcycle, hxhull]
       simpa only [hvertexfun] using (hreal.2.2 x hxomit).2.2
   have hfull : P.region ⊆ convexHull ℝ (P.vertex '' (m.hull.toFinset : Set Nat)) :=
     P.hull_containment.trans (convexHull_min hgenerators (convex_convexHull ℝ _))
@@ -153,6 +160,23 @@ theorem forcedCorner_triangularHullCorner_of_triangle
     omitted := hvdistinct
     noncollinear := noncollinear_of_positive_region_in_triangle P.interior_nonempty hfull'
     hull_containment := hfull' }⟩
+
+/-- The conservative triangular model is a complete three-vertex hull;
+its particular pair list is irrelevant to the corner argument. -/
+theorem forcedCorner_triangularHullCorner_of_triangle
+    {g : Incidence} (geom : FaceGeometry g) (f : Fin g.faces.length)
+    (P : PolygonRegion (g.faces.getD f.val []))
+    (hregion : geom.region f = P.region)
+    (hvertex : ∀ v, geom.vertex f v = P.vertex v)
+    (m : Model)
+    (htriangle : ∃ hull : List Nat, hull.Sublist (g.faces.getD f.val []) ∧
+      hull.length = 3 ∧ m = triangularModel (g.faces.getD f.val []) hull)
+    (hreal : FaceModelRealized geom f m) (v : Nat)
+    (hforced : forcedCorner (g.faces.getD f.val []) m v = true) :
+    Nonempty (TriangularHullCorner P v) := by
+  obtain ⟨hull, hsub, hlen, rfl⟩ := htriangle
+  exact forcedCorner_triangularHullCorner_of_complete_triangle geom f P hregion hvertex
+    (triangularModel (g.faces.getD f.val []) hull) ⟨hsub, rfl⟩ hlen hreal v hforced
 
 /-- Conservative model membership discharges the triangular shape
 hypothesis of the more general refinement-compatible theorem. -/
@@ -349,6 +373,56 @@ theorem surface_shared_triangular_corners_impossible (S : PolyhedralSurface)
     (S.chart_vertex f v hvf) (S.chart_vertex f w hwf)
     (S.chart_vertex h v hvh) (S.chart_vertex h w hwh)
     (surface_intersection_subset_common_edge S f h hne v w hwv.symm hvf hwf hvh hwh)
+
+/-- The shared-corner finite input with the two actual selected hulls
+recorded as complete triangles. Larger hulls elsewhere in the assignment
+are unrestricted. Every added condition is a decidable label-list fact. -/
+def SharedTriangularCornerInput (g : Incidence) (table : List (List Model))
+    (a : Assignment) : Prop :=
+  ∃ v : Fin g.vertices, ∃ f h : Fin g.faces.length,
+    f.val < h.val ∧
+    forcedCorner (g.faces.getD f []) (selectedModel table a f) v = true ∧
+    forcedCorner (g.faces.getD h []) (selectedModel table a h) v = true ∧
+    CompleteHullModel (g.faces.getD f []) (selectedModel table a f) ∧
+    (selectedModel table a f).hull.length = 3 ∧
+    CompleteHullModel (g.faces.getD h []) (selectedModel table a h) ∧
+    (selectedModel table a h).hull.length = 3 ∧
+    ((g.faces.getD f []).filter (fun w => (g.faces.getD h []).contains w)).length = 2 ∧
+    ∃ w : Fin g.vertices, w ≠ v ∧ orderedPair v w ∈ g.edges ∧
+      boundaryEdge (g.faces.getD f []) v w = true ∧
+      boundaryEdge (g.faces.getD h []) v w = true
+
+instance (g : Incidence) (table : List (List Model)) (a : Assignment) :
+    Decidable (SharedTriangularCornerInput g table a) := by
+  unfold SharedTriangularCornerInput
+  infer_instance
+
+theorem SharedTriangularCornerInput.sharedCornerInput
+    {g : Incidence} {table : List (List Model)} {a : Assignment}
+    (h : SharedTriangularCornerInput g table a) : SharedCornerInput g table a := by
+  obtain ⟨v, f, k, hfk, hf, hk, _, _, _, _, hcommon, hw⟩ := h
+  exact ⟨v, f, k, hfk, hf, hk, hcommon, hw⟩
+
+/-- A realized assignment on an actual embedded surface cannot satisfy
+the triangular shared-corner certificate, including after refinement. -/
+theorem surface_not_sharedTriangularCornerInput (S : PolyhedralSurface)
+    (table : List (List Model)) (a : Assignment)
+    (hreal : ∀ f : Fin S.incidence.faces.length,
+      FaceModelRealized S.geometry f (selectedModel table a f.val)) :
+    ¬ SharedTriangularCornerInput S.incidence table a := by
+  rintro ⟨v, f, h, hfh, hf, hh, hfullf, hlenf, hfullh, hlenh,
+    _, w, hwv, _, hef, heh⟩
+  obtain ⟨cf⟩ := forcedCorner_triangularHullCorner_of_complete_triangle
+    S.geometry f (S.polygon f) rfl (fun _ => rfl) _ hfullf hlenf (hreal f) v.val hf
+  obtain ⟨ch⟩ := forcedCorner_triangularHullCorner_of_complete_triangle
+    S.geometry h (S.polygon h) rfl (fun _ => rfl) _ hfullh hlenh (hreal h) v.val hh
+  have hne : f ≠ h := by
+    intro heq
+    subst h
+    exact (lt_irrefl _ hfh)
+  have hval : w.val ≠ v.val := fun heq => hwv (Fin.ext heq)
+  exact surface_shared_triangular_corners_impossible S f h hne v.val w.val
+    hval cf ch hef heh
 
 /-- The original cubic-corner checker is geometrically sound for actual
 embedded polyhedral spheres and conservative realized assignments. No
