@@ -103,6 +103,29 @@ whole original edges.
 
 ## The next boundary
 
+The [counterexample-focused search](counterexample-search.md) now supplies
+two stronger local mechanisms. A complete hand proof excludes a chain of
+three congruent regular `n`-gons through adjacent middle ports for every
+`n >= 13`, with arbitrary leaf corners and all rotations and reflections.
+An integer 13-gon has 338 exact universal containment certificates.
+Shrinking flared bases retain a uniform obstruction and can transmit it
+through sufficiently small possible filler components.
+
+The [global conflict model](global-hinge-conflict-reduction.md) covers all
+face-pair hinges, branching, retained edges, and transitive equalities at
+each source vertex. A proved infeasibility certificate would exclude
+every unfolding. A feasible discrete selection is only a surviving
+necessary condition. The 48 abstract guard markings tested survive even
+the transitive model; all also fail a separate necessary angle-parity
+test for metric realization.
+
+All 1,287 valid geometric inputs in the archived search have positive
+unfolding certificates. A uniform proof additionally excludes the entire
+[fan-capped frustum family](fan-capped-frusta.md). These results do not
+exhaust larger surfaces. The missing step is still a proper embedded
+spherical realization forcing the local obstructions across every
+possible connected layout.
+
 The general existence question now starts with at least four interacting
 nontriangular faces and at least nine faces in total. The complete
 three-exception proof is an unbounded structural reduction, rather than

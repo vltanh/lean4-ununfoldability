@@ -19,6 +19,8 @@ Each statement uses intact original faces. The three convexity assumptions and t
 | Every convex-faced combinatorial prism vertex-unfolds | Any number of cap sides; cap planes need not be parallel | [Direct parity-and-support proof](proof/vertex/convex-faced-prisms.md) |
 | At most three convex nontriangular faces always vertex-unfold | Arbitrarily many remaining triangular faces; every incidence pattern, including ring and common-vertex contacts | [Complete pen-and-paper proof](proof/vertex/convex-faced-three-exceptions.md) |
 | The entire `(7,13,8)` edge-obstruction family vertex-unfolds | Every eligible convex-faced realization of that incidence, including all `t >= 32` | [Explicit eight-face chain](proof/vertex/convex-faced-edge-family.md) |
+| Three regular `n`-gons cannot form a prescribed chain through adjacent middle corners when `n >= 13` | Congruent polygons; every leaf corner, rotation, and reflection allowed; prescribed hinges only | [Hand proof, including the more general condition `n > 6(k+1)`](proof/vertex/regular-polygon-hinge-obstruction.md); an integer 13-gon also has 338 exact continuous-rotation certificates |
+| Narrow guarded ports remain obstructed as their base shrinks, and tolerate sufficiently small relay components | Flared convex trapezoids with the same base parameter and arbitrary flare widths at least four; designated port conditions | [Uniform port proof](proof/vertex/uniform-convex-port-obstruction.md) and [shrinking-base and relay theorem](proof/vertex/small-relay-obstruction.md); conditional local result, not a closed sphere |
 | Explicit exact replay of the known `(8,15,9)` edge obstruction | Convex original faces; nonconvex but star-shaped solid | [Rational coordinates and exact certificate](proof/edge/convex-faced-nine.md); existence is due to Lubiw–Lucier |
 | Integer convex-faced edge obstruction with `(V,E,F)=(7,13,8)` | Embedded, star-shaped sphere; six strictly convex triangles and two strictly convex quadrilaterals; no coplanar adjacent faces | [Seven local constraints force a cut cycle](proof/edge/convex-faced-seven-vertices.md); independent exact replay of all 585 trees |
 | Explicit `(7,13,8)` obstruction family for every real `t ≥ 32` | Same geometric class; all seven obstructing corner sectors have angle greater than `2π + π/8` | [Complete pen-and-paper proof](proof/edge/convex-faced-seven-vertex-family.md), with no tree enumeration or numerical angle evaluation |
@@ -59,4 +61,10 @@ three-exception theorem also requires **at least four nontriangular faces**.
 No convex-faced vertex obstruction has been established here. Even a negative
 answer for this class would leave the geometrically convex case open unless
 the obstruction also bounds a convex solid. [Research frontier](proof/vertex/convex-faced-frontier.md)
+
+The [focused counterexample search](proof/vertex/counterexample-search.md)
+found positive unfolding certificates for all 1,287 valid geometric inputs.
+The new exact local obstructions and transitive global conflict model do
+not close the existence question: a valid spatial sphere forcing a
+certified conflict in every connected layout remains missing.
 

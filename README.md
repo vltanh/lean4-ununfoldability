@@ -67,6 +67,19 @@ and [exact prescribed-hinge obstructions](docs/CONVEX_FACED_OBSTRUCTIONS.md)
 are preserved. The unrestricted convex-faced vertex question is still open.
 No Lean work or compilation is part of this continuation.
 
+The [counterexample-focused continuation](docs/proof/vertex/counterexample-search.md)
+proves a stronger local obstruction: three congruent regular `n`-gons,
+`n >= 13`, cannot form a nonoverlapping chain through adjacent corners of
+the middle polygon, regardless of rotations, reflections, or the chosen
+leaf corners. An integer 13-gon has 338 exact continuous-rotation
+certificates. Shrinking-base guards also tolerate sufficiently small
+filler patches. These are local obstructions; a closed convex-faced
+counterexample is still missing. All 1,287 geometric examples in the
+recorded search have positive unfolding certificates. The global conflict
+model now includes transitive corner coincidences and requires a proved
+infeasibility certificate before it could establish ununfoldability.
+[Proofs and exact replay](scripts/vertex/counterexample_search/README.md).
+
 ## Convex-faced edge minimum continuation
 
 The [seven-vertex construction](docs/proof/edge/convex-faced-seven-vertices.md)
