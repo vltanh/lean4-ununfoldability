@@ -184,7 +184,10 @@ For the five-vertex triangular bipyramid, 20,000 exploratory metrics each
 had a net among twelve particular strips. The [local strip theorem](bipyramid-local-unfolding.md)
 proves only the local nonoverlap part. Five global face-pair collisions remain
 to control. A proposed six-tree shortcut was rejected after a counterexample
-to that shortcut was found.
+to that shortcut was found. An additional exact rational witness proves that
+the local angle selection conditions can permit a first/last-triangle overlap
+even for a convex symmetric bipyramid; merely swapping its apices does not
+fix that strip. Coverage by all twelve base-label/apex choices remains open.
 
 The selected discovery scripts and reports are retained under
 `scripts/edge/discovery/` and `data/edge/discovery/`. They use floating point
