@@ -24,6 +24,12 @@ precedents in the works above; an exhaustive novelty-priority claim is not
 made. The known nine-face obstruction also has an
 [independent exact replay](proof/edge/convex-faced-nine.md).
 
+The [parameterized family proof](proof/edge/convex-faced-seven-vertex-family.md)
+gives a different realization of the same seven-vertex incidence for every
+real `t ≥ 32`. Its angle estimates use one uniform direction bound and give
+a margin greater than `π/8` above a full turn in each of the seven sectors.
+This is a simpler independent existence proof, not a further count improvement.
+
 The continuation also proves the **[sharp minima for unavoidable 1-local
 overlap](proof/edge/local-overlap-minima.md): seven vertices, thirteen edges,
 and eight faces**. The lower bound covers all convex-faced, topologically

@@ -12,6 +12,7 @@ audited literature.
 | Item | Result | Evidence |
 |---|---|---|
 | New obstruction | Integer, star-shaped, strictly convex-faced example with `(V,E,F)=(7,13,8)` | [Seven angle constraints force three cut paths and a cycle](convex-faced-seven-vertices.md); exact replay of all 585 trees |
+| Pen-and-paper obstruction family | Explicit coordinates for every real `t ≥ 32`, with the same counts and every selected sector greater than `2π + π/8` | [One uniform angular estimate and the forced cycle](convex-faced-seven-vertex-family.md); no enumeration or numerical angle evaluation |
 | Symmetric illustration | Integer example with `(V,E,F)=(8,14,8)` | [Four triangular detours force a cut cycle](convex-faced-eight.md); exact replay of all 1,176 trees |
 | Prior construction | Rational star-shaped example with `(V,E,F)=(8,15,9)` | [All 1,815 trees checked exactly](convex-faced-nine.md); existence is due to Lubiw–Lucier |
 | Sharp local minima | **`(V_local,E_local,F_local)=(7,13,8)`**, also for star-shaped surfaces | [Universal local lower bound](local-overlap-minima.md), with exact integer certificates for all 46 smaller incidence types; attained by the new construction |
@@ -42,6 +43,24 @@ for every realization in the 31 remaining active incidence families, or to find
 a smaller obstruction and revise the target. A successful local angle test,
 a sampled nonoverlapping net, or an abstract incidence count does not discharge
 that obligation.
+
+The pen-and-paper continuation also gives two useful global reductions.
+[CF007](cf007-global-unfolding.md) can be replaced, without changing any
+intact face metric or successful hinge pattern, by two convex caps on
+opposite sides of a common triangle; its flat-cap cases unfold. For an
+[arbitrary convex cube](convex-small-families.md), two three-face stars
+give 54 candidates with explicit necessary-and-sufficient support tests.
+The needed universal global separation or common-support statement is
+still unproved in both cases. A further [exact refinement](stacked-six-vertex-reduction.md)
+places CF004/006/007/009 in one eight-triangle template with specified
+diagonals required to stay uncut. It proves that every CF004 realization
+is star-shaped, and settles its degenerate-diagonal cases, while giving an
+explicit inward tetrahedron that prevents treating all four types as
+outward unions. These reductions do not change the 31 open incidence labels.
+The CF007 note also gives an exact rational-coordinate example in which
+both residual trees pass every local angle test but have certified remote
+interior overlaps. Thus the proposed local-to-global implication for
+those two trees is false, rather than merely unproved.
 
 ### The local minimum is resolved
 

@@ -49,6 +49,12 @@ three sides of that triangle, creating a cut cycle. This proves
 ununfoldability without enumerating nets. A separate exact checker verifies
 all 585 trees and all 8,192 cut subsets.
 
+The new [parameterized pen-and-paper proof](docs/proof/edge/convex-faced-seven-vertex-family.md)
+gives the same counts for every real `t ≥ 32`. A single bound on the
+directions of long edges replaces the individual angle calculations:
+all seven obstructing sectors exceed `2π + π/8`. This proof needs no
+tree enumeration or numerical angle evaluation.
+
 The [symmetric eight-vertex example](docs/proof/edge/convex-faced-eight.md)
 has an even shorter angle calculation and the same forced-path mechanism.
 Both improve on the nine-convex-face construction located in the audited
@@ -68,6 +74,16 @@ and the [bipyramid proof](docs/proof/edge/triangular-bipyramid-unfolding.md)
 finds a net among 27 specified trees for every triangular bipyramid. The
 [one-exception convexity theorem](docs/proof/edge/one-exception-convexity.md)
 also closes sixteen dome families, including flat cases.
+
+The current geometric reductions identify the outstanding global step:
+[CF007 reduces to two opposite convex caps](docs/proof/edge/cf007-global-unfolding.md),
+with its flat-cap cases settled, and an
+[arbitrary convex cube has 54 paired-star candidates](docs/proof/edge/convex-small-families.md)
+with explicit support inequalities. Neither reduction proves that a
+successful net always exists, so the count of globally open families is unchanged.
+An [exact common refinement](docs/proof/edge/stacked-six-vertex-reduction.md)
+also reduces four small types to one eight-triangle template with prescribed
+uncut diagonals, and proves that every CF004 realization is star-shaped.
 
 The [Lean modules](Ununfoldability/Edge/ConvexFaced.lean) remain **uncompiled
 drafts**. They include the exact original-face incidence and connected-graph
