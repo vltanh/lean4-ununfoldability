@@ -1,6 +1,6 @@
 module
 
-public import Ununfoldability
+public import Ununfoldability.Edge
 
 public section
 
