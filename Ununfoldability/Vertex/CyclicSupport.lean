@@ -27,17 +27,6 @@ namespace Ununfoldability.Vertex
 
 open Set
 
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-
-/-- Strict supporting extrema are actual extreme points of the full hull. -/
-theorem StrictAntipodalPair.endpoints_extreme {s : Set E} {a b : E}
-    (h : StrictAntipodalPair s a b) :
-    a ∈ (convexHull ℝ s).extremePoints ℝ ∧
-      b ∈ (convexHull ℝ s).extremePoints ℝ := by
-  obtain ⟨ha, hb, _, L, _, hmax, hmin⟩ := h
-  exact ⟨mem_extremePoints_of_strict_maximum (subset_convexHull ℝ s ha) L hmax,
-    mem_extremePoints_of_strict_minimum (subset_convexHull ℝ s hb) L hmin⟩
-
 namespace Minima
 
 /-- The geometric hull-order fact needed from a simple polygon: every

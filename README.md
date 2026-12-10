@@ -71,6 +71,13 @@ scripts/                    Lean audit, synchronization, and arithmetic checks
 
 ## Verification
 
+The current minimum-theorem continuation is an **uncompiled draft**. Its new
+actual-polygon geometry, whole-face gluing, seven-face obstruction, supplemental
+census, and normalized-triangulation search are tracked in the
+[current draft status](docs/proof/vertex/current-draft.md). The complete minimum
+theorem is still being assembled; the source checks below were not run for this
+continuation.
+
 ```sh
 lake exe cache get
 lake build

@@ -5,37 +5,62 @@ generated certificate replay. Adapted from scripts/Audit.lean.
 module
 
 public meta import Lean.Elab.Command
-import all Ununfoldability.Vertex.Minima.GeometricPlacement
 import all Ununfoldability.Vertex.AntipodalCrossing
-import all Ununfoldability.Vertex.CyclicSupport
-import all Ununfoldability.Vertex.VertexCopies
-import all Ununfoldability.Vertex.Minima.GeometricModel
-import all Ununfoldability.Vertex.Minima.ResidualRealization
-import all Ununfoldability.Vertex.SupportStrip
-import all Ununfoldability.Vertex.TrailPlacement
-import all Ununfoldability.Vertex.ExposedVertices
-import all Ununfoldability.Vertex.PlanarSupport
-import all Ununfoldability.Vertex.SupportPairs
-import all Ununfoldability.Vertex.SupportCompleteness
-import all Ununfoldability.Vertex.PolygonSupport
-import all Ununfoldability.Vertex.HullSideSupport
-import all Ununfoldability.Vertex.Noncrossing
 import all Ununfoldability.Vertex.CertifiedPlacement
-import all Ununfoldability.Vertex.Minima.Counts
+import all Ununfoldability.Vertex.CornerGeometry
+import all Ununfoldability.Vertex.CyclicSupport
+import all Ununfoldability.Vertex.ExposedVertices
+import all Ununfoldability.Vertex.HullSideSupport
+import all Ununfoldability.Vertex.Minima.AffineHeight
 import all Ununfoldability.Vertex.Minima.Boundary
 import all Ununfoldability.Vertex.Minima.BoxLookup
 import all Ununfoldability.Vertex.Minima.Certificate
-import all Ununfoldability.Vertex.Minima.DecisionDomain
+import all Ununfoldability.Vertex.Minima.CevianGeometry
+import all Ununfoldability.Vertex.Minima.CornerExclusion
+import all Ununfoldability.Vertex.Minima.Counts
 import all Ununfoldability.Vertex.Minima.DecisionCertificate
-import all Ununfoldability.Vertex.Minima.HullGeometry
+import all Ununfoldability.Vertex.Minima.DecisionDomain
+import all Ununfoldability.Vertex.Minima.GeometricModel
+import all Ununfoldability.Vertex.Minima.GeometricPlacement
 import all Ununfoldability.Vertex.Minima.HullCardinality
 import all Ununfoldability.Vertex.Minima.HullExclusion
+import all Ununfoldability.Vertex.Minima.HullGeometry
 import all Ununfoldability.Vertex.Minima.Incidence
+import all Ununfoldability.Vertex.Minima.ModelCompleteness
+import all Ununfoldability.Vertex.Minima.QuadrilateralCoplanarity
 import all Ununfoldability.Vertex.Minima.ResidualCertificate
 import all Ununfoldability.Vertex.Minima.ResidualGeometry
+import all Ununfoldability.Vertex.Minima.ResidualRealization
 import all Ununfoldability.Vertex.Minima.ResidualWitness
-import all Ununfoldability.Vertex.Minima.ModelCompleteness
-import all Ununfoldability.Vertex.Minima.AffineHeight
+import all Ununfoldability.Vertex.Minima.TetrahedralSupport
+import all Ununfoldability.Vertex.Minima.TriangleBarycentric
+import all Ununfoldability.Vertex.Minima.TriangulationCertificate
+import all Ununfoldability.Vertex.Minima.TriangulationSearch
+import all Ununfoldability.Vertex.Noncrossing
+import all Ununfoldability.Vertex.PlanarSupport
+import all Ununfoldability.Vertex.PolygonArcs
+import all Ununfoldability.Vertex.PolygonBoundary
+import all Ununfoldability.Vertex.PolygonRegion
+import all Ununfoldability.Vertex.PolygonSupport
+import all Ununfoldability.Vertex.PolygonSupportOrder
+import all Ununfoldability.Vertex.PolyhedralSurface
+import all Ununfoldability.Vertex.RectangleCrossing
+import all Ununfoldability.Vertex.RigidPlaneMaps
+import all Ununfoldability.Vertex.SevenFaceConnectivity
+import all Ununfoldability.Vertex.SevenFaceCorner
+import all Ununfoldability.Vertex.SevenFaceHinge
+import all Ununfoldability.Vertex.SevenFaceKite
+import all Ununfoldability.Vertex.SevenFacePentagon
+import all Ununfoldability.Vertex.SevenFaceRadial
+import all Ununfoldability.Vertex.SevenFaceRigidObstruction
+import all Ununfoldability.Vertex.SevenFaceSpatial
+import all Ununfoldability.Vertex.SevenFaceSurface
+import all Ununfoldability.Vertex.SupportCompleteness
+import all Ununfoldability.Vertex.SupportPairs
+import all Ununfoldability.Vertex.SupportStrip
+import all Ununfoldability.Vertex.TrailPlacement
+import all Ununfoldability.Vertex.VertexCopies
+import all Ununfoldability.Vertex.WholeFaceGluing
 
 /-!
 Every audited module is imported with `import all`, making its private proof
@@ -53,37 +78,62 @@ open Lean Elab Command
 elab "#audit_vertex_geometry" : command => do
   let env ← getEnv
   let targets : List Name := [
-    `Ununfoldability.Vertex.Minima.GeometricPlacement,
     `Ununfoldability.Vertex.AntipodalCrossing,
-    `Ununfoldability.Vertex.CyclicSupport,
-    `Ununfoldability.Vertex.VertexCopies,
-    `Ununfoldability.Vertex.Minima.GeometricModel,
-    `Ununfoldability.Vertex.Minima.ResidualRealization,
-    `Ununfoldability.Vertex.SupportStrip,
-    `Ununfoldability.Vertex.TrailPlacement,
-    `Ununfoldability.Vertex.ExposedVertices,
-    `Ununfoldability.Vertex.PlanarSupport,
-    `Ununfoldability.Vertex.SupportPairs,
-    `Ununfoldability.Vertex.SupportCompleteness,
-    `Ununfoldability.Vertex.PolygonSupport,
-    `Ununfoldability.Vertex.HullSideSupport,
-    `Ununfoldability.Vertex.Noncrossing,
     `Ununfoldability.Vertex.CertifiedPlacement,
-    `Ununfoldability.Vertex.Minima.Counts,
+    `Ununfoldability.Vertex.CornerGeometry,
+    `Ununfoldability.Vertex.CyclicSupport,
+    `Ununfoldability.Vertex.ExposedVertices,
+    `Ununfoldability.Vertex.HullSideSupport,
+    `Ununfoldability.Vertex.Minima.AffineHeight,
     `Ununfoldability.Vertex.Minima.Boundary,
     `Ununfoldability.Vertex.Minima.BoxLookup,
     `Ununfoldability.Vertex.Minima.Certificate,
-    `Ununfoldability.Vertex.Minima.DecisionDomain,
+    `Ununfoldability.Vertex.Minima.CevianGeometry,
+    `Ununfoldability.Vertex.Minima.CornerExclusion,
+    `Ununfoldability.Vertex.Minima.Counts,
     `Ununfoldability.Vertex.Minima.DecisionCertificate,
-    `Ununfoldability.Vertex.Minima.HullGeometry,
+    `Ununfoldability.Vertex.Minima.DecisionDomain,
+    `Ununfoldability.Vertex.Minima.GeometricModel,
+    `Ununfoldability.Vertex.Minima.GeometricPlacement,
     `Ununfoldability.Vertex.Minima.HullCardinality,
     `Ununfoldability.Vertex.Minima.HullExclusion,
+    `Ununfoldability.Vertex.Minima.HullGeometry,
     `Ununfoldability.Vertex.Minima.Incidence,
+    `Ununfoldability.Vertex.Minima.ModelCompleteness,
+    `Ununfoldability.Vertex.Minima.QuadrilateralCoplanarity,
     `Ununfoldability.Vertex.Minima.ResidualCertificate,
     `Ununfoldability.Vertex.Minima.ResidualGeometry,
+    `Ununfoldability.Vertex.Minima.ResidualRealization,
     `Ununfoldability.Vertex.Minima.ResidualWitness,
-    `Ununfoldability.Vertex.Minima.ModelCompleteness,
-    `Ununfoldability.Vertex.Minima.AffineHeight]
+    `Ununfoldability.Vertex.Minima.TetrahedralSupport,
+    `Ununfoldability.Vertex.Minima.TriangleBarycentric,
+    `Ununfoldability.Vertex.Minima.TriangulationCertificate,
+    `Ununfoldability.Vertex.Minima.TriangulationSearch,
+    `Ununfoldability.Vertex.Noncrossing,
+    `Ununfoldability.Vertex.PlanarSupport,
+    `Ununfoldability.Vertex.PolygonArcs,
+    `Ununfoldability.Vertex.PolygonBoundary,
+    `Ununfoldability.Vertex.PolygonRegion,
+    `Ununfoldability.Vertex.PolygonSupport,
+    `Ununfoldability.Vertex.PolygonSupportOrder,
+    `Ununfoldability.Vertex.PolyhedralSurface,
+    `Ununfoldability.Vertex.RectangleCrossing,
+    `Ununfoldability.Vertex.RigidPlaneMaps,
+    `Ununfoldability.Vertex.SevenFaceConnectivity,
+    `Ununfoldability.Vertex.SevenFaceCorner,
+    `Ununfoldability.Vertex.SevenFaceHinge,
+    `Ununfoldability.Vertex.SevenFaceKite,
+    `Ununfoldability.Vertex.SevenFacePentagon,
+    `Ununfoldability.Vertex.SevenFaceRadial,
+    `Ununfoldability.Vertex.SevenFaceRigidObstruction,
+    `Ununfoldability.Vertex.SevenFaceSpatial,
+    `Ununfoldability.Vertex.SevenFaceSurface,
+    `Ununfoldability.Vertex.SupportCompleteness,
+    `Ununfoldability.Vertex.SupportPairs,
+    `Ununfoldability.Vertex.SupportStrip,
+    `Ununfoldability.Vertex.TrailPlacement,
+    `Ununfoldability.Vertex.VertexCopies,
+    `Ununfoldability.Vertex.WholeFaceGluing]
   for target in targets do
     unless env.header.moduleNames.contains target do
       throwError "Missing audited module: {target}"
