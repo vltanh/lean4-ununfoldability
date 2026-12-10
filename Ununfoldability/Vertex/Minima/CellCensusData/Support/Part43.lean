@@ -13,7 +13,7 @@ namespace Ununfoldability.Vertex.Minima.CellCensusData.Support.Part43
 
 open CellComplex
 
-def rows : List Attachment := [
+def rows0 : List Attachment := [
   (1376, 1260, [0, 1, 2, 3, 4, 5, 6, 7, 8]),
   (1377, 1259, [0, 1, 2, 3, 4, 5, 6, 7, 8]),
   (1378, 1843, [0, 1, 2, 3, 4, 5, 6, 7, 8]),
@@ -21,7 +21,13 @@ def rows : List Attachment := [
   (1380, 1249, [0, 1, 2, 3, 4, 5, 6, 7, 8]),
   (1381, 1247, [0, 1, 2, 3, 4, 5, 6, 7, 8]),
   (1382, 1844, [0, 1, 2, 3, 4, 5, 6, 7, 8]),
-  (1383, 1242, [0, 1, 2, 3, 4, 5, 6, 7, 8]),
+  (1383, 1242, [0, 1, 2, 3, 4, 5, 6, 7, 8])
+]
+
+theorem rows0_checked : ∀ row ∈ rows0, AttachmentValid Maps.maps SupportCatalogue.maps row := by
+  decide +kernel
+
+def rows1 : List Attachment := [
   (1384, 1241, [0, 1, 2, 3, 4, 5, 6, 7, 8]),
   (1385, 1845, [0, 1, 2, 3, 4, 5, 6, 7, 8]),
   (1386, 1239, [0, 1, 2, 3, 4, 5, 6, 7, 8]),
@@ -29,7 +35,13 @@ def rows : List Attachment := [
   (1388, 1847, [0, 1, 2, 3, 4, 5, 6, 7, 8]),
   (1389, 1848, [0, 1, 2, 3, 4, 5, 6, 7, 8]),
   (1390, 1849, [0, 1, 2, 3, 4, 5, 6, 7, 8]),
-  (1391, 1850, [0, 1, 2, 3, 4, 5, 6, 7, 8]),
+  (1391, 1850, [0, 1, 2, 3, 4, 5, 6, 7, 8])
+]
+
+theorem rows1_checked : ∀ row ∈ rows1, AttachmentValid Maps.maps SupportCatalogue.maps row := by
+  decide +kernel
+
+def rows2 : List Attachment := [
   (1392, 1851, [0, 1, 2, 3, 4, 5, 6, 7, 8]),
   (1393, 1852, [0, 1, 2, 3, 4, 5, 6, 7, 8]),
   (1394, 1853, [0, 1, 2, 3, 4, 5, 6, 7, 8]),
@@ -37,7 +49,13 @@ def rows : List Attachment := [
   (1396, 1159, [0, 1, 2, 3, 4, 5, 6, 7, 8]),
   (1397, 1155, [0, 1, 2, 3, 4, 5, 6, 7, 8]),
   (1398, 1153, [0, 1, 2, 3, 4, 5, 6, 7, 8]),
-  (1399, 1140, [0, 1, 2, 3, 4, 5, 6, 7, 8]),
+  (1399, 1140, [0, 1, 2, 3, 4, 5, 6, 7, 8])
+]
+
+theorem rows2_checked : ∀ row ∈ rows2, AttachmentValid Maps.maps SupportCatalogue.maps row := by
+  decide +kernel
+
+def rows3 : List Attachment := [
   (1400, 1131, [0, 1, 2, 3, 4, 5, 6, 7, 8]),
   (1401, 1127, [0, 1, 2, 3, 4, 5, 6, 7, 8]),
   (1402, 1122, [0, 1, 2, 3, 4, 5, 6, 7, 8]),
@@ -48,8 +66,20 @@ def rows : List Attachment := [
   (1407, 1854, [0, 1, 2, 3, 4, 5, 6, 7, 8])
 ]
 
-theorem rows_checked : ∀ row ∈ rows,
-    AttachmentValid Maps.maps SupportCatalogue.maps row := by
+theorem rows3_checked : ∀ row ∈ rows3, AttachmentValid Maps.maps SupportCatalogue.maps row := by
   decide +kernel
+
+def rows : List Attachment :=
+  rows0 ++
+  rows1 ++
+  rows2 ++
+  rows3
+
+theorem rows_checked : ∀ row ∈ rows, AttachmentValid Maps.maps SupportCatalogue.maps row := by
+  unfold rows
+  refine List.forall_mem_append.mpr ⟨?_, rows3_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, rows2_checked⟩
+  refine List.forall_mem_append.mpr ⟨?_, rows1_checked⟩
+  exact rows0_checked
 
 end Ununfoldability.Vertex.Minima.CellCensusData.Support.Part43

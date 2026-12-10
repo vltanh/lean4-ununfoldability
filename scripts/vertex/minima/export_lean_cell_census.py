@@ -8,6 +8,7 @@ DATA=ROOT/'data/vertex/minima'
 DEST=ROOT/'Ununfoldability/Vertex/Minima/CellCensusData'
 BATCH=32
 ATTACHMENT_CHECK_BATCH=8
+MOVE_CHECK_BATCH=4
 
 def ls(xs):return '['+', '.join(map(str,xs))+']'
 def fs(xs):
@@ -39,6 +40,22 @@ def validate(data):
 
 def header(namespace,imports):
  return 'module\n\n'+''.join('public import '+m+'\n' for m in imports)+'\n@[expose] public section\n\n/-! Literal uncompiled cell-census witnesses. -/\nset_option maxRecDepth 1000000\nset_option maxHeartbeats 0\n\nnamespace '+namespace+'\n\nopen CellComplex\n\n'
+
+def checked_rows(rows, row_type, proposition, batch_size):
+    source = ""
+    names = []
+    for start in range(0, len(rows), batch_size):
+        name = f"rows{start // batch_size}"
+        names.append(name)
+        source += f"def {name} : List {row_type} := [\n"
+        source += ",\n".join(rows[start:start + batch_size]) + "\n]\n\n"
+        source += f"theorem {name}_checked : ∀ row ∈ {name}, {proposition} := by\n  decide +kernel\n\n"
+    source += f"def rows : List {row_type} :=\n  " + " ++\n  ".join(names) + "\n\n"
+    source += f"theorem rows_checked : ∀ row ∈ rows, {proposition} := by\n  unfold rows\n"
+    for name in reversed(names[1:]):
+        source += f"  refine List.forall_mem_append.mpr ⟨?_, {name}_checked⟩\n"
+    return source + f"  exact {names[0]}_checked\n\n"
+
 
 def main():
  data=json.loads(gzip.decompress((DATA/'minima_cell_census.json.gz').read_bytes()))
@@ -74,8 +91,9 @@ def main():
     else:w=f'.blocked {fs(row[3:5])} {fs(row[5])}'
     moves.append(f'({e}, {w})')
    rows.append(f'  ({i}, '+ls(moves)+')')
-  s+='def rows : List (Nat × List Move) := [\n'+',\n'.join(rows)+'\n]\n\n'
-  s+='theorem rows_checked : ∀ row ∈ rows,\n    MovesComplete Maps.maps (Maps.maps.getD row.1 default) row.2 := by\n  decide +kernel\n\nend '+ns+'\n'
+  s+=checked_rows(rows, '(Nat × List Move)',
+                  'MovesComplete Maps.maps (Maps.maps.getD row.1 default) row.2', MOVE_CHECK_BATCH)
+  s+='end '+ns+'\n'
   (DEST/'Moves'/f'{name}.lean').write_text(s)
  ns='Ununfoldability.Vertex.Minima.CellCensusData'
  s=header(ns,['Ununfoldability.Vertex.Minima.CellCensusData.Moves.'+p for p in parts])
@@ -106,8 +124,9 @@ def export_attachments(data,parts):
    kind,j,p=r['support'];j+=len(old) if kind else 0
    assert renamed(code(r),p)==code(targets[j])
    rows.append(f'  ({i}, {j}, {ls(p)})')
-  s+='def rows : List Attachment := [\n'+',\n'.join(rows)+'\n]\n\n'
-  s+='theorem rows_checked : ∀ row ∈ rows,\n    AttachmentValid Maps.maps SupportCatalogue.maps row := by\n  decide +kernel\n\nend '+ns+'\n'
+  s+=checked_rows(rows, 'Attachment', 'AttachmentValid Maps.maps SupportCatalogue.maps row',
+                  ATTACHMENT_CHECK_BATCH)
+  s+='end '+ns+'\n'
   (DEST/'Support'/f'{name}.lean').write_text(s)
  ns='Ununfoldability.Vertex.Minima.CellCensusData.Support'
  s=header(ns,['Ununfoldability.Vertex.Minima.CellCensusData.Support.'+p for p in parts])
@@ -126,16 +145,7 @@ def export_attachments(data,parts):
  for i,(t,j) in enumerate(zip(norm['targets'],data['triangulation_targets'])):
   assert code(t)==code(records[j])
   rows.append(f'  ({i}, {j}, {ls(range(t["V"]))})')
- batches=[]
- for start in range(0,len(rows),ATTACHMENT_CHECK_BATCH):
-  name=f'rows{start//ATTACHMENT_CHECK_BATCH}'
-  batches.append(name)
-  s+=f'def {name} : List Attachment := [\n'+',\n'.join(rows[start:start+ATTACHMENT_CHECK_BATCH])+'\n]\n\n'
-  s+=f'theorem {name}_checked : ∀ row ∈ {name}, AttachmentValid maps Maps.maps row := by\n  decide +kernel\n\n'
- s+='def rows : List Attachment :=\n  '+' ++\n  '.join(batches)+'\n\n'
- s+='theorem rows_checked : ∀ row ∈ rows, AttachmentValid maps Maps.maps row := by\n  unfold rows\n'
- for name in reversed(batches[1:]):s+=f'  refine List.forall_mem_append.mpr ⟨?_, {name}_checked⟩\n'
- s+=f'  exact {batches[0]}_checked\n\n'
+ s+=checked_rows(rows, 'Attachment', 'AttachmentValid maps Maps.maps row', ATTACHMENT_CHECK_BATCH)
  s+='theorem rows_indices : rows.map Prod.fst = List.range maps.length := by\n  decide +kernel\n\n'
  s+='theorem represented (C : CellComplex.Complex) (hC : C ∈ maps) : Represented Maps.maps C :=\n  attachment_represented rows_indices rows_checked hC\n\nend '+ns+'\n'
  (DEST/'Triangulations.lean').write_text(s)
