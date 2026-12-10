@@ -113,7 +113,7 @@ def main():
     out = "module\n\n" + "".join(f"public import Ununfoldability.Vertex.Minima.TriangulationData.{name}\n" for _, _, name in parts)
     out += "\n@[expose] public section\n\n/-! Exhaustive normalized triangulations of orders four through nine. -/\n\nnamespace Ununfoldability.Vertex.Minima.TriangulationData\n\nopen TriangulationSearch\n\n"
     out += "def witnesses : List LeafWitness :=\n  " + " ++\n  ".join(name + ".witnesses" for _, _, name in parts) + "\n\n"
-    out += "theorem normalized_census {n d : Nat} {T : Complex}\n    (hn : 4 ≤ n) (hn' : n ≤ 9) (hd : d < n)\n    (hmax : 6 * n - 12 ≤ n * d)\n    (hseed : fan d ⊆ T) (hvalid : PartialValid n d (fan d) T)\n    (hclosed : ∀ e ∈ allEdges n, edgeCount T e = 0 ∨ edgeCount T e = 2)\n    (hdual : DualConnected n T) (hsize : T.card = 2 * n - 4)\n    (hlinks : CyclicLinks n T) :\n    ∃ w ∈ witnesses, w.vertices = n ∧ w.source = T ∧ ValidWitness targets w := by\n"
+    out += "theorem normalized_census {n d : Nat} {T : TriangulationSearch.Complex}\n    (hn : 4 ≤ n) (hn' : n ≤ 9) (hd : d < n)\n    (hmax : 6 * n - 12 ≤ n * d)\n    (hseed : fan d ⊆ T) (hvalid : PartialValid n d (fan d) T)\n    (hclosed : ∀ e ∈ allEdges n, edgeCount T e = 0 ∨ edgeCount T e = 2)\n    (hdual : DualConnected n T) (hsize : T.card = 2 * n - 4)\n    (hlinks : CyclicLinks n T) :\n    ∃ w ∈ witnesses, w.vertices = n ∧ w.source = T ∧ ValidWitness targets w := by\n"
     out += "  have hcases :\n      " + " ∨\n      ".join(f"(n = {n} ∧ d = {d})" for n, d, _ in parts) + " := by\n    interval_cases n <;> norm_num at hmax <;> omega\n"
     out += "  rcases hcases with " + " | ".join("h" for _ in parts) + "\n"
     for n, d, name in parts:

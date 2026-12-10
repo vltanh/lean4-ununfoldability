@@ -37,7 +37,7 @@ def witnesses : List LeafWitness :=
   Order9Degree7.witnesses ++
   Order9Degree8.witnesses
 
-theorem normalized_census {n d : Nat} {T : Complex}
+theorem normalized_census {n d : Nat} {T : TriangulationSearch.Complex}
     (hn : 4 ≤ n) (hn' : n ≤ 9) (hd : d < n)
     (hmax : 6 * n - 12 ≤ n * d)
     (hseed : fan d ⊆ T) (hvalid : PartialValid n d (fan d) T)
