@@ -115,13 +115,10 @@ public import Ununfoldability.Vertex.VertexUnfolding
 public import Ununfoldability.Vertex.WholeFaceGluing
 
 /-!
-# Full vertex-unfolding minimum: uncompiled draft
+# Vertex unfolding
 
-`sharp_minima` assembles the sharp counts (10,15,7) from actual
-polygonal spheres, complete original-cell census coverage, every geometric
-residual, general whole-face vertex unfoldings, and the sharp example.
-The theorem is in namespace `Ununfoldability.Vertex` as `sharp_minima`.
-No Lean elaboration, compilation, build, or axiom audit was performed for
-this continuation. See `docs/proof/vertex/current-draft.md` for exact scope
-and verification status.
+`Ununfoldability.Vertex.sharp_minima` gives the least vertex, edge, and face
+counts of an obstruction in the explicit embedded-surface model. The lower
+bounds use the original-cell census and whole-face unfoldings of its
+geometric realizations. The seven-face surface attains all the bounds.
 -/

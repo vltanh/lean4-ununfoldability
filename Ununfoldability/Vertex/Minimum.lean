@@ -18,22 +18,16 @@ unfolding. The seven-face example attains ten vertices, fifteen edges,
 and seven faces and has no vertex unfolding. Thus all three minima are
 sharp in the same class. Concave faces and marked flat corners are allowed.
 
-The unfolding predicate permits arbitrary noncrossing partitions of
-original corners and retained whole original edges. Positive witnesses
-use the connected quotient of the intact original face regions.
-
-Every census, model-selection, residual, and relabeling argument is
-composed below. These are uncompiled proof drafts; no Lean kernel check,
-elaboration, compilation, build, or axiom audit has been run for this work.
+The unfolding predicate permits noncrossing partitions of original corners
+and retained whole original edges. The unfolding witnesses use the
+connected quotient of the intact original face regions.
 -/
 
 namespace Ununfoldability.Vertex
 
 open Minima
 
-/-- The unrestricted lower-bound theorem for the stated surface class.
-No catalogue membership, hull model, geometric residual, or supported
-trail is supplied as a hypothesis. -/
+/-- A surface in the model with at most nine original vertices admits a vertex unfolding. -/
 theorem unfolds_of_vertices_le_nine (S : PolyhedralSurface)
     (h9 : S.incidence.vertices ≤ 9) : HasVertexUnfolding S := by
   obtain ⟨e, he, hiso⟩ := surface_cell_census S h9
