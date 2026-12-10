@@ -198,6 +198,41 @@ def longer_edge_does_not_fix_a_fan():
     return result
 
 
+def longer_edge_nine_net_obstruction():
+    """Both possible G copies overlap S, despite AU being longer than BV."""
+    U3, P3, B3 = (0, 0, 0), (20, 0, 0), (30, 1, 0)
+    A3, V3, Q3 = (10, 0, F(1, 100)), (28, 1, 0), (38, 1, F(1, 100))
+    assert P3 == sub(add(U3, mul(10, B3)), mul(10, V3))
+    assert Q3 == sub(add(V3, A3), U3)
+    assert dot(sub(B3, A3), cross(sub(U3, A3), sub(V3, A3))) == F(1, 50)
+    assert dot(sub(A3, U3), sub(A3, U3)) == F(1000001, 10000)
+    assert dot(sub(B3, V3), sub(B3, V3)) == 4
+    s, t = root(1000101, 3), root(1000785, 3)
+    assert (s.lo, s.hi) == (F(1000050, 1000), F(1000051, 1000))
+    assert (t.lo, t.hi) == (F(1000392, 1000), F(1000393, 1000))
+    U, A = (I(0), I(0)), (I(10), I(F(1, 100)))
+    P, B = (I(20), I(0)), (I(30), I(-1))
+    ar = ((102000 + s) / 10100, (1000 + s) / 1010)
+    bd = ((30000020 + s) / 1000001, (-10000 + 1000 * s) / 1000001)
+    vs = ((28000000 - t) / 1000001, (28000 + 1000 * t) / 1000001)
+    S = [U, A, add(A, vs), vs]
+    zd, zr = (I(12), I(F(1, 10))), (I(19), I(F(1, 2)))
+    groups = [
+        ('zD in S', S, zd, [880, 463, 9123, 9540]),
+        ('zD in Gdirect', [P, bd, A], zd, [8920, 159, 920]),
+        ('zR in S', S, zr, [4810, 4463, 5193, 5539]),
+        ('zR in Gremote', [P, B, ar], zr, [4000, 3079, 2920]),
+    ]
+    result = {}
+    for name, poly, z, expected in groups:
+        values = determinants(poly, z)
+        assert all(x.lo > 0 for x in values), name
+        bounds = [x.lo.numerator * 1000 // x.lo.denominator for x in values]
+        assert bounds == expected
+        result[name] = bounds
+    return result
+
+
 if __name__ == '__main__':
     print('six times signed core volume:', check_realization())
     print('strict determinant integer lower bounds:', fixed_hinge_obstruction())
@@ -205,4 +240,6 @@ if __name__ == '__main__':
           supported_successful_net())
     print('longer-AU fixed-fan failure; determinant lower bounds / 1000:',
           longer_edge_does_not_fix_a_fan())
-    print('PASS: all nine UV paired-star trees overlap; a different AU tree unfolds.')
+    print('longer-AU nine-net failure; determinant lower bounds / 1000:',
+          longer_edge_nine_net_obstruction())
+    print('PASS: exact fixed-hinge and longer-edge obstructions; no family closure.')

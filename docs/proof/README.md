@@ -24,7 +24,10 @@
 
 - [Family-by-family global lower-bound ledger](edge/family-by-family.md): the 31 active labels, reflex-edge localization, exact CF004 reductions, and the remaining global obligations.
 - [CF004's convex hull and complete nonconvex domain](edge/cf004-hull-and-parameter-reduction.md) proves the tetrahedral-dent description, closes the planar-side stratum, and gives a simpler parameterization of every remaining strict realization.
-- [Nine UV paired-star nets are insufficient](edge/cf004-fixed-hinge-obstruction.md) gives an integer CF004 example defeating that entire subfamily, with a short exact overlap proof and a separate successful AU net. This is not an ununfoldability witness or a family closure.
+- [Fixed-hinge and longer-edge selectors are insufficient](edge/cf004-fixed-hinge-obstruction.md) gives exact CF004 examples defeating all nine UV nets and all nine nets chosen by the longer mixed edge. The first example has a separate certified AU net. Neither example is an ununfoldability witness or a family closure.
+- [Four nets close an open CF004 region](edge/cf004-obtuse-region.md): two obtuse root angles give opposite half-plane support in both stars.
+- [Three nets unfold a CF004 trapezoid/parallelogram subfamily](edge/cf004-trapezoid-subfamily.md): a complete parameter-domain theorem using endpoint support and a corner-wedge separation.
+- [Flat strata of CF011 and CF045 unfold](edge/flat-six-face-strata.md): convexity, genuine-facet merging, and lifting a five-facet dome net to an original-edge tree. Their strict strata remain open.
 
 ## Vertex unfolding
 

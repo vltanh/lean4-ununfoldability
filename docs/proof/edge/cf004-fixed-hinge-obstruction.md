@@ -1,9 +1,10 @@
-# CF004: the nine UV paired-star trees do not suffice
+# CF004: fixed-hinge and longer-edge selectors can fail
 
-This is a complete pen-and-paper counterexample to a proposed **nine-tree
-subfamily**. It is not an edge-ununfoldable polyhedron and does not close
-CF004. A different original-edge net of the very same polyhedron is proved
-nonoverlapping in Section 5.
+This note gives complete pen-and-paper counterexamples to two proposed
+**nine-tree selectors**. Both displayed polyhedra have other successful
+edge unfoldings. The first has the certified AU net in Section 5; the
+second is covered by the [three-net subfamily theorem](cf004-trapezoid-subfamily.md).
+Neither counterexample closes the full CF004 incidence family.
 
 No Lean is used. The small rational computations below can be replayed with
 `python scripts/edge/cf004_fixed_hinge_certificate.py`.
@@ -201,54 +202,48 @@ The full 36-tree paired-star family, the full 130-tree family, and universal
 CF004 edge unfoldability remain unresolved. No universal census closure
 follows from this counterexample.
 
-## 7. A longer joining edge does not justify a fixed fan cut
+## 7. The longer mixed edge does not suffice
 
-A different possible rule selects the longer of the two mixed boundary
-edges AU and BV. Universal coverage by that edge's nine paired-star trees
-is **unproved**. The tempting further restriction to a fixed P-fan cut is
-already false, as the following short exact example shows.
+The conjecture that one can always join the two CF004 stars along the longer of AU and BV, and then choose one of its nine paired-star nets, is false. This is an exact counterexample to that selector, not to edge unfoldability of CF004.
 
-Take
+Take U=(0,0,0), P=(20,0,0), B=(30,1,0), A=(10,0,1/100), V=(28,1,0), Q=(38,1,1/100).
 
-    U=(0,0,0), P=(20,0,0), B=(30,1,0),
-    A=(10,0,1), V=(28,1,0), Q=(38,1,1).
+Then P=U+10B-10V and Q=V+A-U. Thus the strict parameterization has coefficients (a,b,c)=(1,10,10), (d,e,f)=(1,1,1), and ad-cf=-9<0. The core determinant det(B-A,U-A,V-A)=1/50 is nonzero. The strict parameterization therefore proves this is an eligible embedded strictly convex-faced CF004 sphere. Its mixed edge lengths satisfy |AU|^2=1000001/10000 > 4=|BV|^2.
 
-Now `P=U+10B-10V`, `Q=V+A-U`, and the signed core determinant is 2.
-The strict parameters are `(a,b,c,d,e,f)=(1,10,10,1,1,1)`, giving
-`ad-cf=-9`. Hence this is another eligible embedded nonconvex CF004
-realization. Yet `|AU|^2=101>4=|BV|^2`.
+Write F=AUP, R=UPBV, S=UVQA, G=ABP. Root F and join S to it along AU. In a coherent planar frame U=(0,0), P=(20,0), A=(10,1/100).
 
-Join the stars along AU and cut PA in the P-star, retaining PU and PB.
-In the resulting fixed four-face development, take
+Let s=sqrt(1000101), t=sqrt(1000785). The developed S has
 
-    U=(0,0), A=(10,1), P=(20,0), B_R=(30,-1).
+V_S=((28000000-t)/1000001,(28000+1000t)/1000001), Q_S=A+V_S.
 
-The remaining developed vertices needed here are
+Indeed |UA|^2=1000001/10000, A dot V=280, and |A cross V|=t/100. The positive perpendicular term in the hinge formula places S opposite F across AU. Its counterclockwise vertex order is [U,A,Q_S,V_S].
 
-    A_G=((1020+sqrt(201))/101, (100+10sqrt(201))/101),
-    V_S=((2800-sqrt(885))/101, (280+10sqrt(885))/101),
-    Q_S=A+V_S.
+If PA is cut in the P-star, R is attached to F across PU, putting B_R=(30,-1). G attaches to R across PB, giving
 
-For the G formula, `|B-P|^2=101`,
-`(B-P) dot (A-P)=-100`, and the cross-product magnitude is `sqrt(201)`.
-For the S formula, `|A-U|^2=101`,
-`(A-U) dot (V-U)=280`, and the cross-product magnitude is `sqrt(885)`.
-The selected signs place adjacent faces on opposite sides of their hinges.
+A_R=((102000+s)/10100,(1000+s)/1010).
 
-The point `Z=(12,2)` is strictly inside both
-`S=[U,A,Q_S,V_S]` and `G=[P,B_R,A_G]`. Using
+Here |PB|^2=101, (B-P) dot (A-P)=-100, and |(B-P) cross (A-P)|=s/100. The positive perpendicular term puts G opposite R across PB. Its counterclockwise order is [P,B_R,A_R].
 
-    14177/1000 < sqrt(201) < 14178/1000,
-    29748/1000 < sqrt(885) < 29749/1000,
+For either other P-star cut, PA is retained. G attaches directly to F across PA, giving
 
-the directed-edge determinant lower bounds, in the listed vertex orders,
-are respectively
+B_D=((30000020+s)/1000001,(-10000+1000s)/1000001).
 
-    S: (8000,15992,21745,13753)/1000,
-    G: (12000,1805,370)/1000.
+The negative perpendicular term on the directed hinge P to A puts G opposite F. The counterclockwise order is [P,B_D,A]. These exhaust all three P-star choices. The Q-star choice affects neither S nor G.
 
-All are positive and are verified by the same exact replay. Thus all
-three AU paired-star trees with the P cut fixed at PA overlap, regardless
-of the Q cut. In particular the proposed two-tree refinement is false.
-This does not disprove the full nine-tree longer-edge rule, nor does it
-give an ununfoldability witness.
+Set Z_D=(12,1/10), Z_R=(19,1/2). The following rational lower bounds for directed-edge determinants have denominator 1000:
+
+| Point and polygon | Lower bounds |
+| --- | --- |
+| Z_D in [U,A,Q_S,V_S] | 880, 463, 9123, 9540 |
+| Z_D in [P,B_D,A] | 8920, 159, 920 |
+| Z_R in [U,A,Q_S,V_S] | 4810, 4463, 5193, 5539 |
+| Z_R in [P,B_R,A_R] | 4000, 3079, 2920 |
+
+All entries are positive. They follow by rational interval substitution using 1000050/1000<s<1000051/1000 and 1000392/1000<t<1000393/1000, whose enclosures follow by squaring positive endpoints. Hence Z_D is strictly inside S and the direct G-copy, while Z_R is strictly inside S and the remote G-copy. All nine AU-joined paired-star nets fail despite AU being the longer mixed edge.
+
+The construction comes from fixing U,P,B,V and letting A=(10,0,h), Q=V+A, h>0 tend to zero. All strict realization conditions persist. The direct G-copy overlaps S near A as A approaches segment UP; the copy through PB crosses S farther away. The two strict witnesses show that h=1/100 already realizes both overlaps.
+
+The [three-net theorem](cf004-trapezoid-subfamily.md) supplies a successful
+original-edge unfolding of this second example by retaining
+`PU,PA,UV,QV,QA`. Thus the failed longer-edge rule cannot be mistaken for
+an ununfoldability certificate.

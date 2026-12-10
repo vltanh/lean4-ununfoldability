@@ -317,12 +317,13 @@ A different original-edge net, joined along AU, is proved nonoverlapping
 for that same fixture. The accompanying exact standard-library replay is
 `scripts/edge/cf004_fixed_hinge_certificate.py`.
 
-Section 7 of that note supplies a second, smaller-coordinate exact test:
-even `|AU|>|BV|` does not permit fixing the P-fan cut at PA. The rational
-point `(12,2)` witnesses overlap for all three Q-cut choices, with seven
-positive determinant bounds. A universal rule selecting the longer of
-AU and BV and allowing all nine fan choices remains unproved; the proposed
-two-choice restriction is false.
+Section 7 of that note supplies a second exact counterexample with
+`A=(10,0,1/100)`: even selecting the longer of AU and BV and allowing
+**all nine** paired-star choices fails. Two rational points and fourteen
+positive determinant bounds certify overlap for both possible copies of
+ABP against the opposite quadrilateral. This refutes the full longer-edge
+selector, including the earlier restriction to a fixed P-fan cut. It does
+not make the example ununfoldable.
 
 Consequently neither a fixed UV joining edge nor the stronger proposed
 infinite-wedge avoidance lemma can complete the proof. The full 36-tree
@@ -332,3 +333,45 @@ disjunction or a smaller global obstruction follows.
 
 **Current count remains 15 universally unfoldable active types and 31
 open active types. CF004 is not closed.** No Lean changes or execution.
+
+## 8. Proved CF004 regions and complete flat strata of two other types
+
+The new [four-net theorem](cf004-obtuse-region.md) closes the strict domain
+
+    b>1, e>1, angle UPB>=pi/2, angle VQA>=pi/2.
+
+Both stars are restrictions of triangular mantles with obtuse root faces.
+Each mantle supports its opposite root edge using one of two endpoint
+cuts, so the two actual stars can be joined on opposite sides of UV.
+This domain contains a nonempty open set of nonconvex CF004 realizations.
+
+The independent [three-net theorem](cf004-trapezoid-subfamily.md) closes
+all realizations
+
+    U=0, P=(p,0,0), V=(v,w,0), B=(b,w,0),
+    A=(x,y,z), Q=A+V,
+    0<b-v<p<=b, w,z>0, x,y arbitrary.
+
+It chooses explicit retained edges according to the signs of x and
+wx+v*sqrt(y^2+z^2). The proof handles every face pair: a supported-fan
+argument covers x<0; a corner-wedge separation handles the remaining
+triangle when x>=0. This theorem also supplies a successful net for the
+exact counterexample to the longer-edge selector. It is a proper
+subfamily, not a parameterization of all CF004.
+
+The [flat-stratum theorem](flat-six-face-strata.md) closes every CF011
+or CF045 realization having a coplanar adjacent pair or a marked flat
+corner. The flat-safe convexity theorem applies to both degree patterns.
+Merging genuine facets leaves at most five facets, whose dome unfolding
+lifts to a spanning tree on the intact original faces. Their remaining
+strict six-facet realizations are still open.
+
+| Incidence | New proved coverage | What remains |
+|---|---|---|
+| CF004 | Four-net obtuse-root region; complete displayed three-net subfamily | General strict nonconvex parameter domain, followed by the conditional flat limit |
+| CF011 | Entire flat stratum | Six genuine facets with strict face corners |
+| CF045 | Entire flat stratum | Six genuine facets with strict face corners |
+
+These are genuine geometric subcase closures, but **no complete incidence
+label is newly closed**. The active count is still 15 universally
+unfoldable and 31 open. No Lean files, builds, or CI were run.
