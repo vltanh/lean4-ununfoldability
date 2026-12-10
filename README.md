@@ -1,231 +1,237 @@
-# Small ununfoldable polyhedra
+# Edge and vertex ununfoldability of polyhedra
 
-Two explicit constructions in the class of embedded, topologically convex
-polyhedra, allowing concave original faces:
+A concave quadrangular pyramid has no edge unfolding, yet its original faces unfold in one piece when vertex hinges are allowed. It attains the sharp edge-obstruction size bounds for embedded, topologically convex polyhedra. For vertex unfolding, the sharp minima in that class are ten vertices, fifteen edges, and seven faces, and the minimum number of pieces can grow without bound. [Manuscript (PDF)](docs/paper/main.pdf) · [Proofs](docs/proof/README.md)
 
-| Result | Vertices | Edges | Faces | Proof status |
-| --- | ---: | ---: | ---: | --- |
-| No edge unfolding | **5** | **8** | **5** | Hand proof and uncompiled Lean draft; sharp size minima |
-| No vertex unfolding | **10** | **15** | **7** | Hand proof; **sharp face minimum**; vertex and edge minima open; no Lean |
+![Orthographic views of the counterexamples. The five-face pyramid on the left has a notched ochre base. The seven-face polyhedron on the right shows teal quadrilaterals and ochre pentagons.](docs/figures/counterexamples.png)
 
-The edge construction addresses Conjecture 9 of
-[Akitaya et al. (2022)](https://doi.org/10.1016/j.comgeo.2021.101857).
-The vertex result answers the face-minimum question in Section 5 of that
-paper: **seven faces are necessary and sufficient**. The published example
-recorded there has 20 vertices and 12 faces.
+*On the left, $C$ is the reflex corner of the pyramid's base. On the right, the colors identify the face groups that cannot share a hinge in a vertex unfolding.*
 
-**Lean status for the edge result: uncompiled draft.** The proof scripts contain no admissions in
-the Solution or its dependencies. Lean, Lake, CI, Comparator, and independent
-kernels have not been run. This is a package prepared for Palomar review, not
-a verified or registered Palomar result. The new vertex result is entirely
-pen-and-paper and is not part of the selected Lean declarations.
+## Definitions
 
-## Seven faces: the sharp vertex-ununfoldability minimum
+An **edge unfolding** connects the planar face copies along retained original edges. A **vertex unfolding** also allows original vertex hinges, with noncrossing connections in the cyclic order at each vertex. Both keep every original face intact and require pairwise disjoint face interiors. Every edge unfolding is a vertex unfolding. The pyramid shows that the converse fails.
 
-Let \(e_1,e_2,e_3\) be the coordinate unit vectors. The ten vertices are
+Throughout, the surfaces are embedded polyhedral spheres with simple polygonal faces. From strongest to weakest, the convexity assumptions are:
 
-\[
-P=(10,10,10),\qquad
-X_i=5e_i-5(1,1,1),\qquad
-Y_i=-2e_i,\qquad C_i=-11e_i.
-\]
-
-The [construction paper](paper/vertex_strengthening.pdf) gives all seven
-face cycles and a complete geometric proof. The solid is the union of two
-convex tetrahedra. Its boundary is an embedded, star-shaped sphere with
-three concave quadrilaterals, three concave pentagons, and one triangle.
-Its incidence structure is that of a cube with one vertex truncated.
-
-![The ten-vertex, seven-face construction.](diagrams/vertex_smaller_counterexample.png)
-
-Color the quadrilaterals light and the other four faces dark. An exact
-angle comparison excludes each light–dark hinge at an \(X_i\). At each
-\(Y_i\), every remaining rotation forces an actual pentagon edge to cross
-the strict interior of the quadrilateral. Reflection symmetry covers the
-other orientation. Hence no original connection between the two groups
-can survive without overlap. The proof also gives a continuous family.
-
-For the matching lower bound, the [minimum-face paper](paper/vertex_minimum_faces.pdf)
-classifies all seven six-face incidence types and constructs a vertex
-unfolding for every geometric realization, including concave faces and
-flat corners. Complete supporting-pair tables and strip paths are printed
-in the proof. They are finite hand-checkable certificates; no search
-program or unprinted computation is a proof premise.
-
-Together with the smaller positive cases, this gives
-
-\[
-\boxed{F_{\min}=7},\qquad
-\boxed{7\le V_{\min}\le10},\qquad
-\boxed{12\le E_{\min}\le15}.
-\]
-
-These are separate minima over embedded, topologically convex polyhedra
-with their original faces intact. Exact vertex and edge minima remain
-open. The examples have concave faces and do not address the convex-faced
-vertex-unfolding question. **No Lean was written or run for these results.**
-
-## An exact, unbounded number of unfolding pieces
-
-Let \(\nu(S)\) count the fewest connected components of a nonoverlapping
-placement joined only through retained original hinges. For every integer
-\(k\ge1\), the paper constructs a polyhedron \(S_k\) satisfying
-
-\[
-\boxed{V(S_k)=12k,\quad E(S_k)=18k,\quad F(S_k)=6k+2,\quad
-\nu(S_k)=k+1.}
-\]
-
-The proof gives both a lower bound and explicit layouts attaining it.
-Every vertex has degree three, and coplanar pieces are merged into maximal
-faces before counting. Thus the required number of pieces is unbounded
-and grows linearly with the face count in this family. The
-[component proof](docs/VERTEX_COMPONENTS.md) uses the earlier
-[twelve-vertex, eight-face example](paper/vertex_ununfoldability.pdf) as a
-local building block; that example and its complete proof remain available.
-
-## Five faces: no edge unfolding
-
-For every real `n ≥ 1`, take
-
-\[
-A=(0,0,0),\quad B=(35n,0,0),\quad C=(29n,1,0),\quad
-D=(100n,7,0),\quad P=(37n,1,3).
-\]
-
-The faces are the **single intact quadrilateral `ABCD`** and the four triangles
-`PAB`, `PBC`, `PCD`, and `PDA`. The base diagonal `AC` is used only for interior
-tests; it is never an allowed cut or a sixth face.
-
-The [paper](paper/pyramid.pdf) gives an elementary proof. The reflex corner
-forces two cuts; an excessive apex angle forces further cuts; every remaining
-possibility contains either an excessive-angle fan or a specific interior
-overlap. For `n=1`, the latter has the exact rational witness `(37,2)`.
-
-![The two local obstructions and an exact overlap witness.](diagrams/edge_obstruction.png)
-
-The paper also proves that four vertices or four faces cannot suffice:
-the object would be a tetrahedron, which has a nonoverlapping petal net.
-Consequently the example gives the sharp minima `V=5`, `E=8`, `F=5` in the
-stated class. That global minimum-size argument is in the mathematical paper;
-it is not a conclusion of the selected Lean declarations.
-
-## Edge versus vertex unfolding
-
-**The five-face pyramids are vertex-unfoldable.** More generally, every pyramid over a
-simple polygonal base admits a vertex unfolding that preserves the whole base.
-Place the base to the left of a supporting line, then place its side triangles
-in successive disjoint vertical strips, joined at the original base vertices:
-
-\[
-Q\;{-}_{A}\;PAB\;{-}_{B}\;PBC\;{-}_{C}\;PCD\;{-}_{D}\;PDA.
-\]
-
-The final face has a separate copy of `A`. The result remains connected through
-point contacts. It follows from the triangle-strip lemma of
-[Demaine et al., SoCG 2002](https://erikdemaine.org/papers/VertexUnfolding_SoCG2002/paper.pdf).
-The [full construction](docs/VERTEX_UNFOLDING.md) includes exact formulas and
-explains why the nontriangular base stays intact.
-
-![Vertex unfolding of the original five faces.](diagrams/vertex_unfolding.png)
-
-## What the Lean draft states
-
-The two declarations selected by [comparator.json](comparator.json) are:
-
-```lean
-theorem edgeCounterexample : ¬ RigidEdgeUnfoldable 1
-
-theorem family_edgeCounterexample (r : ℝ) (hr : 0 < r) (hr1 : r ≤ 1) :
-    ¬ RigidEdgeUnfoldable r
-```
-
-`RigidEdgeUnfoldable` quantifies over **arbitrary real planar face coordinates**
-subject to the original lengths, shared hinge endpoints, and compatible
-outward sides. It does not assume the canonical coordinate formulas. The base
-is fixed by a global normalization, and a retained dual spanning tree specifies
-the connected hinges.
-
-The physical coordinates are `(x,√r·y,√r·z)`. Setting `r=1/n²` and uniformly
-scaling by `n` gives the displayed longitudinal family. The additional theorem
-`stretched_edgeCounterexample` records this parameterization.
-
-The proof uses:
-
-1. A complete finite enumeration of all **45** dual spanning trees.
-2. A geometric uniqueness theorem deriving each outward rigid attachment from
-   its edge lengths and side, then identifying every free rigid tree net with
-   its canonical development.
-3. Rational interval arithmetic, with proved soundness for multiplication,
-   division, square roots, and outward rounding.
-4. **578 closed parameter intervals covering `[0,1]`**, each carrying a strict
-   common-interior-point witness for all 45 trees: **26,010 tree/interval cases**.
-5. A real interval-cover theorem, giving every `0 < r ≤ 1`, rather than a finite
-   sample of parameters. The normalized `r=0` calculation is not a physical
-   counterexample.
-
-All data needed by the proof are committed in Lean. Ordinary `decide` checks
-finite assertions; there is no `native_decide`, external oracle, runtime JSON
-load, or Python dependency in the proof. The only deliberate `sorry` holes are
-the two statements in the independent [Challenge](Challenge.lean).
-
-The [statement-fidelity audit](docs/STATEMENT_FIDELITY.md) explains the model
-precisely. The selected declarations formalize the explicit free rigid
-tree-placement obstruction. A generic theory of embedded polyhedral spheres,
-the global four-face lower bound, perturbation stability, and the vertex
-unfolding construction are provided mathematically, rather than claimed as
-additional Lean theorems.
-
-## Files and verification
-
-| Location | Contents |
+| Class | Requirement |
 | --- | --- |
-| [paper/vertex_strengthening.pdf](paper/vertex_strengthening.pdf), [LaTeX](paper/vertex_strengthening.tex), [Markdown](paper/vertex_strengthening.md) | Ten-vertex/seven-face example, continuous family, and exact unbounded component count |
-| [paper/vertex_minimum_faces.pdf](paper/vertex_minimum_faces.pdf), [LaTeX](paper/vertex_minimum_faces.tex), [Markdown](paper/vertex_minimum_faces.md) | Sharp seven-face minimum: complete classification, geometric lemmas, and printed strip certificates |
-| [docs/VERTEX_MINIMUM_FACES.md](docs/VERTEX_MINIMUM_FACES.md) | Lower-bound overview and links to every case proof |
-| [docs/VERTEX_COMPONENTS.md](docs/VERTEX_COMPONENTS.md) | Exact all-\(k\) component theorem and matching layouts |
-| [paper/vertex_ununfoldability.pdf](paper/vertex_ununfoldability.pdf), [LaTeX](paper/vertex_ununfoldability.tex) | Earlier twelve-vertex/eight-face construction, retained as the component-family building block |
-| [docs/VERTEX_COUNTEREXAMPLE.md](docs/VERTEX_COUNTEREXAMPLE.md) | Main vertex obstruction, with links to geometry and positive-theorem notes |
-| [paper/pyramid.pdf](paper/pyramid.pdf), [LaTeX](paper/pyramid.tex) | Hand proof, unbounded family, sharp minima, vertex construction, literature |
-| [Challenge.lean](Challenge.lean), [Solution.lean](Solution.lean) | Independent statement and proof entry points |
-| [Ununfoldability](Ununfoldability) | Geometric definitions, bridge, checker, finite cover, embedded data |
-| [docs/PALOMAR.md](docs/PALOMAR.md) | Pinned policy, environment, metadata, and deferred checks |
-| [research](research) | Optional generators and independent exact-arithmetic replay |
-| [docs/VERIFICATION.md](docs/VERIFICATION.md) | What was actually checked, with explicit limits |
+| Geometrically convex | The surface bounds a convex solid. |
+| Convex-faced and topologically convex | Every original polygonal face is convex, and the face incidences have a convex realization. |
+| Topologically convex | The face incidences have a convex realization. The given solid and its faces may be concave. |
 
-The environment is pinned to Lean `v4.36.0` and the matching canonical Mathlib
-commit. All dependencies have fixed Git revisions. The repository uses
-Apache-2.0. No automatic CI workflow is installed, following the request to
-leave Lean uncompiled.
+Each class is strictly contained in the class below it. A counterexample under a stronger assumption also belongs to the weaker class. A minimum proved in the weaker class gives a lower bound in the stronger class. Having triangular original faces implies convexity of the faces and is compatible with either convex or nonconvex solid geometry. [Definitions and the Lean model](docs/definitions.md)
 
-To replay the independent rational computation, run from the repository root:
+## Results
+
+| Assumptions | Edge unfolding | Vertex unfolding |
+| --- | --- | --- |
+| Topologically convex, concave faces allowed | **This project.** Sharp minima of five vertices, eight edges, and five faces. One pyramid attains all three. Lean checks its rigid edge-tree obstruction and normalized real family. | **This project.** Sharp minima $V_{\min}=10$, $E_{\min}=15$, $F_{\min}=7$, attained by one example, and a family requiring exactly $k+1$ pieces. The full minimum theorem now has an **uncompiled Lean draft**, including actual surfaces, general vertex unfoldings, complete census coverage, every residual, and the sharp example. [Count-minima proof](docs/proof/vertex/count-minima.md) · [Exact Lean status](docs/proof/vertex/lean-formalization.md). |
+| Topologically convex, every original face convex | **New integer obstruction `(7,13,8)`**, with [a short forced-cut-cycle proof](docs/proof/edge/convex-faced-seven-vertices.md). It is embedded and star-shaped, with six triangles and two strictly convex quadrilaterals. **Sharp global minima remain open:** `6 ≤ V_min ≤ 7`, `10 ≤ E_min ≤ 13`, `6 ≤ F_min ≤ 8`. The current lower-bound target has 46 incidence types: 15 proved unfoldable and 31 open. | **Existence of an obstruction remains open.** [At most three nontriangular faces always unfold](docs/proof/vertex/convex-faced-three-exceptions.md), with arbitrarily many triangles. Every surface with at most eight faces also unfolds: [seven-face hand proof](docs/proof/vertex/convex-faced-seven-faces.md), then an [exact eight-face certificate](docs/proof/vertex/convex-faced-eight-faces.md). All [combinatorial prisms](docs/proof/vertex/convex-faced-prisms.md) unfold. [Research frontier](docs/proof/vertex/convex-faced-frontier.md). |
+| Geometrically convex | **External claim.** Barish's pinned repository reports a triangulated counterexample and local independent-kernel checks. Its README says official Palomar verification has not been performed; this project has not audited that proof. See [provenance](docs/prior-work.md). | **Open.** Does every convex polyhedron admit a vertex unfolding of its original polygonal facets? The simplicial theorem applies to convex polyhedra with triangular facets. |
+
+[Detailed results](docs/results.md) · [Sources and open questions](docs/prior-work.md)
+
+The Palomar package selects these statements about `RigidEdgeUnfoldable`. The spatial vertices of the family are $(x,\sqrt r\,y,\sqrt r\,z)$ from the integer-coordinate pyramid.
+
+| Declaration in `UnunfoldabilityChallenge` | Content |
+| --- | --- |
+| `edgeCounterexample` | There is no nonoverlapping rigid edge-tree net at $r=1$. |
+| `family_edgeCounterexample` | There is no nonoverlapping rigid edge-tree net for any real $0<r\le1$. |
+
+[Challenge](Palomar/Challenge.lean) · [Solution](Palomar/Solution.lean) · [Statement correspondence](docs/definitions.md#conventional-unfoldings)
+
+## Convex-faced vertex continuation
+
+[PR #5](https://github.com/vltanh/lean4-ununfoldability/pull/5) studies vertex
+unfolding with every original convex polygon kept intact. Its new
+[seven-face theorem](docs/proof/vertex/convex-faced-seven-faces.md) has a
+complete hand proof: complete the dual, use nine small cubic incidences,
+then transfer 32 explicitly printed support paths back to the original
+surface. The reduction includes flat corners and needs no coordinate
+sampling or computational classification.
+
+An [exact computer-assisted extension covers eight faces](docs/proof/vertex/convex-faced-eight-faces.md).
+The geometric support models and fourteen-type dual classification are
+proved separately; 163 explicit paths cover all 21,583,641 model
+assignments. Any convex-faced vertex obstruction must therefore have
+`F >= 9`; with the existing vertex bound, `V >= 10` and `E >= 17`.
+
+Two unbounded positive classes also have direct proofs: all convex-faced
+combinatorial prisms, and **every surface with at most three nontriangular
+faces**, with no restriction on how those faces meet. The ring and
+common-vertex configurations are both settled. Thus any counterexample
+would need at least four nontriangular faces. The entire `(7,13,8)` edge
+obstruction family has an [explicit eight-face vertex unfolding](docs/proof/vertex/convex-faced-edge-family.md).
+
+The earlier [parallelogram and diagonal-parity theorems](docs/CONVEX_FACED_POSITIVE.md)
+and [exact prescribed-hinge obstructions](docs/CONVEX_FACED_OBSTRUCTIONS.md)
+are preserved. The unrestricted convex-faced vertex question is still open.
+No Lean work or compilation is part of this continuation.
+
+The [counterexample-focused continuation](docs/proof/vertex/counterexample-search.md)
+proves a stronger local obstruction: three congruent regular `n`-gons,
+`n >= 13`, cannot form a nonoverlapping chain through adjacent corners of
+the middle polygon, regardless of rotations, reflections, or the chosen
+leaf corners. An integer 13-gon has 338 exact continuous-rotation
+certificates. Shrinking-base guards also tolerate sufficiently small
+filler patches. These are local obstructions; a closed convex-faced
+counterexample is still missing. All 1,287 geometric examples in the
+recorded search have positive unfolding certificates. The global conflict
+model now includes transitive corner coincidences and requires a proved
+infeasibility certificate before it could establish ununfoldability.
+[Proofs and exact replay](scripts/vertex/counterexample_search/README.md).
+
+## Convex-faced edge minimum continuation
+
+The [seven-vertex construction](docs/proof/edge/convex-faced-seven-vertices.md)
+has **7 vertices, 13 edges, and 8 strictly convex original faces**. It is the
+boundary of two convex quadrilateral pyramids glued along one triangular
+facet. Seven exact corner-angle inequalities force cut paths around all
+three sides of that triangle, creating a cut cycle. This proves
+ununfoldability without enumerating nets. A separate exact checker verifies
+all 585 trees and all 8,192 cut subsets.
+
+The new [parameterized pen-and-paper proof](docs/proof/edge/convex-faced-seven-vertex-family.md)
+gives the same counts for every real `t ≥ 32`. A single bound on the
+directions of long edges replaces the individual angle calculations:
+all seven obstructing sectors exceed `2π + π/8`. This proof needs no
+tree enumeration or numerical angle evaluation.
+
+The [symmetric eight-vertex example](docs/proof/edge/convex-faced-eight.md)
+has an even shorter angle calculation and the same forced-path mechanism.
+Both improve on the nine-convex-face construction located in the audited
+Lubiw–Lucier literature. The [current research note](docs/proof/edge/convex-faced-minima.md)
+keeps that comparison distinct from the unresolved sharp global minimum.
+
+The **[sharp minima for unavoidable 1-local overlap](docs/proof/edge/local-overlap-minima.md)
+are exactly `(7,13,8)`**, also in the star-shaped subclass. Every eligible
+surface with at most six vertices or at most seven faces has a cut tree
+whose connected vertex sectors all have angle at most a full turn. The
+proof uses angle accounting and an exact certificate covering 46 incidence
+types, 28,277 cut trees, and 68 integer identities. Such a tree can still
+have overlaps between distant faces; the sharp global minima remain open.
+
+For the lower bounds, [at most five faces unfold](docs/proof/edge/five-face-convex-lower-bound.md),
+and the [bipyramid proof](docs/proof/edge/triangular-bipyramid-unfolding.md)
+finds a net among 27 specified trees for every triangular bipyramid. The
+[one-exception convexity theorem](docs/proof/edge/one-exception-convexity.md)
+also closes sixteen dome families, including flat cases.
+
+The current geometric reductions identify the outstanding global step:
+[CF007 reduces to two opposite convex caps](docs/proof/edge/cf007-global-unfolding.md),
+with its flat-cap cases settled, and an
+[arbitrary convex cube has 54 paired-star candidates](docs/proof/edge/convex-small-families.md)
+with explicit support inequalities. Neither reduction proves that a
+successful net always exists, so the count of globally open families is unchanged.
+An [exact common refinement](docs/proof/edge/stacked-six-vertex-reduction.md)
+also reduces four small types to one eight-triangle template with prescribed
+uncut diagonals, and proves that every CF004 realization is star-shaped.
+
+For the vertex minimum alone, only **CF004, CF006, CF007, CF008, and
+CF009** remain. The [exact real-algebraic reduction](docs/proof/edge/six-vertex-real-algebraic.md)
+accounts for all 1,283 original dual trees; its audited compact encoding
+shares 1,535 potentially overlapping dual paths. This is an exhaustive
+formulation, not a solved feasibility problem.
+
+The latest pen-and-paper results give a
+[complete ten-parameter CF007 domain](docs/proof/edge/cf007-complete-coordinate-domain.md),
+including its weak boundary, and
+[one fixed net for an open nonconvex region](docs/proof/edge/cf007-supported-petal-region.md).
+For CF008, [every centered twist of an arbitrary scalene triangular
+prism unfolds](docs/proof/edge/cf008-scalene-twisted-prism.md), at any
+positive height whenever the surface is embedded. Three parallelogram
+panels and explicit corner-angle inequalities prove global separation.
+The [equilateral strip theorem](docs/proof/edge/cf008-parallelogram-strip.md)
+also permits any prescribed matching of edges to remain uncut.
+These are geometric subcase theorems; all five complete six-vertex
+incidence families remain open, and `6 <= V_min <= 7` is unchanged.
+
+A stronger intrinsic argument closes the **entire nonnegative-curvature
+strata of CF007, CF008, and CF009**, including nonconvex spatial
+realizations. An [original universal vertex](docs/proof/edge/nonnegative-universal-vertex.md)
+gives the prescribed star cuts for CF007/009. For
+[arbitrary CF008](docs/proof/edge/cf008-nonnegative-curvature.md), a
+maximum-curvature vertex provides an empty angular region in a classical
+star unfolding. Moving one triangular piece into that region restores
+the original faces and yields one of 24 original-edge trees. The same
+proof gives explicit curvature regions for CF004/006. Any obstruction in
+CF007/008/009 must therefore have a negative-curvature vertex; those
+remaining cases are not excluded.
+
+The [Lean modules](Ununfoldability/Edge/ConvexFaced.lean) remain **uncompiled
+drafts**. They include the exact original-face incidence and connected-graph
+obstruction for both new examples, all fourteen coordinate-derived corner
+angle bounds and the excessive-sector theorem for the seven-vertex example,
+and actual interior overlap for coherent three- and four-face polar fans,
+alongside the spanning-tree reduction,
+mantle support selection, 27 bipyramid trees, and half-plane gluing.
+Constructing the actual new surfaces and deriving the coherent fan form
+from arbitrary rigid placements remain geometric Lean obligations. No complete
+actual-surface counterexample theorem or sharp global minimum is claimed
+from these partial formal components.
 
 ```sh
-python research/generate_family_certificate.py --verify
+python scripts/edge/convex_faced_seven_vertex_certificate.py
+python scripts/edge/convex_faced_eight_certificate.py
+python scripts/edge/local_overlap_minima.py
+python scripts/edge/convex_faced_minima_census.py --check
 ```
 
-This replay passed all 26,010 cases. It does not substitute for compiling Lean.
+No Lean, Lake, build, compilation, or kernel audit is part of this continuation.
 
-Optional checks of the new vertex coordinates and the printed finite tables
-use only Python's standard library:
+## Proof outline
+
+- **Edge obstruction.** The reflex base corner forces two cuts, and the apex angles force two more. Connectivity leaves an overlapping fan or a partial development with a point strictly inside both the base and a side triangle. The inequalities hold throughout the longitudinal family. Lean uses a parallel proof by exhaustive dual-tree certificates and a geometric uniqueness argument for rigid attachments. [Pyramid proof](docs/proof/edge/pyramid.pdf)
+- **Vertex unfolding of pyramids.** Put the intact base on one side of a supporting line at an exposed vertex. Orient successive side triangles in disjoint strips and join them in boundary order at their original base vertices. [Strip proof](docs/proof/vertex/unfolding.md)
+- **Vertex obstruction and lower bound.** In the seven-face example, every hinge connecting the two face groups forces interior overlap, by an angle sum or a crossing under every locally permitted rotation. For the lower bound, every incidence type with at most six faces admits a construction by suitable face strips. [Construction](docs/proof/vertex/seven-face-construction.pdf) · [Lower bound and tables](docs/proof/vertex/six-face-lower-bound.pdf)
+- **Vertex and edge count minima.** Every realization with at most nine vertices unfolds. An exhaustive incidence certificate and exact support tables leave 29 geometric models, all resolved by coplanarity, corner, and weak-support arguments. The ten-vertex example therefore attains all three size minima. [Complete proof and replay](docs/proof/vertex/count-minima.md)
+- **Component count.** A chain of copies of a vertex obstruction has $12k$ vertices, $18k$ edges, and $6k+2$ maximal planar faces. One group spans the light faces, while each dark group requires a separate piece. Matching layouts give exactly $k+1$ pieces. [Component proof](docs/proof/vertex/components.md)
+
+## Prior work
+
+Akitaya et al. published edge obstructions with six faces or six vertices and posed the five-face and five-vertex cases as Conjecture 9. Their vertex minimum question refers to the published twenty-vertex, twelve-face example of Abel, Demaine, and Demaine. The present manuscript gives the sharper results in the same topological class. [Akitaya et al.](https://doi.org/10.1016/j.comgeo.2021.101857) · [Abel et al.](https://erikdemaine.org/papers/VertexUnunfoldable_CCCG2011/)
+
+Bern et al., Grünbaum, and Lubiw–Lucier address convex-faced surfaces. Barish's independent repository addresses geometric convexity. Demaine et al.'s vertex-unfolding theorem assumes a simplicial surface. [Prior work and provenance](docs/prior-work.md)
+
+## Layout
+
+```text
+Ununfoldability.lean        Lean library entry point
+Ununfoldability/Edge/       pyramid model, rigid placements, and certificate replay
+Ununfoldability/Vertex/     support geometry, count reduction, and finite certificates
+Palomar/                    Challenge, Solution, Comparator, and metadata
+docs/paper/                 manuscript and LaTeX sources
+docs/proof/                 detailed edge and vertex proofs
+docs/figures/               illustrations and their sources
+data/edge/                  exact rational certificate inputs
+scripts/                    Lean audit, synchronization, and arithmetic checks
+```
+
+[Repository guide](docs/layout.md)
+
+## Verification
+
+The full minimum theorem is assembled as an **uncompiled draft** in
+[Minimum.lean](Ununfoldability/Vertex/Minimum.lean). Its `sharp_minima` declaration
+states the three least values `(10,15,7)` for the general vertex-unfolding
+predicate on actual embedded polyhedral spheres. The
+[current draft report](docs/proof/vertex/current-draft.md) describes the complete
+proof chain and exact scope. No Lean, Lake, elaboration, compilation, build,
+axiom audit, comparator, or CI was run for this continuation. The commands
+below are for later verification.
 
 ```sh
-python research/vertex_smaller_integer_check.py
-python research/vertex_lower_hand_tables_check.py
-python research/vertex_double_truncation_check.py
+lake exe cache get
+lake build
+lake env lean scripts/Audit.lean
+python3 scripts/sync_challenge_defs.py --check
+lake env lake comparator --config=Palomar/comparator.json
 ```
 
-These are independent audits of the written hand proof, not proof dependencies.
+[Verification guide](docs/verification.md) · [Palomar package](docs/palomar.md) · [Credits](docs/CREDITS.md) · [Apache-2.0 license](LICENSE)
 
-## Literature scope
+The vertex sources can later be checked separately with
+`lake build Ununfoldability.Vertex` and `lake env lean scripts/AuditVertex.lean`.
+Separate proof entry points are in [Palomar/VertexSolution.lean](Palomar/VertexSolution.lean).
+The [formalization status](docs/proof/vertex/lean-formalization.md) distinguishes
+the completed source draft from the unperformed kernel-verification pass.
 
-The edge target is **Conjecture 9 of the 2022 paper**. The vertex target is
-the **minimum-size question in its Section 5**. The corresponding
-MathWorld topic entries are [Net](https://mathworld.wolfram.com/Net.html) and
-[Unfolding](https://mathworld.wolfram.com/Unfolding.html); they do not separately
-state these minimum-size questions. Both constructions have concave faces and
-do not address the convex Dürer/Shephard question.
-
-The construction and proof have been checked by coordinated agents and exact
-arithmetic, but have not received independent human expert review. No priority,
-publication, successful Lean build, or registry acceptance is asserted.

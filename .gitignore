@@ -1,7 +1,9 @@
 .lake/
 __pycache__/
 *.pyc
-paper/*.aux
-paper/*.log
-paper/*.out
-paper/*.synctex.gz
+docs/proof/**/*.aux
+docs/proof/**/*.fdb_latexmk
+docs/proof/**/*.fls
+docs/proof/**/*.log
+docs/proof/**/*.out
+docs/proof/**/*.synctex.gz

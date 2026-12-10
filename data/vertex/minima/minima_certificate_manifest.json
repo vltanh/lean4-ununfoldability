@@ -1,0 +1,203 @@
+{
+  "description": "Complete count-minima proof and exact finite certificates; geometric lemmas are not Lean formalized.",
+  "files": [
+    {
+      "path": "docs/proof/vertex/count-minima.md",
+      "bytes": 18313,
+      "sha256": "09913c529f8622c7bbaa063c46b5eacf302dde4ea648eb871bfa579c13e645f5",
+      "git_blob_sha": "243b55d5c12af69924537733033a7a057de96036"
+    },
+    {
+      "path": "docs/proof/vertex/count-minima-catalogue.md",
+      "bytes": 20149,
+      "sha256": "59c3273f0c8e276be8fda12c93b62e1132632edc95033411eca750d92eb55490",
+      "git_blob_sha": "6aea7ec8801efdc37f58b5d4cc69a8ac80987a6b"
+    },
+    {
+      "path": "docs/proof/vertex/count-minima-lower-tables.md",
+      "bytes": 38909,
+      "sha256": "87e11dca8459cb59909cd75559a63217f1057c359f3fb7a20de212a8c3b9456a",
+      "git_blob_sha": "6ade2281566c665f8c970072cf3d051bbab3eda4"
+    },
+    {
+      "path": "docs/proof/vertex/count-minima-residuals.md",
+      "bytes": 19323,
+      "sha256": "67e098e083098dd2ff63d25224a15152a3be6046fe6a1c66ef0731b0fd5a1db4",
+      "git_blob_sha": "63568edfe6ea2a1c2c54e35d6d113511f1f385d8"
+    },
+    {
+      "path": "docs/proof/vertex/count-minima-audit.md",
+      "bytes": 24285,
+      "sha256": "f5218249540220275d1acc63994a62e34ebdb13f3df96e9c9da8efc2bbcbc750",
+      "git_blob_sha": "3a2534934501497c702b57d15b9937c339466211"
+    },
+    {
+      "path": "scripts/vertex/minima/verify_minima.py",
+      "bytes": 1761,
+      "sha256": "e2ba723c38f640b13079ea8b8eb09860cef780e0c6774d125ed6afe406a40ed4",
+      "git_blob_sha": "6d79b2e251f825c0d966f4344319023cf75ac9c5"
+    },
+    {
+      "path": "scripts/vertex/minima/minima_graph_verify_certificate.py",
+      "bytes": 10577,
+      "sha256": "adc46876b0b9489760f237315fbcb8852ef1237e4e6b5a129d78a33f501ba3b8",
+      "git_blob_sha": "53951a338ea7f66a9eb078808a0d622da455584b"
+    },
+    {
+      "path": "scripts/vertex/minima/minima_graph_verify_dual7.py",
+      "bytes": 4537,
+      "sha256": "e29330f5f6d639d5346d4758778a1f27cf1790cfbbf814b7de77e6b2f15c8d66",
+      "git_blob_sha": "1a366e43526484dad82afcd927a5780fd8bbf463"
+    },
+    {
+      "path": "scripts/vertex/minima/minima_verify_support_certificate.py",
+      "bytes": 5449,
+      "sha256": "8fc6b73a3bedc61daaf69e256cf2974f29f1e3a1be008bff9192b14c0df56419",
+      "git_blob_sha": "109ccbfe362ce763719d0dcfb461ad070b066723"
+    },
+    {
+      "path": "scripts/vertex/minima/minima_verify_residual_certificate.py",
+      "bytes": 7742,
+      "sha256": "98495a452b7c8676affcd2620187d64504efa3a6b7384e6fcb90ff98d72a23c2",
+      "git_blob_sha": "a327ca211ece6a03d47e8b7306ed4a33bac5177b"
+    },
+    {
+      "path": "scripts/vertex/minima/minima_lower_v7.py",
+      "bytes": 5300,
+      "sha256": "5f780244d2f8c163b2f315a311ecb639585396ce385394e6c2feb1c7a1446d78",
+      "git_blob_sha": "4b906b537c63e72dc14365ce5f290e2fa0ab6839"
+    },
+    {
+      "path": "scripts/vertex/minima/minima_lower_v8_e13.py",
+      "bytes": 4443,
+      "sha256": "6c95d8d05b65ba032fb972421c6ac8b53f353f84281fd0aa482393d7ab679cfc",
+      "git_blob_sha": "d0a203426e85f4c6226ef18e77b6838287d36b76"
+    },
+    {
+      "path": "scripts/vertex/minima/minima_lower_v8_e13_certificate.py",
+      "bytes": 5908,
+      "sha256": "e8f579c620a24a2fc6ab120d62be42e10e1b41449da4b717b8d60c28fed67c8b",
+      "git_blob_sha": "ea60fd279fcd1e718d893a78471f2b6805e14135"
+    },
+    {
+      "path": "data/vertex/minima/minima_graph_dual7_certificate.json",
+      "bytes": 37373,
+      "sha256": "e768aaaaaa81ebfb28bb7e5c64874e65bd14a841e2c00d5bb3d99a7e50ecb711",
+      "git_blob_sha": "f9ba55e6d394e21d717fed814113a594e0edc236"
+    },
+    {
+      "path": "data/vertex/minima/minima_support_residuals.json",
+      "bytes": 103847,
+      "sha256": "55a1acd0e633621daca51977d9c77589cddadadd3c57f8e596f452c33d3069c5",
+      "git_blob_sha": "efb3188e67df2847ced60d1ca7c3810849084d1e"
+    },
+    {
+      "path": "data/vertex/minima/minima_construction_flat_trails.json",
+      "bytes": 24161,
+      "sha256": "7d5315cc3d4849f1bd664e9f350437c973beaaa83c2a6a57e4803c8fbce99df6",
+      "git_blob_sha": "1924605d488ca4fbc881698d51a87added2aa2dc"
+    },
+    {
+      "path": "data/vertex/minima/minima_lower_e15_flat_trails.json",
+      "bytes": 9237,
+      "sha256": "3eb597c1d1396047e4ee62f66af14a2855e635ac2517ea9156a47ef36b3ba9d1",
+      "git_blob_sha": "1746643dd4c464ccf064e7000fe287ee5bfd99e1"
+    },
+    {
+      "path": "data/vertex/minima/minima_lower_v7_certificate.json",
+      "bytes": 18182,
+      "sha256": "f4414a742dd0a4920bc8bdd33496c6706c3c35be636c3f8fb793012dfaa702f9",
+      "git_blob_sha": "dd31a24f1f378187ea0efa2ac617d200b4176428"
+    },
+    {
+      "path": "data/vertex/minima/minima_lower_v8_e13_certificate.json",
+      "bytes": 185771,
+      "sha256": "96d10a45fffeeecd17cd46ea509d432cd1a4033710fe4c30f51f53acf9179af0",
+      "git_blob_sha": "d903d1c64bee284048e121c4d0cab464ce8baf29"
+    },
+    {
+      "path": "data/vertex/minima/minima_graph_audit_e15_trails.json",
+      "bytes": 3939,
+      "sha256": "d48e7100fe0a58d511686b830f374e178e2d1410288270e8c269821dd951925a",
+      "git_blob_sha": "00269e3024930a0e71e1e0ac038794137211ce7c"
+    },
+    {
+      "path": "data/vertex/minima/minima_support_verification.json",
+      "bytes": 248,
+      "sha256": "eb97e0149999f1923c61ec3d64e744499909a7ac537cae5096128bd96bdbd4a7",
+      "git_blob_sha": "9c01057084590fb289821ca39cda454328e0a683"
+    },
+    {
+      "path": "data/vertex/minima/minima_residual_verification.json",
+      "bytes": 593,
+      "sha256": "75c672b88b3dcc61d156085061f2c7156797ba64e15449c27c697f421452237e",
+      "git_blob_sha": "e17bb2ba7470b8860c3e33a01812d8e5ffd71118"
+    },
+    {
+      "path": "data/vertex/minima/minima_graph_catalogue.json.gz",
+      "bytes": 29414,
+      "sha256": "0b95cc182693339522c0bbdd887ee9bc4d8c65672c7030afa4b666d4bbc237d9",
+      "git_blob_sha": "e3d4cdbb630173b0a82eec4630ec70749a1e8cfa"
+    },
+    {
+      "path": "data/vertex/minima/minima_graph_closure_certificate.json.gz",
+      "bytes": 142972,
+      "sha256": "28cec06f84852aef0c1b7169c263157b26263c8482dbdb0f19a2a48a803b7051",
+      "git_blob_sha": "b704667815b400b8487c1d5c267916f7b29e09ed"
+    },
+    {
+      "path": "data/vertex/minima/minima_support_initial_results.json.gz",
+      "bytes": 13992,
+      "sha256": "4797a2c2c6e3b632be534b8beff9fbc81772164558366022cb05012dddcb4661",
+      "git_blob_sha": "7e4b4ee7a480aac17e8f6450d146a7fed15e0ec4"
+    },
+    {
+      "path": "data/vertex/minima/minima_support_e14_results.json.gz",
+      "bytes": 68393,
+      "sha256": "610e5b6c9c093d8d5573ffa503f86c9f6bcb0f47a2602bbd645c7924e60e1eae",
+      "git_blob_sha": "cc2ad9b9bf6ddb81dc4ecb06a07b93b7cd7df370"
+    },
+    {
+      "path": "data/vertex/minima/minima_support_remaining_results.json.gz",
+      "bytes": 1080208,
+      "sha256": "a18876b8f736f19f7b5f9fab40bf888e66e82df670e35c4de02a56f477ff4fb3",
+      "git_blob_sha": "95bcef8245de28aba9a6867416813b68c8870a04"
+    },
+    {
+      "path": "data/vertex/minima/minima_weak_refine_results.json.gz",
+      "bytes": 3621,
+      "sha256": "fea76f251d7f04b44268c92bb61d70b6859aaaaba7fc93b737ffbde9bbc505de",
+      "git_blob_sha": "6987788831304ce07ae04dece20b787e7f6b9f40"
+    },
+    {
+      "path": "data/vertex/minima/minima_validation_report.json",
+      "bytes": 430,
+      "sha256": "89b781acf646ba185b79f04e875dc7c2ef6e6752f93b3c30d229140c5e5d6ea3",
+      "git_blob_sha": "51a4d50ed0acc2f4d9eef5102830c0b770065865"
+    },
+    {
+      "path": "README.md",
+      "bytes": 7890,
+      "sha256": "7d88504dcb6f6530968010babe16436cbf213a320dd3e990ba64dab3212299c4",
+      "git_blob_sha": "4af6d36da34a7d7ebaa87302c309ae2fa37c0cfa"
+    },
+    {
+      "path": "docs/results.md",
+      "bytes": 3045,
+      "sha256": "68d67a0cb507b0180cebcfb3d2e94a31c10b0bc361bff1273fcdfc8f6d7404f9",
+      "git_blob_sha": "43cf3dba0c15aaf52d84becd3ca93288caffb587"
+    },
+    {
+      "path": "docs/layout.md",
+      "bytes": 3124,
+      "sha256": "958332aafe5d7348e21bb9b6a9d53d7d4d9c1257a939cc068b9f81013c0a7cd6",
+      "git_blob_sha": "d354c3f1274aa511f55bed1ec0e249c0dba1df95"
+    },
+    {
+      "path": "docs/verification.md",
+      "bytes": 3142,
+      "sha256": "2a46e3789c18de9716547620be5b65086908f0ec9fb0a737beed015d593e9348",
+      "git_blob_sha": "d9e4c73ec20336af54a8b88785ce9fa40b949fec"
+    }
+  ]
+}
