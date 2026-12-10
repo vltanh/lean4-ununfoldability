@@ -16,9 +16,7 @@ public import Ununfoldability.Vertex.Minima.TriangulationData.Order9Degree8
 
 @[expose] public section
 
-/-! Exhaustive normalized triangulations of orders four through nine.
-This theorem still exposes the ordinary normalized-triangulation properties;
-it does not assume membership in the table. Uncompiled draft. -/
+/-! Exhaustive normalized triangulations of orders four through nine. -/
 
 namespace Ununfoldability.Vertex.Minima.TriangulationData
 

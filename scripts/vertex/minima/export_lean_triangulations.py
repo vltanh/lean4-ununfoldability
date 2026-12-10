@@ -1,20 +1,20 @@
 #!/usr/bin/env python3
-"""Export explicit normalized-star witnesses as uncompiled Lean source.
-
-No compiler, elaborator, Lake command, or external proof oracle is invoked.
-The source contains the executable search checks and the proof transporting
-their result to every normalized target through TriangulationSearch.
-"""
+"""Export normalized-star witnesses and their kernel replay as Lean source."""
 
 import gzip
 import json
 from collections import defaultdict
 from pathlib import Path
 
+from normalized_triangulations import SearchNode, normalized_search
+
 
 ROOT = Path(__file__).resolve().parents[3]
 SOURCE = ROOT / "data/vertex/minima/minima_normalized_triangulations.json.gz"
 DEST = ROOT / "Ununfoldability/Vertex/Minima/TriangulationData"
+MODULE_ROOT = "Ununfoldability.Vertex.Minima.TriangulationData"
+# Limit kernel reduction to subtrees small enough to replay independently.
+KERNEL_BATCH_SIZE = 12
 
 
 def ls(items):
@@ -25,15 +25,52 @@ def complex_source(faces):
     return "{" + ", ".join("{" + ", ".join(map(str, t)) + "}" for t in faces) + "}"
 
 
+def replay_shape(n, d, node, name, state):
+    """Emit a search step and list the children requiring separate proofs."""
+    if node.size <= KERNEL_BATCH_SIZE or node.boundary_edge is None:
+        return ["  decide +kernel"], []
+    u, v = node.boundary_edge
+    tactics = [f"  refine check_succ_of_children (edge := ({u}, {v})) (by decide +kernel) ?_",
+               "  intro w", "  fin_cases w"]
+    children = []
+    for w in range(n):
+        triangle = f"{{{w}, {u}, {v}}}"
+        if w in node.children:
+            child = f"{name}_{w}"
+            children.append((node.children[w], child, triangle))
+            tactics.append(f"  · exact fun _ => {child}_checked")
+        else:
+            tactics.append(
+                "  · exact fun h => ((by decide +kernel :\n"
+                f"      ¬ admissible {n} {d} (fan {d}) ({state}) {triangle}) h).elim"
+            )
+    return tactics, children
+
+
+def replay_theorem(n, d, name, fuel, state, tactics):
+    return (f"theorem {name}_checked :\n"
+            f"    check {n} {d} (fan {d}) (accept targets witnesses {n})\n"
+            f"      {fuel} ({state}) = true := by\n" + "\n".join(tactics) + "\n\n")
+
+
+def subtree_source(n, d, node, name, fuel, parent, triangle):
+    tactics, children = replay_shape(n, d, node, name, name)
+    source = f"def {name} : TriangulationSearch.Complex := insert {triangle} ({parent})\n\n"
+    for child, child_name, child_triangle in children:
+        source += subtree_source(n, d, child, child_name, fuel - 1, name, child_triangle)
+    return source + replay_theorem(n, d, name, fuel, name, tactics)
+
+
+def order_module(name, imports, body):
+    header = "module\n\n" + "".join(f"public import {MODULE_ROOT}.{imp}\n" for imp in imports)
+    header += ("\n@[expose] public section\n\nset_option maxRecDepth 1000000\n"
+               "set_option maxHeartbeats 0\n\n"
+               f"namespace {MODULE_ROOT}.{name}\n\nopen TriangulationSearch\n\n")
+    return header + body + f"end {MODULE_ROOT}.{name}\n"
+
+
 def main():
     data = json.loads(gzip.decompress(SOURCE.read_bytes()))
-    data["description"] = (
-        "Literal normalized maximum-degree-star completions and explicit vertex "
-        "permutations. Boundary-extension completeness is supplied by the "
-        "uncompiled TriangulationSearch and TriangulationData Lean sources; "
-        "the separate original-map normalization bridge is not asserted by this data."
-    )
-    SOURCE.write_bytes(gzip.compress(json.dumps(data, separators=(",", ":")).encode(), mtime=0))
     DEST.mkdir(parents=True, exist_ok=True)
     targets = {row["id"]: i for i, row in enumerate(data["targets"])}
     header = "module\n\npublic import Ununfoldability.Vertex.Minima.TriangulationCertificate\n\n@[expose] public section\n\nnamespace Ununfoldability.Vertex.Minima.TriangulationData\n\nopen TriangulationSearch\n\n"
@@ -50,16 +87,31 @@ def main():
     for (n, d), rows in sorted(groups.items()):
         name = f"Order{n}Degree{d}"
         parts.append((n, d, name))
-        header = f"module\n\npublic import Ununfoldability.Vertex.Minima.TriangulationData.Targets\n\n@[expose] public section\n\n/-! Literal witnesses; the kernel check below is draft proof text only. -/\n\nset_option maxRecDepth 1000000\nset_option maxHeartbeats 0\n\nnamespace Ununfoldability.Vertex.Minima.TriangulationData.{name}\n\nopen TriangulationSearch\n\n"
         witnesses = []
         for w in rows:
             witnesses.append(f"  ⟨{n}, {d}, {complex_source(w['faces'])}, {targets[w['target']]}, {ls(w['permutation'])}⟩")
         body = "def witnesses : List LeafWitness := [\n" + ",\n".join(witnesses) + "\n]\n\n"
         body += "theorem witnesses_valid : ∀ w ∈ witnesses, ValidWitness targets w := by\n  decide +kernel\n\n"
-        body += f"theorem search_checked :\n    check {n} {d} (fan {d}) (accept targets witnesses {n})\n      (2 * {n} - 4) (fan {d}) = true := by\n  decide +kernel\n\n"
-        (DEST / (name + ".lean")).write_text(header + body + f"end Ununfoldability.Vertex.Minima.TriangulationData.{name}\n")
+        root = SearchNode()
+        normalized_search(n, d, root)
+        state, fuel = f"fan {d}", 2 * n - 4
+        tactics, children = replay_shape(n, d, root, "search", state)
+        imports = ["Targets"]
+        if children:
+            directory = DEST / name
+            directory.mkdir(exist_ok=True)
+            witness_module = f"{name}.Witnesses"
+            (directory / "Witnesses.lean").write_text(order_module(name, imports, body))
+            imports, body = [witness_module], ""
+            for child, child_name, triangle in children:
+                branch = f"Branch{child_name.rsplit('_', 1)[1]}"
+                imports.append(f"{name}.{branch}")
+                branch_body = subtree_source(n, d, child, child_name, fuel - 1, state, triangle)
+                (directory / f"{branch}.lean").write_text(order_module(name, [witness_module], branch_body))
+        body += replay_theorem(n, d, "search", fuel, state, tactics)
+        (DEST / f"{name}.lean").write_text(order_module(name, imports, body))
     out = "module\n\n" + "".join(f"public import Ununfoldability.Vertex.Minima.TriangulationData.{name}\n" for _, _, name in parts)
-    out += "\n@[expose] public section\n\n/-! Exhaustive normalized triangulations of orders four through nine.\nThis theorem still exposes the ordinary normalized-triangulation properties;\nit does not assume membership in the table. Uncompiled draft. -/\n\nnamespace Ununfoldability.Vertex.Minima.TriangulationData\n\nopen TriangulationSearch\n\n"
+    out += "\n@[expose] public section\n\n/-! Exhaustive normalized triangulations of orders four through nine. -/\n\nnamespace Ununfoldability.Vertex.Minima.TriangulationData\n\nopen TriangulationSearch\n\n"
     out += "def witnesses : List LeafWitness :=\n  " + " ++\n  ".join(name + ".witnesses" for _, _, name in parts) + "\n\n"
     out += "theorem normalized_census {n d : Nat} {T : Complex}\n    (hn : 4 ≤ n) (hn' : n ≤ 9) (hd : d < n)\n    (hmax : 6 * n - 12 ≤ n * d)\n    (hseed : fan d ⊆ T) (hvalid : PartialValid n d (fan d) T)\n    (hclosed : ∀ e ∈ allEdges n, edgeCount T e = 0 ∨ edgeCount T e = 2)\n    (hdual : DualConnected n T) (hsize : T.card = 2 * n - 4)\n    (hlinks : CyclicLinks n T) :\n    ∃ w ∈ witnesses, w.vertices = n ∧ w.source = T ∧ ValidWitness targets w := by\n"
     out += "  have hcases :\n      " + " ∨\n      ".join(f"(n = {n} ∧ d = {d})" for n, d, _ in parts) + " := by\n    interval_cases n <;> norm_num at hmax <;> omega\n"

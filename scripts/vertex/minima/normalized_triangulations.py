@@ -10,6 +10,7 @@ triangle.  No diagonal-flip connectivity theorem is used by this search.
 
 from argparse import ArgumentParser
 from collections import defaultdict
+from dataclasses import dataclass, field
 from itertools import combinations
 import gzip
 import json
@@ -20,7 +21,14 @@ ROOT = Path(__file__).resolve().parents[3]
 DATA = ROOT / "data/vertex/minima/minima_normalized_triangulations.json.gz"
 
 
-def normalized_search(n, d):
+@dataclass
+class SearchNode:
+    boundary_edge: tuple[int, int] | None = None
+    children: dict[int, "SearchNode"] = field(default_factory=dict)
+    size: int = 1
+
+
+def normalized_search(n, d, root=None):
     edge_count, degree, faces = {}, [0] * n, []
     nodes, completions = 0, []
 
@@ -64,7 +72,7 @@ def normalized_search(n, d):
                 return False
         return True
 
-    def visit():
+    def visit(node):
         nonlocal nodes
         nodes += 1
         boundary = [e for e, count in edge_count.items() if count == 1]
@@ -75,6 +83,8 @@ def normalized_search(n, d):
         if len(faces) >= 2 * n - 4:
             return
         u, v = min(boundary)
+        if node is not None:
+            node.boundary_edge = u, v
         for w in range(1, n):
             if w in (u, v):
                 continue
@@ -93,11 +103,15 @@ def normalized_search(n, d):
                 continue
             faces.append(triangle)
             add(triangle, 1)
-            visit()
+            child = SearchNode() if node is not None else None
+            visit(child)
+            if node is not None:
+                node.children[w] = child
+                node.size += child.size
             add(triangle, -1)
             faces.pop()
 
-    visit()
+    visit(root)
     assert len(completions) == len(set(completions))
     return nodes, completions
 

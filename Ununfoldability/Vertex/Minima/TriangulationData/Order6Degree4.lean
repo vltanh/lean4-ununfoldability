@@ -4,8 +4,6 @@ public import Ununfoldability.Vertex.Minima.TriangulationData.Targets
 
 @[expose] public section
 
-/-! Literal witnesses; the kernel check below is draft proof text only. -/
-
 set_option maxRecDepth 1000000
 set_option maxHeartbeats 0
 
@@ -22,7 +20,7 @@ theorem witnesses_valid : ∀ w ∈ witnesses, ValidWitness targets w := by
 
 theorem search_checked :
     check 6 4 (fan 4) (accept targets witnesses 6)
-      (2 * 6 - 4) (fan 4) = true := by
+      8 (fan 4) = true := by
   decide +kernel
 
 end Ununfoldability.Vertex.Minima.TriangulationData.Order6Degree4

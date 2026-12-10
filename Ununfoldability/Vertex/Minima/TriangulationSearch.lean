@@ -17,10 +17,8 @@ triangle.  A connected closed target containing the current partial complex
 always supplies one of these extensions.  The number of missing target
 triangles is the decreasing induction parameter.
 
-The theorem is independent of diagonal flips, a graph-isomorphism program,
-or an assumed census-coverage assertion.  Normalizing a vertex star and
-triangulating the original polygonal cell structure are separate operations.
-All proof text in this file is an uncompiled draft.
+The census starts at the star of a maximum-degree vertex in the
+triangulation of the original polygonal cell structure.
 -/
 
 namespace Ununfoldability.Vertex.Minima.TriangulationSearch
@@ -187,13 +185,37 @@ theorem next_triangle {n : Nat} {P T : Complex} {e : Edge}
   intro htp
   exact htP (Finset.mem_filter.mpr ⟨htp, hu, hv⟩)
 
-def admissible (n d : Nat) (seed P : Complex) (e : Edge) (t : Triangle) : Prop :=
-  t ∉ P ∧ e.1 ∈ t ∧ e.2 ∈ t ∧ PartialValid n d seed (insert t P)
+/-- Only edges and vertices of the inserted triangle can change their counts. -/
+def admissible (n d : Nat) (seed P : Complex) (t : Triangle) : Prop :=
+  t.card = 3 ∧ t ∉ P ∧
+    (∀ u ∈ t, ∀ v ∈ t, u < v → edgeCount (insert t P) (u, v) ≤ 2) ∧
+    (∀ v ∈ t, (neighbors n (insert t P) v).card ≤ d) ∧ (0 ∈ t → t ∈ seed)
 
-instance (n d : Nat) (seed P : Complex) (e : Edge) (t : Triangle) :
-    Decidable (admissible n d seed P e t) := by
+instance (n d : Nat) (seed P : Complex) (t : Triangle) :
+    Decidable (admissible n d seed P t) := by
   unfold admissible
   infer_instance
+
+/-- An extension across a fixed edge is determined by its third vertex. -/
+private theorem triangle_third_vertex {n : Nat} {e : Edge} {t : Triangle}
+    (he : e ∈ allEdges n) (ht : t ∈ triangles n) (hu : e.1 ∈ t) (hv : e.2 ∈ t) :
+    ∃ w ∈ List.range n, t = insert w {e.1, e.2} := by
+  have huv := (mem_allEdges.mp he).1.ne
+  obtain ⟨hbound, hcard⟩ := Finset.mem_powersetCard.mp ht
+  have hpair : ({e.1, e.2} : Triangle) ⊆ t :=
+    Finset.insert_subset hu (Finset.singleton_subset_iff.mpr hv)
+  have hpairCard : ({e.1, e.2} : Triangle).card = 2 := by simp [huv]
+  have hproper : ({e.1, e.2} : Triangle) ⊂ t := by
+    apply Finset.ssubset_iff_subset_ne.mpr
+    refine ⟨hpair, ?_⟩
+    intro heq
+    rw [heq, hcard] at hpairCard
+    contradiction
+  obtain ⟨w, hwt, hw⟩ := Finset.exists_of_ssubset hproper
+  refine ⟨w, List.mem_range.mpr (Finset.mem_range.mp (hbound hwt)), ?_⟩
+  symm
+  apply Finset.eq_of_subset_of_card_le (Finset.insert_subset hwt hpair)
+  rw [Finset.card_insert_of_notMem hw, hpairCard, hcard]
 
 /-- `accept` is a finite leaf-table lookup.  Failed pruning branches are
 irrelevant; all branches that can still contain a target must be checked. -/
@@ -207,10 +229,12 @@ def check (n d : Nat) (seed : Complex) (accept : Complex → Bool) :
       match firstOpen P (allEdges n) with
       | none => accept P
       | some e => if 2 * n - 4 ≤ P.card then true else
-          (triangles n).toList.all fun t =>
-          if admissible n d seed P e t then
-            check n d seed accept fuel (insert t P)
-          else true
+          (List.range n).all fun w =>
+            let t : Triangle := insert w {e.1, e.2}
+            if admissible n d seed P t then
+              check n d seed accept fuel (insert t P)
+            else true
+termination_by structural fuel _ => fuel
 
 theorem check_at_closed (n d : Nat) (seed : Complex) (accept : Complex → Bool)
     (fuel : Nat) {T : Complex}
@@ -218,6 +242,26 @@ theorem check_at_closed (n d : Nat) (seed : Complex) (accept : Complex → Bool)
     check n d seed accept fuel T = accept T := by
   have hnone := firstOpen_none_of_closed hclosed
   cases fuel <;> simp [check, hnone]
+
+/-- Replay child searches independently, with the opening edge computed from the parent. -/
+theorem check_succ_of_children {n d fuel : Nat} {seed P : Complex} {accept : Complex → Bool}
+    {edge : Edge} (hopen : firstOpen P (allEdges n) = some edge)
+    (hchild : ∀ w : Fin n,
+      let triangle : Triangle := insert w.val {edge.1, edge.2}
+      admissible n d seed P triangle → check n d seed accept fuel (insert triangle P) = true) :
+    check n d seed accept (fuel + 1) P = true := by
+  simp only [check, hopen]
+  split
+  · rfl
+  · apply List.all_eq_true.mpr
+    intro w hw
+    let triangle : Triangle := insert w {edge.1, edge.2}
+    change (if admissible n d seed P triangle then
+      check n d seed accept fuel (insert triangle P) else true) = true
+    by_cases hadmissible : admissible n d seed P triangle
+    · rw [ite_eq_left hadmissible]
+      exact hchild ⟨w, List.mem_range.mp hw⟩ hadmissible
+    · rw [ite_eq_right hadmissible]
 
 /-- Completeness of the boundary-extension search.  The hypotheses are
 ordinary target-complex properties, not assumed membership in the census. -/
@@ -251,16 +295,22 @@ theorem check_complete {n d fuel : Nat} {seed P T : Complex}
       obtain ⟨hemem, hcount⟩ := firstOpen_some he
       obtain ⟨t, htT, htP, htu, htv⟩ := next_triangle hclosed hPT hemem hcount
       have hnew : insert t P ⊆ T := Finset.insert_subset htT hPT
-      have hadm : admissible n d seed P e t :=
-        ⟨htP, htu, htv, hvalid.mono hnew⟩
+      have hadm : admissible n d seed P t := by
+        obtain ⟨hlabels, hcard⟩ := Finset.mem_powersetCard.mp (hvalid.1 htT)
+        have hvalid' := hvalid.mono hnew
+        refine ⟨hcard, htP, ?_, ?_, hvalid.2.2.2 t htT⟩
+        · intro u hu v hv huv
+          exact hvalid'.2.1 (u, v) (mem_allEdges.mpr ⟨huv, Finset.mem_range.mp (hlabels hv)⟩)
+        · intro v hv
+          exact hvalid'.2.2.1 v (hlabels hv)
       have hchild : check n d seed accept fuel (insert t P) = true := by
-        have hall : (triangles n).toList.all (fun t =>
-            if admissible n d seed P e t then
+        have hall : (List.range n).all (fun w =>
+            let t : Triangle := insert w {e.1, e.2}
+            if admissible n d seed P t then
               check n d seed accept fuel (insert t P) else true) = true := by
           simpa only [check, he, hlimit, ↓reduceIte] using hcheck
-        have htlist : t ∈ (triangles n).toList := Finset.mem_toList.mpr (hvalid.1 htT)
-        have hh := List.all_eq_true.mp hall t htlist
-        simpa only [hadm, ↓reduceIte] using hh
+        obtain ⟨w, hw, rfl⟩ := triangle_third_vertex hemem (hvalid.1 htT) htu htv
+        simpa only [hadm, ↓reduceIte] using List.all_eq_true.mp hall w hw
       apply ih hnew (Finset.insert_nonempty t P) ?_ hchild
       rw [Finset.card_insert_of_notMem htP]
       omega

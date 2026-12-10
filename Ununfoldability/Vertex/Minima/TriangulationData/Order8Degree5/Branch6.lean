@@ -1,0 +1,159 @@
+module
+
+public import Ununfoldability.Vertex.Minima.TriangulationData.Order8Degree5.Witnesses
+
+@[expose] public section
+
+set_option maxRecDepth 1000000
+set_option maxHeartbeats 0
+
+namespace Ununfoldability.Vertex.Minima.TriangulationData.Order8Degree5
+
+open TriangulationSearch
+
+def search_6 : TriangulationSearch.Complex := insert {6, 1, 2} (fan 5)
+
+def search_6_3 : TriangulationSearch.Complex := insert {3, 1, 5} (search_6)
+
+theorem search_6_3_checked :
+    check 8 5 (fan 5) (accept targets witnesses 8)
+      10 (search_6_3) = true := by
+  decide +kernel
+
+def search_6_4 : TriangulationSearch.Complex := insert {4, 1, 5} (search_6)
+
+theorem search_6_4_checked :
+    check 8 5 (fan 5) (accept targets witnesses 8)
+      10 (search_6_4) = true := by
+  decide +kernel
+
+def search_6_6 : TriangulationSearch.Complex := insert {6, 1, 5} (search_6)
+
+def search_6_6_4 : TriangulationSearch.Complex := insert {4, 2, 3} (search_6_6)
+
+theorem search_6_6_4_checked :
+    check 8 5 (fan 5) (accept targets witnesses 8)
+      9 (search_6_6_4) = true := by
+  decide +kernel
+
+def search_6_6_6 : TriangulationSearch.Complex := insert {6, 2, 3} (search_6_6)
+
+theorem search_6_6_6_checked :
+    check 8 5 (fan 5) (accept targets witnesses 8)
+      9 (search_6_6_6) = true := by
+  decide +kernel
+
+def search_6_6_7 : TriangulationSearch.Complex := insert {7, 2, 3} (search_6_6)
+
+theorem search_6_6_7_checked :
+    check 8 5 (fan 5) (accept targets witnesses 8)
+      9 (search_6_6_7) = true := by
+  decide +kernel
+
+theorem search_6_6_checked :
+    check 8 5 (fan 5) (accept targets witnesses 8)
+      10 (search_6_6) = true := by
+  refine check_succ_of_children (edge := (2, 3)) (by decide +kernel) ?_
+  intro w
+  fin_cases w
+  · exact fun h => ((by decide +kernel :
+      ¬ admissible 8 5 (fan 5) (search_6_6) {0, 2, 3}) h).elim
+  · exact fun h => ((by decide +kernel :
+      ¬ admissible 8 5 (fan 5) (search_6_6) {1, 2, 3}) h).elim
+  · exact fun h => ((by decide +kernel :
+      ¬ admissible 8 5 (fan 5) (search_6_6) {2, 2, 3}) h).elim
+  · exact fun h => ((by decide +kernel :
+      ¬ admissible 8 5 (fan 5) (search_6_6) {3, 2, 3}) h).elim
+  · exact fun _ => search_6_6_4_checked
+  · exact fun h => ((by decide +kernel :
+      ¬ admissible 8 5 (fan 5) (search_6_6) {5, 2, 3}) h).elim
+  · exact fun _ => search_6_6_6_checked
+  · exact fun _ => search_6_6_7_checked
+
+def search_6_7 : TriangulationSearch.Complex := insert {7, 1, 5} (search_6)
+
+def search_6_7_7 : TriangulationSearch.Complex := insert {7, 1, 6} (search_6_7)
+
+def search_6_7_7_4 : TriangulationSearch.Complex := insert {4, 2, 3} (search_6_7_7)
+
+theorem search_6_7_7_4_checked :
+    check 8 5 (fan 5) (accept targets witnesses 8)
+      8 (search_6_7_7_4) = true := by
+  decide +kernel
+
+def search_6_7_7_6 : TriangulationSearch.Complex := insert {6, 2, 3} (search_6_7_7)
+
+theorem search_6_7_7_6_checked :
+    check 8 5 (fan 5) (accept targets witnesses 8)
+      8 (search_6_7_7_6) = true := by
+  decide +kernel
+
+def search_6_7_7_7 : TriangulationSearch.Complex := insert {7, 2, 3} (search_6_7_7)
+
+theorem search_6_7_7_7_checked :
+    check 8 5 (fan 5) (accept targets witnesses 8)
+      8 (search_6_7_7_7) = true := by
+  decide +kernel
+
+theorem search_6_7_7_checked :
+    check 8 5 (fan 5) (accept targets witnesses 8)
+      9 (search_6_7_7) = true := by
+  refine check_succ_of_children (edge := (2, 3)) (by decide +kernel) ?_
+  intro w
+  fin_cases w
+  · exact fun h => ((by decide +kernel :
+      ¬ admissible 8 5 (fan 5) (search_6_7_7) {0, 2, 3}) h).elim
+  · exact fun h => ((by decide +kernel :
+      ¬ admissible 8 5 (fan 5) (search_6_7_7) {1, 2, 3}) h).elim
+  · exact fun h => ((by decide +kernel :
+      ¬ admissible 8 5 (fan 5) (search_6_7_7) {2, 2, 3}) h).elim
+  · exact fun h => ((by decide +kernel :
+      ¬ admissible 8 5 (fan 5) (search_6_7_7) {3, 2, 3}) h).elim
+  · exact fun _ => search_6_7_7_4_checked
+  · exact fun h => ((by decide +kernel :
+      ¬ admissible 8 5 (fan 5) (search_6_7_7) {5, 2, 3}) h).elim
+  · exact fun _ => search_6_7_7_6_checked
+  · exact fun _ => search_6_7_7_7_checked
+
+theorem search_6_7_checked :
+    check 8 5 (fan 5) (accept targets witnesses 8)
+      10 (search_6_7) = true := by
+  refine check_succ_of_children (edge := (1, 6)) (by decide +kernel) ?_
+  intro w
+  fin_cases w
+  · exact fun h => ((by decide +kernel :
+      ¬ admissible 8 5 (fan 5) (search_6_7) {0, 1, 6}) h).elim
+  · exact fun h => ((by decide +kernel :
+      ¬ admissible 8 5 (fan 5) (search_6_7) {1, 1, 6}) h).elim
+  · exact fun h => ((by decide +kernel :
+      ¬ admissible 8 5 (fan 5) (search_6_7) {2, 1, 6}) h).elim
+  · exact fun h => ((by decide +kernel :
+      ¬ admissible 8 5 (fan 5) (search_6_7) {3, 1, 6}) h).elim
+  · exact fun h => ((by decide +kernel :
+      ¬ admissible 8 5 (fan 5) (search_6_7) {4, 1, 6}) h).elim
+  · exact fun h => ((by decide +kernel :
+      ¬ admissible 8 5 (fan 5) (search_6_7) {5, 1, 6}) h).elim
+  · exact fun h => ((by decide +kernel :
+      ¬ admissible 8 5 (fan 5) (search_6_7) {6, 1, 6}) h).elim
+  · exact fun _ => search_6_7_7_checked
+
+theorem search_6_checked :
+    check 8 5 (fan 5) (accept targets witnesses 8)
+      11 (search_6) = true := by
+  refine check_succ_of_children (edge := (1, 5)) (by decide +kernel) ?_
+  intro w
+  fin_cases w
+  · exact fun h => ((by decide +kernel :
+      ¬ admissible 8 5 (fan 5) (search_6) {0, 1, 5}) h).elim
+  · exact fun h => ((by decide +kernel :
+      ¬ admissible 8 5 (fan 5) (search_6) {1, 1, 5}) h).elim
+  · exact fun h => ((by decide +kernel :
+      ¬ admissible 8 5 (fan 5) (search_6) {2, 1, 5}) h).elim
+  · exact fun _ => search_6_3_checked
+  · exact fun _ => search_6_4_checked
+  · exact fun h => ((by decide +kernel :
+      ¬ admissible 8 5 (fan 5) (search_6) {5, 1, 5}) h).elim
+  · exact fun _ => search_6_6_checked
+  · exact fun _ => search_6_7_checked
+
+end Ununfoldability.Vertex.Minima.TriangulationData.Order8Degree5
