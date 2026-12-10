@@ -200,3 +200,55 @@ the opposite root quadrilateral, hence also its corner wedge.
 The full 36-tree paired-star family, the full 130-tree family, and universal
 CF004 edge unfoldability remain unresolved. No universal census closure
 follows from this counterexample.
+
+## 7. A longer joining edge does not justify a fixed fan cut
+
+A different possible rule selects the longer of the two mixed boundary
+edges AU and BV. Universal coverage by that edge's nine paired-star trees
+is **unproved**. The tempting further restriction to a fixed P-fan cut is
+already false, as the following short exact example shows.
+
+Take
+
+    U=(0,0,0), P=(20,0,0), B=(30,1,0),
+    A=(10,0,1), V=(28,1,0), Q=(38,1,1).
+
+Now `P=U+10B-10V`, `Q=V+A-U`, and the signed core determinant is 2.
+The strict parameters are `(a,b,c,d,e,f)=(1,10,10,1,1,1)`, giving
+`ad-cf=-9`. Hence this is another eligible embedded nonconvex CF004
+realization. Yet `|AU|^2=101>4=|BV|^2`.
+
+Join the stars along AU and cut PA in the P-star, retaining PU and PB.
+In the resulting fixed four-face development, take
+
+    U=(0,0), A=(10,1), P=(20,0), B_R=(30,-1).
+
+The remaining developed vertices needed here are
+
+    A_G=((1020+sqrt(201))/101, (100+10sqrt(201))/101),
+    V_S=((2800-sqrt(885))/101, (280+10sqrt(885))/101),
+    Q_S=A+V_S.
+
+For the G formula, `|B-P|^2=101`,
+`(B-P) dot (A-P)=-100`, and the cross-product magnitude is `sqrt(201)`.
+For the S formula, `|A-U|^2=101`,
+`(A-U) dot (V-U)=280`, and the cross-product magnitude is `sqrt(885)`.
+The selected signs place adjacent faces on opposite sides of their hinges.
+
+The point `Z=(12,2)` is strictly inside both
+`S=[U,A,Q_S,V_S]` and `G=[P,B_R,A_G]`. Using
+
+    14177/1000 < sqrt(201) < 14178/1000,
+    29748/1000 < sqrt(885) < 29749/1000,
+
+the directed-edge determinant lower bounds, in the listed vertex orders,
+are respectively
+
+    S: (8000,15992,21745,13753)/1000,
+    G: (12000,1805,370)/1000.
+
+All are positive and are verified by the same exact replay. Thus all
+three AU paired-star trees with the P cut fixed at PA overlap, regardless
+of the Q cut. In particular the proposed two-tree refinement is false.
+This does not disprove the full nine-tree longer-edge rule, nor does it
+give an ununfoldability witness.

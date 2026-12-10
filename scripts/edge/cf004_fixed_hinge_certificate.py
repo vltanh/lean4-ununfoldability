@@ -175,9 +175,34 @@ def supported_successful_net():
     return result
 
 
+def longer_edge_does_not_fix_a_fan():
+    """Exact second fixture: AU is longer, but the fixed P cut PA fails."""
+    U3, P3, B3 = (0, 0, 0), (20, 0, 0), (30, 1, 0)
+    A3, V3, Q3 = (10, 0, 1), (28, 1, 0), (38, 1, 1)
+    assert P3 == sub(add(U3, mul(10, B3)), mul(10, V3))
+    assert Q3 == sub(add(V3, A3), U3)
+    assert dot(sub(B3, A3), cross(sub(U3, A3), sub(V3, A3))) == 2
+    assert dot(sub(A3, U3), sub(A3, U3)) == 101
+    assert dot(sub(B3, V3), sub(B3, V3)) == 4
+    s, t = root(201, 3), root(885, 3)
+    U, A, P, B = (I(0), I(0)), (I(10), I(1)), (I(20), I(0)), (I(30), I(-1))
+    ag = ((1020 + s) / 101, (100 + 10 * s) / 101)
+    vs = ((2800 - t) / 101, (280 + 10 * t) / 101)
+    qs = add(A, vs)
+    z = (I(12), I(2))
+    result = {}
+    for name, poly in [('z in S', [U, A, qs, vs]), ('z in G', [P, B, ag])]:
+        vals = determinants(poly, z)
+        assert all(x.lo > 0 for x in vals)
+        result[name] = [x.lo.numerator * 1000 // x.lo.denominator for x in vals]
+    return result
+
+
 if __name__ == '__main__':
     print('six times signed core volume:', check_realization())
     print('strict determinant integer lower bounds:', fixed_hinge_obstruction())
     print('supported AU net; determinant lower bounds / 10^9:',
           supported_successful_net())
+    print('longer-AU fixed-fan failure; determinant lower bounds / 1000:',
+          longer_edge_does_not_fix_a_fan())
     print('PASS: all nine UV paired-star trees overlap; a different AU tree unfolds.')

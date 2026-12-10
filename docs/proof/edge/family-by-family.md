@@ -317,6 +317,13 @@ A different original-edge net, joined along AU, is proved nonoverlapping
 for that same fixture. The accompanying exact standard-library replay is
 `scripts/edge/cf004_fixed_hinge_certificate.py`.
 
+Section 7 of that note supplies a second, smaller-coordinate exact test:
+even `|AU|>|BV|` does not permit fixing the P-fan cut at PA. The rational
+point `(12,2)` witnesses overlap for all three Q-cut choices, with seven
+positive determinant bounds. A universal rule selecting the longer of
+AU and BV and allowing all nine fan choices remains unproved; the proposed
+two-choice restriction is false.
+
 Consequently neither a fixed UV joining edge nor the stronger proposed
 infinite-wedge avoidance lemma can complete the proof. The full 36-tree
 paired-star family remains a possible sufficient family; its universal
