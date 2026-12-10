@@ -39,7 +39,11 @@ theorem surface_has_no_vertex_unfolding : ¬ HasVertexUnfolding surface := by
     have hp := U.corner_agreement c d hcd
     have hp' : U.place c.face (faceVertex c.face c.vertex) =
         U.place d.face (faceVertex d.face d.vertex) := by
-      simpa only [surface, surfacePolygon_vertex] using hp
+      let f : Fin 7 := c.face
+      let g : Fin 7 := d.face
+      have hc := congrArg (U.place c.face) (surfacePolygon_vertex f c.vertex)
+      have hd := congrArg (U.place d.face) (surfacePolygon_vertex g d.vertex)
+      exact (hc.symm.trans hp).trans hd
     simpa only [hv] using hp'
 
 theorem exists_seven_face_ununfoldable_surface :

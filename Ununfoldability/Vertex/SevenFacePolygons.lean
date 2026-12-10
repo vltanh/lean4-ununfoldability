@@ -186,11 +186,15 @@ theorem mem_interior_unitKiteRegion_iff (p : Plane) :
   · intro hp
     let U : Set Plane := {q | q.1 + q.2 < 4 ∧ -q.1 + q.2 < 4 ∧
       (-q.1 - 5 * q.2 < 0 ∨ q.1 - 5 * q.2 < 0)}
-    have ho : IsOpen U := (isOpen_lt (by fun_prop) continuous_const).inter
-      ((isOpen_lt (by fun_prop) continuous_const).inter
-        ((isOpen_lt (by fun_prop) continuous_const).union (isOpen_lt (by fun_prop) continuous_const)))
-    exact interior_maximal (fun q hq => (mem_unitKiteRegion_iff q).mpr
-      ⟨hq.1.le, hq.2.1.le, hq.2.2.imp le_of_lt le_of_lt⟩) ho hp
+    have ho : IsOpen U :=
+      (isOpen_lt (f := fun q : Plane => q.1 + q.2) (by fun_prop) continuous_const).inter
+        ((isOpen_lt (f := fun q : Plane => -q.1 + q.2) (by fun_prop) continuous_const).inter
+          ((isOpen_lt (f := fun q : Plane => -q.1 - 5 * q.2) (by fun_prop) continuous_const).union
+            (isOpen_lt (f := fun q : Plane => q.1 - 5 * q.2) (by fun_prop) continuous_const)))
+    have hsub : U ⊆ unitKiteRegion := by
+      rintro q ⟨h0, h1, h2⟩
+      exact (mem_unitKiteRegion_iff q).mpr ⟨h0.le, h1.le, h2.imp le_of_lt le_of_lt⟩
+    exact interior_maximal hsub ho hp
 
 theorem mem_interior_pentagonRegion_iff (p : Plane) :
     p ∈ interior pentagonRegion ↔ -9 < p.2 ∧ p.1 + p.2 < 0 ∧ p.2 - p.1 < 4 ∧
@@ -246,7 +250,7 @@ theorem unitKiteRegion_hull_containment : unitKiteRegion ⊆
   have heq : ((p.2 + 1) / 5) • unitKitePoint 0 +
       ((4 - p.2 - p.1) / 10) • unitKitePoint 1 +
       ((4 - p.2 + p.1) / 10) • unitKitePoint 3 = p := by
-    apply Prod.ext <;> dsimp [unitKitePoint] <;> ring
+    apply Prod.ext <;> norm_num [unitKitePoint] <;> ring
   rwa [heq] at hm
 
 theorem pentagonRegion_hull_containment : pentagonRegion ⊆
@@ -267,7 +271,7 @@ theorem pentagonRegion_hull_containment : pentagonRegion ⊆
       (by linarith) (by linarith) (by linarith) (by ring)
     have heq : ((-p.1 - 11 * p.2 - 90) / 22) • pentagonPoint 0 +
         ((p.1 - 11 * p.2 - 86) / 22) • pentagonPoint 1 + (p.2 + 9) • pentagonPoint 3 = p := by
-      apply Prod.ext <;> dsimp [pentagonPoint] <;> ring
+      apply Prod.ext <;> norm_num [pentagonPoint] <;> ring
     rwa [heq] at hm
   · have h0 := hp 0
     have h1 := hp 1
@@ -282,7 +286,7 @@ theorem pentagonRegion_hull_containment : pentagonRegion ⊆
     have heq : ((4 * p.1 - p.2) / 45) • pentagonPoint 1 +
         ((90 + p.1 + 11 * p.2) / 90) • pentagonPoint 2 +
         (-(p.1 + p.2) / 10) • pentagonPoint 3 = p := by
-      apply Prod.ext <;> dsimp [pentagonPoint] <;> ring
+      apply Prod.ext <;> norm_num [pentagonPoint] <;> ring
     rwa [heq] at hm
   · have h0 := hp 0
     have h1 := hp 1
@@ -297,7 +301,7 @@ theorem pentagonRegion_hull_containment : pentagonRegion ⊆
     have heq : ((-16 - 4 * p.1 - p.2) / 45) • pentagonPoint 0 +
         ((p.1 - p.2 + 4) / 10) • pentagonPoint 3 +
         ((86 - p.1 + 11 * p.2) / 90) • pentagonPoint 4 = p := by
-      apply Prod.ext <;> dsimp [pentagonPoint] <;> ring
+      apply Prod.ext <;> norm_num [pentagonPoint] <;> ring
     rwa [heq] at hm
 
 theorem unitBaseRegion_hull_containment : unitBaseRegion ⊆
@@ -312,7 +316,7 @@ theorem unitBaseRegion_hull_containment : unitBaseRegion ⊆
     (by linarith) (by linarith) (by linarith) (by ring)
   have heq : ((22 - p.1 - p.2) / 22) • unitBasePoint 0 +
       ((p.1 - p.2) / 22) • unitBasePoint 1 + (p.2 / 11) • unitBasePoint 2 = p := by
-    apply Prod.ext <;> dsimp [unitBasePoint] <;> ring
+    apply Prod.ext <;> norm_num [unitBasePoint] <;> ring
   rwa [heq] at hm
 
 def unitKiteEdgeTest (i : Fin 4) (p : Plane) : Prop := match i.val with
@@ -328,7 +332,7 @@ theorem unitKiteEdge_iff (i : Fin 4) (p : Plane) :
     · rintro ⟨a, b, ha, hb, hab, heq⟩
       have hx := congrArg Prod.fst heq
       have hy := congrArg Prod.snd heq
-      dsimp [unitKitePoint, kiteCycle] at hx hy
+      norm_num [unitKitePoint, kiteCycle, List.getD_eq_getElem?_getD] at hx hy
       exact ⟨by linarith, by linarith, by linarith⟩
     · rintro ⟨hline, hlo, hhi⟩
       let t : ℝ := (0 - p.1) / 5
@@ -337,12 +341,12 @@ theorem unitKiteEdge_iff (i : Fin 4) (p : Plane) :
         linarith
       · dsimp [t]
         linarith
-      · apply Prod.ext <;> dsimp [t, unitKitePoint, kiteCycle] <;> linarith
+      · apply Prod.ext <;> norm_num [t, unitKitePoint, kiteCycle, List.getD_eq_getElem?_getD] <;> linarith
   · constructor
     · rintro ⟨a, b, ha, hb, hab, heq⟩
       have hx := congrArg Prod.fst heq
       have hy := congrArg Prod.snd heq
-      dsimp [unitKitePoint, kiteCycle] at hx hy
+      norm_num [unitKitePoint, kiteCycle, List.getD_eq_getElem?_getD] at hx hy
       exact ⟨by linarith, by linarith, by linarith⟩
     · rintro ⟨hline, hlo, hhi⟩
       let t : ℝ := (p.1 - (-5)) / 5
@@ -351,12 +355,12 @@ theorem unitKiteEdge_iff (i : Fin 4) (p : Plane) :
         linarith
       · dsimp [t]
         linarith
-      · apply Prod.ext <;> dsimp [t, unitKitePoint, kiteCycle] <;> linarith
+      · apply Prod.ext <;> norm_num [t, unitKitePoint, kiteCycle, List.getD_eq_getElem?_getD] <;> linarith
   · constructor
     · rintro ⟨a, b, ha, hb, hab, heq⟩
       have hx := congrArg Prod.fst heq
       have hy := congrArg Prod.snd heq
-      dsimp [unitKitePoint, kiteCycle] at hx hy
+      norm_num [unitKitePoint, kiteCycle, List.getD_eq_getElem?_getD] at hx hy
       exact ⟨by linarith, by linarith, by linarith⟩
     · rintro ⟨hline, hlo, hhi⟩
       let t : ℝ := (p.1 - 0) / 5
@@ -365,12 +369,12 @@ theorem unitKiteEdge_iff (i : Fin 4) (p : Plane) :
         linarith
       · dsimp [t]
         linarith
-      · apply Prod.ext <;> dsimp [t, unitKitePoint, kiteCycle] <;> linarith
+      · apply Prod.ext <;> norm_num [t, unitKitePoint, kiteCycle, List.getD_eq_getElem?_getD] <;> linarith
   · constructor
     · rintro ⟨a, b, ha, hb, hab, heq⟩
       have hx := congrArg Prod.fst heq
       have hy := congrArg Prod.snd heq
-      dsimp [unitKitePoint, kiteCycle] at hx hy
+      norm_num [unitKitePoint, kiteCycle, List.getD_eq_getElem?_getD] at hx hy
       exact ⟨by linarith, by linarith, by linarith⟩
     · rintro ⟨hline, hlo, hhi⟩
       let t : ℝ := (5 - p.1) / 5
@@ -379,7 +383,7 @@ theorem unitKiteEdge_iff (i : Fin 4) (p : Plane) :
         linarith
       · dsimp [t]
         linarith
-      · apply Prod.ext <;> dsimp [t, unitKitePoint, kiteCycle] <;> linarith
+      · apply Prod.ext <;> norm_num [t, unitKitePoint, kiteCycle, List.getD_eq_getElem?_getD] <;> linarith
 
 theorem unitKite_simple_boundary : SimplePolygonBoundary kiteCycle unitKitePoint where
   length_ge_three := by decide
@@ -388,7 +392,7 @@ theorem unitKite_simple_boundary : SimplePolygonBoundary kiteCycle unitKitePoint
     intro u hu v hv heq
     have hu' : u < 4 := by simp [kiteCycle] at hu; omega
     have hv' : v < 4 := by simp [kiteCycle] at hv; omega
-    interval_cases u <;> interval_cases v <;> norm_num [unitKitePoint] at heq ⊢
+    interval_cases u <;> interval_cases v <;> first | rfl | norm_num [unitKitePoint] at heq
   edge_meet := by
     intro i hi j hj hij p hpi hpj
     have hi' : i < 4 := by simpa [kiteCycle] using hi
@@ -402,9 +406,9 @@ theorem unitKite_simple_boundary : SimplePolygonBoundary kiteCycle unitKitePoint
       rcases hpj' with ⟨hj0, hj1, hj2⟩
       first
       | left
-        apply Prod.ext <;> dsimp [unitKitePoint, kiteCycle] <;> linarith
+        apply Prod.ext <;> norm_num [unitKitePoint, kiteCycle, List.getD_eq_getElem?_getD] <;> linarith
       | right
-        apply Prod.ext <;> dsimp [unitKitePoint, kiteCycle] <;> linarith
+        apply Prod.ext <;> norm_num [unitKitePoint, kiteCycle, List.getD_eq_getElem?_getD] <;> linarith
 
 def pentagonEdgeTest (i : Fin 5) (p : Plane) : Prop := match i.val with
   | 0 => p.2 = -9 ∧ -13 ≤ p.1 ∧ p.1 ≤ 9
@@ -420,7 +424,7 @@ theorem pentagonEdge_iff (i : Fin 5) (p : Plane) :
     · rintro ⟨a, b, ha, hb, hab, heq⟩
       have hx := congrArg Prod.fst heq
       have hy := congrArg Prod.snd heq
-      dsimp [pentagonPoint, pentagonCycle] at hx hy
+      norm_num [pentagonPoint, pentagonCycle, List.getD_eq_getElem?_getD] at hx hy
       exact ⟨by linarith, by linarith, by linarith⟩
     · rintro ⟨hline, hlo, hhi⟩
       let t : ℝ := (p.1 - (-13)) / 22
@@ -429,12 +433,12 @@ theorem pentagonEdge_iff (i : Fin 5) (p : Plane) :
         linarith
       · dsimp [t]
         linarith
-      · apply Prod.ext <;> dsimp [t, pentagonPoint, pentagonCycle] <;> linarith
+      · apply Prod.ext <;> norm_num [t, pentagonPoint, pentagonCycle, List.getD_eq_getElem?_getD] <;> linarith
   · constructor
     · rintro ⟨a, b, ha, hb, hab, heq⟩
       have hx := congrArg Prod.fst heq
       have hy := congrArg Prod.snd heq
-      dsimp [pentagonPoint, pentagonCycle] at hx hy
+      norm_num [pentagonPoint, pentagonCycle, List.getD_eq_getElem?_getD] at hx hy
       exact ⟨by linarith, by linarith, by linarith⟩
     · rintro ⟨hline, hlo, hhi⟩
       let t : ℝ := (9 - p.1) / 9
@@ -443,12 +447,12 @@ theorem pentagonEdge_iff (i : Fin 5) (p : Plane) :
         linarith
       · dsimp [t]
         linarith
-      · apply Prod.ext <;> dsimp [t, pentagonPoint, pentagonCycle] <;> linarith
+      · apply Prod.ext <;> norm_num [t, pentagonPoint, pentagonCycle, List.getD_eq_getElem?_getD] <;> linarith
   · constructor
     · rintro ⟨a, b, ha, hb, hab, heq⟩
       have hx := congrArg Prod.fst heq
       have hy := congrArg Prod.snd heq
-      dsimp [pentagonPoint, pentagonCycle] at hx hy
+      norm_num [pentagonPoint, pentagonCycle, List.getD_eq_getElem?_getD] at hx hy
       exact ⟨by linarith, by linarith, by linarith⟩
     · rintro ⟨hline, hlo, hhi⟩
       let t : ℝ := (0 - p.1) / 2
@@ -457,12 +461,12 @@ theorem pentagonEdge_iff (i : Fin 5) (p : Plane) :
         linarith
       · dsimp [t]
         linarith
-      · apply Prod.ext <;> dsimp [t, pentagonPoint, pentagonCycle] <;> linarith
+      · apply Prod.ext <;> norm_num [t, pentagonPoint, pentagonCycle, List.getD_eq_getElem?_getD] <;> linarith
   · constructor
     · rintro ⟨a, b, ha, hb, hab, heq⟩
       have hx := congrArg Prod.fst heq
       have hy := congrArg Prod.snd heq
-      dsimp [pentagonPoint, pentagonCycle] at hx hy
+      norm_num [pentagonPoint, pentagonCycle, List.getD_eq_getElem?_getD] at hx hy
       exact ⟨by linarith, by linarith, by linarith⟩
     · rintro ⟨hline, hlo, hhi⟩
       let t : ℝ := ((-2) - p.1) / 2
@@ -471,12 +475,12 @@ theorem pentagonEdge_iff (i : Fin 5) (p : Plane) :
         linarith
       · dsimp [t]
         linarith
-      · apply Prod.ext <;> dsimp [t, pentagonPoint, pentagonCycle] <;> linarith
+      · apply Prod.ext <;> norm_num [t, pentagonPoint, pentagonCycle, List.getD_eq_getElem?_getD] <;> linarith
   · constructor
     · rintro ⟨a, b, ha, hb, hab, heq⟩
       have hx := congrArg Prod.fst heq
       have hy := congrArg Prod.snd heq
-      dsimp [pentagonPoint, pentagonCycle] at hx hy
+      norm_num [pentagonPoint, pentagonCycle, List.getD_eq_getElem?_getD] at hx hy
       exact ⟨by linarith, by linarith, by linarith⟩
     · rintro ⟨hline, hlo, hhi⟩
       let t : ℝ := ((-4) - p.1) / 9
@@ -485,7 +489,7 @@ theorem pentagonEdge_iff (i : Fin 5) (p : Plane) :
         linarith
       · dsimp [t]
         linarith
-      · apply Prod.ext <;> dsimp [t, pentagonPoint, pentagonCycle] <;> linarith
+      · apply Prod.ext <;> norm_num [t, pentagonPoint, pentagonCycle, List.getD_eq_getElem?_getD] <;> linarith
 
 theorem pentagon_simple_boundary : SimplePolygonBoundary pentagonCycle pentagonPoint where
   length_ge_three := by decide
@@ -494,7 +498,7 @@ theorem pentagon_simple_boundary : SimplePolygonBoundary pentagonCycle pentagonP
     intro u hu v hv heq
     have hu' : u < 5 := by simp [pentagonCycle] at hu; omega
     have hv' : v < 5 := by simp [pentagonCycle] at hv; omega
-    interval_cases u <;> interval_cases v <;> norm_num [pentagonPoint] at heq ⊢
+    interval_cases u <;> interval_cases v <;> first | rfl | norm_num [pentagonPoint] at heq
   edge_meet := by
     intro i hi j hj hij p hpi hpj
     have hi' : i < 5 := by simpa [pentagonCycle] using hi
@@ -508,9 +512,9 @@ theorem pentagon_simple_boundary : SimplePolygonBoundary pentagonCycle pentagonP
       rcases hpj' with ⟨hj0, hj1, hj2⟩
       first
       | left
-        apply Prod.ext <;> dsimp [pentagonPoint, pentagonCycle] <;> linarith
+        apply Prod.ext <;> norm_num [pentagonPoint, pentagonCycle, List.getD_eq_getElem?_getD] <;> linarith
       | right
-        apply Prod.ext <;> dsimp [pentagonPoint, pentagonCycle] <;> linarith
+        apply Prod.ext <;> norm_num [pentagonPoint, pentagonCycle, List.getD_eq_getElem?_getD] <;> linarith
 
 def unitBaseEdgeTest (i : Fin 3) (p : Plane) : Prop := match i.val with
   | 0 => p.2 = 0 ∧ 0 ≤ p.1 ∧ p.1 ≤ 22
@@ -524,7 +528,7 @@ theorem unitBaseEdge_iff (i : Fin 3) (p : Plane) :
     · rintro ⟨a, b, ha, hb, hab, heq⟩
       have hx := congrArg Prod.fst heq
       have hy := congrArg Prod.snd heq
-      dsimp [unitBasePoint, baseCycle] at hx hy
+      norm_num [unitBasePoint, baseCycle, List.getD_eq_getElem?_getD] at hx hy
       exact ⟨by linarith, by linarith, by linarith⟩
     · rintro ⟨hline, hlo, hhi⟩
       let t : ℝ := (p.1 - 0) / 22
@@ -533,12 +537,12 @@ theorem unitBaseEdge_iff (i : Fin 3) (p : Plane) :
         linarith
       · dsimp [t]
         linarith
-      · apply Prod.ext <;> dsimp [t, unitBasePoint, baseCycle] <;> linarith
+      · apply Prod.ext <;> norm_num [t, unitBasePoint, baseCycle, List.getD_eq_getElem?_getD] <;> linarith
   · constructor
     · rintro ⟨a, b, ha, hb, hab, heq⟩
       have hx := congrArg Prod.fst heq
       have hy := congrArg Prod.snd heq
-      dsimp [unitBasePoint, baseCycle] at hx hy
+      norm_num [unitBasePoint, baseCycle, List.getD_eq_getElem?_getD] at hx hy
       exact ⟨by linarith, by linarith, by linarith⟩
     · rintro ⟨hline, hlo, hhi⟩
       let t : ℝ := (22 - p.1) / 11
@@ -547,12 +551,12 @@ theorem unitBaseEdge_iff (i : Fin 3) (p : Plane) :
         linarith
       · dsimp [t]
         linarith
-      · apply Prod.ext <;> dsimp [t, unitBasePoint, baseCycle] <;> linarith
+      · apply Prod.ext <;> norm_num [t, unitBasePoint, baseCycle, List.getD_eq_getElem?_getD] <;> linarith
   · constructor
     · rintro ⟨a, b, ha, hb, hab, heq⟩
       have hx := congrArg Prod.fst heq
       have hy := congrArg Prod.snd heq
-      dsimp [unitBasePoint, baseCycle] at hx hy
+      norm_num [unitBasePoint, baseCycle, List.getD_eq_getElem?_getD] at hx hy
       exact ⟨by linarith, by linarith, by linarith⟩
     · rintro ⟨hline, hlo, hhi⟩
       let t : ℝ := (11 - p.1) / 11
@@ -561,7 +565,7 @@ theorem unitBaseEdge_iff (i : Fin 3) (p : Plane) :
         linarith
       · dsimp [t]
         linarith
-      · apply Prod.ext <;> dsimp [t, unitBasePoint, baseCycle] <;> linarith
+      · apply Prod.ext <;> norm_num [t, unitBasePoint, baseCycle, List.getD_eq_getElem?_getD] <;> linarith
 
 theorem unitBase_simple_boundary : SimplePolygonBoundary baseCycle unitBasePoint where
   length_ge_three := by decide
@@ -570,7 +574,7 @@ theorem unitBase_simple_boundary : SimplePolygonBoundary baseCycle unitBasePoint
     intro u hu v hv heq
     have hu' : u < 3 := by simp [baseCycle] at hu; omega
     have hv' : v < 3 := by simp [baseCycle] at hv; omega
-    interval_cases u <;> interval_cases v <;> norm_num [unitBasePoint] at heq ⊢
+    interval_cases u <;> interval_cases v <;> first | rfl | norm_num [unitBasePoint] at heq
   edge_meet := by
     intro i hi j hj hij p hpi hpj
     have hi' : i < 3 := by simpa [baseCycle] using hi
@@ -584,9 +588,9 @@ theorem unitBase_simple_boundary : SimplePolygonBoundary baseCycle unitBasePoint
       rcases hpj' with ⟨hj0, hj1, hj2⟩
       first
       | left
-        apply Prod.ext <;> dsimp [unitBasePoint, baseCycle] <;> linarith
+        apply Prod.ext <;> norm_num [unitBasePoint, baseCycle, List.getD_eq_getElem?_getD] <;> linarith
       | right
-        apply Prod.ext <;> dsimp [unitBasePoint, baseCycle] <;> linarith
+        apply Prod.ext <;> norm_num [unitBasePoint, baseCycle, List.getD_eq_getElem?_getD] <;> linarith
 
 
 theorem unitKiteRegion_frontier :
@@ -605,8 +609,8 @@ theorem unitKiteRegion_frontier :
     · refine ⟨0, by decide, (unitKiteEdge_iff 0 p).mpr ?_⟩
       refine ⟨by linarith, ?_, by linarith⟩
       rcases hout with h | h <;> linarith
-    have hs0 : p.1 + p.2 < 4 := by linarith
-    have hs1 : -p.1 + p.2 < 4 := by linarith
+    have hs0 : p.1 + p.2 < 4 := lt_of_le_of_ne h0 he0
+    have hs1 : -p.1 + p.2 < 4 := lt_of_le_of_ne h1 he1
     have hn0 : 0 ≤ -p.1 - 5 * p.2 :=
       le_of_not_gt fun h => hni ⟨hs0, hs1, Or.inl h⟩
     have hn1 : 0 ≤ p.1 - 5 * p.2 :=
@@ -649,9 +653,9 @@ theorem pentagonRegion_frontier :
     · refine ⟨4, by decide, (pentagonEdge_iff 4 p).mpr ?_⟩
       refine ⟨hel, by linarith, ?_⟩
       rcases hout with h | h <;> linarith
-    have hsb : -9 < p.2 := by linarith
-    have hsr : p.1 + p.2 < 0 := by linarith
-    have hsl : p.2 - p.1 < 4 := by linarith
+    have hsb : -9 < p.2 := lt_of_le_of_ne hb (Ne.symm heb)
+    have hsr : p.1 + p.2 < 0 := lt_of_le_of_ne hr her
+    have hsl : p.2 - p.1 < 4 := lt_of_le_of_ne hl hel
     have hn0 : 4 * p.1 ≤ p.2 :=
       le_of_not_gt fun h => hni ⟨hsb, hsr, hsl, Or.inl h⟩
     have hn1 : -16 ≤ 4 * p.1 + p.2 :=
@@ -669,9 +673,10 @@ theorem pentagonRegion_frontier :
       rcases he with ⟨he, hlo, hhi⟩
       constructor
       · apply (mem_pentagonRegion_iff p).mpr
-        first
-        | exact ⟨by linarith, by linarith, by linarith, Or.inl (by linarith)⟩
-        | exact ⟨by linarith, by linarith, by linarith, Or.inr (by linarith)⟩
+        refine ⟨by linarith, by linarith, by linarith, ?_⟩
+        by_cases hright : p.2 ≤ 4 * p.1
+        · exact Or.inl hright
+        · exact Or.inr (by linarith)
       · rw [mem_interior_pentagonRegion_iff]
         rintro ⟨h0, h1, h2, hn | hn⟩ <;> linarith
 
@@ -689,8 +694,8 @@ theorem unitBaseRegion_frontier :
     by_cases he1 : p.2 = p.1
     · refine ⟨2, by decide, (unitBaseEdge_iff 2 p).mpr ?_⟩
       exact ⟨by linarith, by linarith, by linarith⟩
-    have hs0 : 0 < p.2 := by linarith
-    have hs1 : p.2 < p.1 := by linarith
+    have hs0 : 0 < p.2 := lt_of_le_of_ne h0 (Ne.symm he0)
+    have hs1 : p.2 < p.1 := lt_of_le_of_ne h1 he1
     have hn : 22 ≤ p.1 + p.2 := le_of_not_gt fun h => hni ⟨hs0, hs1, h⟩
     refine ⟨1, by decide, (unitBaseEdge_iff 1 p).mpr ?_⟩
     exact ⟨by linarith, by linarith, by linarith⟩
@@ -749,7 +754,9 @@ theorem verticalScale_unitKite_image :
     let q : Plane := (p.1, p.2 / kiteHeight)
     have heq : verticalScale kiteHeight (ne_of_gt kiteHeight_pos) q = p := by
       apply Prod.ext <;> dsimp [q, verticalScale] <;> field_simp [ne_of_gt kiteHeight_pos]
-    have hq : (q.1, kiteHeight * q.2) ∈ kiteRegion := heq.symm ▸ hp
+    have hq : (q.1, kiteHeight * q.2) ∈ kiteRegion := by
+      change verticalScale kiteHeight (ne_of_gt kiteHeight_pos) q ∈ kiteRegion
+      rwa [heq]
     obtain ⟨h0, h1, h2⟩ := (normalized_kite_iff q.1 q.2).mp hq
     refine ⟨q, (mem_unitKiteRegion_iff q).mpr ?_, heq⟩
     refine ⟨by linarith, by linarith, ?_⟩
@@ -767,12 +774,14 @@ theorem unitBaseRegion_eq_hull :
     intro p hp
     simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hp
     rcases hp with rfl | rfl | rfl <;>
-      norm_num [mem_unitBaseRegion_iff, unitBasePoint]
+      exact (mem_unitBaseRegion_iff _).mpr (by norm_num [unitBasePoint])
 
 theorem verticalScale_unitBase_image :
     verticalScale rootThree (ne_of_gt rootThree_pos) '' unitBaseRegion = baseRegion := by
-  rw [unitBaseRegion_eq_hull,
-    (verticalScale rootThree (ne_of_gt rootThree_pos)).toAffineMap.image_convexHull]
+  rw [unitBaseRegion_eq_hull]
+  change (verticalScale rootThree (ne_of_gt rootThree_pos)).toAffineMap ''
+    convexHull ℝ {unitBasePoint 0, unitBasePoint 1, unitBasePoint 2} = baseRegion
+  rw [(verticalScale rootThree (ne_of_gt rootThree_pos)).toAffineMap.image_convexHull]
   simp [unitBasePoint, baseRegion, verticalScale_apply, mul_comm]
 
 def kitePolygon : PolygonRegion kiteCycle :=
@@ -810,44 +819,47 @@ theorem kite_face_index_match (f : Fin 7) (hf : f.val < 3)
     have hi' : i < 4 := by simpa [faceCycle, surfaceIncidence] using hi
     interval_cases i <;> rw [kitePolygon_vertex] <;>
       apply Prod.ext <;>
-        dsimp [faceVertex, faceCycle, surfaceIncidence, kiteCycle,
-          unitKitePoint, verticalScale, kiteA, kiteL, kiteR] <;> ring
+        norm_num [faceVertex, faceCycle, surfaceIncidence, kiteCycle, unitKitePoint,
+          verticalScale, kiteA, kiteL, kiteR, List.getD_eq_getElem?_getD] <;> ring
 
 theorem pentagon_face_index_match (f : Fin 7) (hf : 3 ≤ f.val) (hf' : f.val < 6)
     (i : Nat) (hi : i < (faceCycle f).length) :
     faceVertex f ((faceCycle f).getD i 0) = pentagonPolygon.vertex (pentagonCycle.getD i 0) := by
-  fin_cases f <;> norm_num at hf hf'
+  fin_cases f <;> norm_num at hf
+  all_goals norm_num at hf'
   all_goals
     have hi' : i < 5 := by simpa [faceCycle, surfaceIncidence] using hi
     interval_cases i <;>
       norm_num [faceVertex, faceCycle, surfaceIncidence, pentagonCycle,
-        pentagonPolygon, pentagonPoint, pentagonX, pentagonZ, pentagonW]
+        pentagonPolygon, pentagonPoint, pentagonX, pentagonZ, pentagonW, List.getD_eq_getElem?_getD] <;>
+      rfl
 
 theorem base_face_index_match (i : Nat) (hi : i < (faceCycle 6).length) :
     faceVertex 6 ((faceCycle 6).getD i 0) = basePolygon.vertex (baseCycle.getD i 0) := by
   have hi' : i < 3 := by simpa [faceCycle, surfaceIncidence] using hi
   interval_cases i <;> rw [basePolygon_vertex] <;>
     apply Prod.ext <;>
-      dsimp [faceVertex, faceCycle, surfaceIncidence, baseCycle, unitBasePoint, verticalScale] <;> ring
+      norm_num [faceVertex, faceCycle, surfaceIncidence, baseCycle, unitBasePoint, verticalScale,
+        List.getD_eq_getElem?_getD] <;> ring
 
-/-- All seven original label cycles now carry actual certified polygon
-regions, with exactly the point functions used in the spatial charts. -/
-def surfacePolygon (f : Fin 7) : PolygonRegion (faceCycle f) := by
-  fin_cases f
-  · exact kitePolygon.relabel (faceVertex 0) rfl (by decide) (faceVertex_injective 0)
+/-- The polygon regions on the original label cycles use the point functions of the spatial charts. -/
+def surfacePolygon (f : Fin 7) : PolygonRegion (faceCycle f) :=
+  match f with
+  | ⟨0, _⟩ => kitePolygon.relabel (second := faceCycle 0) (faceVertex 0) rfl (by decide) (faceVertex_injective 0)
       (kite_face_index_match 0 (by decide))
-  · exact kitePolygon.relabel (faceVertex 1) rfl (by decide) (faceVertex_injective 1)
+  | ⟨1, _⟩ => kitePolygon.relabel (second := faceCycle 1) (faceVertex 1) rfl (by decide) (faceVertex_injective 1)
       (kite_face_index_match 1 (by decide))
-  · exact kitePolygon.relabel (faceVertex 2) rfl (by decide) (faceVertex_injective 2)
+  | ⟨2, _⟩ => kitePolygon.relabel (second := faceCycle 2) (faceVertex 2) rfl (by decide) (faceVertex_injective 2)
       (kite_face_index_match 2 (by decide))
-  · exact pentagonPolygon.relabel (faceVertex 3) rfl (by decide) (faceVertex_injective 3)
+  | ⟨3, _⟩ => pentagonPolygon.relabel (second := faceCycle 3) (faceVertex 3) rfl (by decide) (faceVertex_injective 3)
       (pentagon_face_index_match 3 (by decide) (by decide))
-  · exact pentagonPolygon.relabel (faceVertex 4) rfl (by decide) (faceVertex_injective 4)
+  | ⟨4, _⟩ => pentagonPolygon.relabel (second := faceCycle 4) (faceVertex 4) rfl (by decide) (faceVertex_injective 4)
       (pentagon_face_index_match 4 (by decide) (by decide))
-  · exact pentagonPolygon.relabel (faceVertex 5) rfl (by decide) (faceVertex_injective 5)
+  | ⟨5, _⟩ => pentagonPolygon.relabel (second := faceCycle 5) (faceVertex 5) rfl (by decide) (faceVertex_injective 5)
       (pentagon_face_index_match 5 (by decide) (by decide))
-  · exact basePolygon.relabel (faceVertex 6) rfl (by decide) (faceVertex_injective 6)
+  | ⟨6, _⟩ => basePolygon.relabel (second := faceCycle 6) (faceVertex 6) rfl (by decide) (faceVertex_injective 6)
       base_face_index_match
+  | ⟨n + 7, h⟩ => False.elim (by omega)
 
 @[simp] theorem surfacePolygon_region (f : Fin 7) :
     (surfacePolygon f).region = planarRegion f := by fin_cases f <;> rfl

@@ -42,13 +42,13 @@ theorem rawRegion_inter_0_1 :
       · dsimp [t]
         linarith
       · funext i
-        fin_cases i <;> dsimp [t, rawPoint] <;> linarith
+        fin_cases i <;> norm_num [t, rawPoint] <;> linarith
   · rintro ⟨a, b, ha, hb, hab, rfl⟩
     constructor
     · apply (mem_rawRegion_zero _).mpr
-      refine ⟨?_, ?_, ?_, Or.inr ?_⟩ <;> dsimp [rawPoint] <;> linarith
+      refine ⟨?_, ?_, ?_, Or.inr ?_⟩ <;> norm_num [rawPoint] <;> linarith
     · apply (mem_rawRegion_one _).mpr
-      refine ⟨?_, ?_, ?_, Or.inl ?_⟩ <;> dsimp [rawPoint] <;> linarith
+      refine ⟨?_, ?_, ?_, Or.inl ?_⟩ <;> norm_num [rawPoint] <;> linarith
 
 theorem rawRegion_inter_0_2 :
     rawRegion 0 ∩ rawRegion 2 = segment ℝ (rawPoint 0) (rawPoint 2) := by
@@ -67,13 +67,13 @@ theorem rawRegion_inter_0_2 :
       · dsimp [t]
         linarith
       · funext i
-        fin_cases i <;> dsimp [t, rawPoint] <;> linarith
+        fin_cases i <;> norm_num [t, rawPoint] <;> linarith
   · rintro ⟨a, b, ha, hb, hab, rfl⟩
     constructor
     · apply (mem_rawRegion_zero _).mpr
-      refine ⟨?_, ?_, ?_, Or.inl ?_⟩ <;> dsimp [rawPoint] <;> linarith
+      refine ⟨?_, ?_, ?_, Or.inl ?_⟩ <;> norm_num [rawPoint] <;> linarith
     · apply (mem_rawRegion_two _).mpr
-      refine ⟨?_, ?_, ?_, Or.inr ?_⟩ <;> dsimp [rawPoint] <;> linarith
+      refine ⟨?_, ?_, ?_, Or.inr ?_⟩ <;> norm_num [rawPoint] <;> linarith
 
 theorem rawRegion_inter_0_3 : rawRegion 0 ∩ rawRegion 3 = ∅ := by
   ext p
@@ -104,13 +104,13 @@ theorem rawRegion_inter_0_4 :
       · dsimp [t]
         linarith
       · funext i
-        fin_cases i <;> dsimp [t, rawPoint] <;> linarith
+        fin_cases i <;> norm_num [t, rawPoint] <;> linarith
   · rintro ⟨a, b, ha, hb, hab, rfl⟩
     constructor
     · apply (mem_rawRegion_zero _).mpr
-      refine ⟨?_, ?_, ?_, Or.inl ?_⟩ <;> dsimp [rawPoint] <;> linarith
+      refine ⟨?_, ?_, ?_, Or.inl ?_⟩ <;> norm_num [rawPoint] <;> linarith
     · apply (mem_rawRegion_four _).mpr
-      refine ⟨?_, ?_, ?_, ?_, Or.inr ?_⟩ <;> dsimp [rawPoint] <;> linarith
+      refine ⟨?_, ?_, ?_, ?_, Or.inr ?_⟩ <;> norm_num [rawPoint] <;> linarith
 
 theorem rawRegion_inter_0_5 :
     rawRegion 0 ∩ rawRegion 5 = segment ℝ (rawPoint 4) (rawPoint 3) := by
@@ -129,13 +129,13 @@ theorem rawRegion_inter_0_5 :
       · dsimp [t]
         linarith
       · funext i
-        fin_cases i <;> dsimp [t, rawPoint] <;> linarith
+        fin_cases i <;> norm_num [t, rawPoint] <;> linarith
   · rintro ⟨a, b, ha, hb, hab, rfl⟩
     constructor
     · apply (mem_rawRegion_zero _).mpr
-      refine ⟨?_, ?_, ?_, Or.inr ?_⟩ <;> dsimp [rawPoint] <;> linarith
+      refine ⟨?_, ?_, ?_, Or.inr ?_⟩ <;> norm_num [rawPoint] <;> linarith
     · apply (mem_rawRegion_five _).mpr
-      refine ⟨?_, ?_, ?_, ?_, Or.inl ?_⟩ <;> dsimp [rawPoint] <;> linarith
+      refine ⟨?_, ?_, ?_, ?_, Or.inl ?_⟩ <;> norm_num [rawPoint] <;> linarith
 
 theorem rawRegion_inter_0_6 : rawRegion 0 ∩ rawRegion 6 = ∅ := by
   ext p
@@ -166,13 +166,13 @@ theorem rawRegion_inter_1_2 :
       · dsimp [t]
         linarith
       · funext i
-        fin_cases i <;> dsimp [t, rawPoint] <;> linarith
+        fin_cases i <;> norm_num [t, rawPoint] <;> linarith
   · rintro ⟨a, b, ha, hb, hab, rfl⟩
     constructor
     · apply (mem_rawRegion_one _).mpr
-      refine ⟨?_, ?_, ?_, Or.inr ?_⟩ <;> dsimp [rawPoint] <;> linarith
+      refine ⟨?_, ?_, ?_, Or.inr ?_⟩ <;> norm_num [rawPoint] <;> linarith
     · apply (mem_rawRegion_two _).mpr
-      refine ⟨?_, ?_, ?_, Or.inl ?_⟩ <;> dsimp [rawPoint] <;> linarith
+      refine ⟨?_, ?_, ?_, Or.inl ?_⟩ <;> norm_num [rawPoint] <;> linarith
 
 theorem rawRegion_inter_1_3 :
     rawRegion 1 ∩ rawRegion 3 = segment ℝ (rawPoint 5) (rawPoint 1) := by
@@ -191,13 +191,13 @@ theorem rawRegion_inter_1_3 :
       · dsimp [t]
         linarith
       · funext i
-        fin_cases i <;> dsimp [t, rawPoint] <;> linarith
+        fin_cases i <;> norm_num [t, rawPoint] <;> linarith
   · rintro ⟨a, b, ha, hb, hab, rfl⟩
     constructor
     · apply (mem_rawRegion_one _).mpr
-      refine ⟨?_, ?_, ?_, Or.inr ?_⟩ <;> dsimp [rawPoint] <;> linarith
+      refine ⟨?_, ?_, ?_, Or.inr ?_⟩ <;> norm_num [rawPoint] <;> linarith
     · apply (mem_rawRegion_three _).mpr
-      refine ⟨?_, ?_, ?_, ?_, Or.inl ?_⟩ <;> dsimp [rawPoint] <;> linarith
+      refine ⟨?_, ?_, ?_, ?_, Or.inl ?_⟩ <;> norm_num [rawPoint] <;> linarith
 
 theorem rawRegion_inter_1_4 : rawRegion 1 ∩ rawRegion 4 = ∅ := by
   ext p
@@ -228,13 +228,13 @@ theorem rawRegion_inter_1_5 :
       · dsimp [t]
         linarith
       · funext i
-        fin_cases i <;> dsimp [t, rawPoint] <;> linarith
+        fin_cases i <;> norm_num [t, rawPoint] <;> linarith
   · rintro ⟨a, b, ha, hb, hab, rfl⟩
     constructor
     · apply (mem_rawRegion_one _).mpr
-      refine ⟨?_, ?_, ?_, Or.inl ?_⟩ <;> dsimp [rawPoint] <;> linarith
+      refine ⟨?_, ?_, ?_, Or.inl ?_⟩ <;> norm_num [rawPoint] <;> linarith
     · apply (mem_rawRegion_five _).mpr
-      refine ⟨?_, ?_, ?_, ?_, Or.inr ?_⟩ <;> dsimp [rawPoint] <;> linarith
+      refine ⟨?_, ?_, ?_, ?_, Or.inr ?_⟩ <;> norm_num [rawPoint] <;> linarith
 
 theorem rawRegion_inter_1_6 : rawRegion 1 ∩ rawRegion 6 = ∅ := by
   ext p
@@ -265,13 +265,13 @@ theorem rawRegion_inter_2_3 :
       · dsimp [t]
         linarith
       · funext i
-        fin_cases i <;> dsimp [t, rawPoint] <;> linarith
+        fin_cases i <;> norm_num [t, rawPoint] <;> linarith
   · rintro ⟨a, b, ha, hb, hab, rfl⟩
     constructor
     · apply (mem_rawRegion_two _).mpr
-      refine ⟨?_, ?_, ?_, Or.inl ?_⟩ <;> dsimp [rawPoint] <;> linarith
+      refine ⟨?_, ?_, ?_, Or.inl ?_⟩ <;> norm_num [rawPoint] <;> linarith
     · apply (mem_rawRegion_three _).mpr
-      refine ⟨?_, ?_, ?_, ?_, Or.inr ?_⟩ <;> dsimp [rawPoint] <;> linarith
+      refine ⟨?_, ?_, ?_, ?_, Or.inr ?_⟩ <;> norm_num [rawPoint] <;> linarith
 
 theorem rawRegion_inter_2_4 :
     rawRegion 2 ∩ rawRegion 4 = segment ℝ (rawPoint 6) (rawPoint 2) := by
@@ -290,13 +290,13 @@ theorem rawRegion_inter_2_4 :
       · dsimp [t]
         linarith
       · funext i
-        fin_cases i <;> dsimp [t, rawPoint] <;> linarith
+        fin_cases i <;> norm_num [t, rawPoint] <;> linarith
   · rintro ⟨a, b, ha, hb, hab, rfl⟩
     constructor
     · apply (mem_rawRegion_two _).mpr
-      refine ⟨?_, ?_, ?_, Or.inr ?_⟩ <;> dsimp [rawPoint] <;> linarith
+      refine ⟨?_, ?_, ?_, Or.inr ?_⟩ <;> norm_num [rawPoint] <;> linarith
     · apply (mem_rawRegion_four _).mpr
-      refine ⟨?_, ?_, ?_, ?_, Or.inl ?_⟩ <;> dsimp [rawPoint] <;> linarith
+      refine ⟨?_, ?_, ?_, ?_, Or.inl ?_⟩ <;> norm_num [rawPoint] <;> linarith
 
 theorem rawRegion_inter_2_5 : rawRegion 2 ∩ rawRegion 5 = ∅ := by
   ext p
@@ -339,13 +339,13 @@ theorem rawRegion_inter_3_4 :
       · dsimp [t]
         linarith
       · funext i
-        fin_cases i <;> dsimp [t, rawPoint] <;> linarith
+        fin_cases i <;> norm_num [t, rawPoint] <;> linarith
   · rintro ⟨a, b, ha, hb, hab, rfl⟩
     constructor
     · apply (mem_rawRegion_three _).mpr
-      refine ⟨?_, ?_, ?_, ?_, Or.inr ?_⟩ <;> dsimp [rawPoint] <;> linarith
+      refine ⟨?_, ?_, ?_, ?_, Or.inr ?_⟩ <;> norm_num [rawPoint] <;> linarith
     · apply (mem_rawRegion_four _).mpr
-      refine ⟨?_, ?_, ?_, ?_, Or.inl ?_⟩ <;> dsimp [rawPoint] <;> linarith
+      refine ⟨?_, ?_, ?_, ?_, Or.inl ?_⟩ <;> norm_num [rawPoint] <;> linarith
 
 theorem rawRegion_inter_3_5 :
     rawRegion 3 ∩ rawRegion 5 = segment ℝ (rawPoint 8) (rawPoint 5) := by
@@ -364,13 +364,13 @@ theorem rawRegion_inter_3_5 :
       · dsimp [t]
         linarith
       · funext i
-        fin_cases i <;> dsimp [t, rawPoint] <;> linarith
+        fin_cases i <;> norm_num [t, rawPoint] <;> linarith
   · rintro ⟨a, b, ha, hb, hab, rfl⟩
     constructor
     · apply (mem_rawRegion_three _).mpr
-      refine ⟨?_, ?_, ?_, ?_, Or.inl ?_⟩ <;> dsimp [rawPoint] <;> linarith
+      refine ⟨?_, ?_, ?_, ?_, Or.inl ?_⟩ <;> norm_num [rawPoint] <;> linarith
     · apply (mem_rawRegion_five _).mpr
-      refine ⟨?_, ?_, ?_, ?_, Or.inr ?_⟩ <;> dsimp [rawPoint] <;> linarith
+      refine ⟨?_, ?_, ?_, ?_, Or.inr ?_⟩ <;> norm_num [rawPoint] <;> linarith
 
 theorem rawRegion_inter_3_6 :
     rawRegion 3 ∩ rawRegion 6 = segment ℝ (rawPoint 8) (rawPoint 9) := by
@@ -389,25 +389,20 @@ theorem rawRegion_inter_3_6 :
       · dsimp [t]
         linarith
       · funext i
-        fin_cases i <;> dsimp [t, rawPoint] <;> linarith
+        fin_cases i <;> norm_num [t, rawPoint] <;> linarith
   · rintro ⟨a, b, ha, hb, hab, rfl⟩
     constructor
     · apply (mem_rawRegion_three _).mpr
       refine ⟨?_, ?_, ?_, ?_, ?_⟩
-      · dsimp [rawPoint]
-        linarith
-      · dsimp [rawPoint]
-        linarith
-      · dsimp [rawPoint]
-        linarith
-      · dsimp [rawPoint]
-        linarith
-      · dsimp [rawPoint]
-        by_cases h : 5 * (a * (-11) + b * 0) - 3 * (a * 0 + b * (-11)) ≤ -10
-        · exact Or.inl h
-        · exact Or.inr (by linarith)
+      · norm_num [rawPoint] <;> linarith
+      · norm_num [rawPoint] <;> linarith
+      · norm_num [rawPoint] <;> linarith
+      · norm_num [rawPoint] <;> linarith
+      · norm_num [rawPoint]
+        by_contra! h
+        exact (by linarith [h.1, h.2] : False)
     · apply (mem_rawRegion_six _).mpr
-      refine ⟨?_, ?_, ?_, ?_⟩ <;> dsimp [rawPoint] <;> linarith
+      refine ⟨?_, ?_, ?_, ?_⟩ <;> norm_num [rawPoint] <;> linarith
 
 theorem rawRegion_inter_4_5 :
     rawRegion 4 ∩ rawRegion 5 = segment ℝ (rawPoint 7) (rawPoint 4) := by
@@ -426,13 +421,13 @@ theorem rawRegion_inter_4_5 :
       · dsimp [t]
         linarith
       · funext i
-        fin_cases i <;> dsimp [t, rawPoint] <;> linarith
+        fin_cases i <;> norm_num [t, rawPoint] <;> linarith
   · rintro ⟨a, b, ha, hb, hab, rfl⟩
     constructor
     · apply (mem_rawRegion_four _).mpr
-      refine ⟨?_, ?_, ?_, ?_, Or.inr ?_⟩ <;> dsimp [rawPoint] <;> linarith
+      refine ⟨?_, ?_, ?_, ?_, Or.inr ?_⟩ <;> norm_num [rawPoint] <;> linarith
     · apply (mem_rawRegion_five _).mpr
-      refine ⟨?_, ?_, ?_, ?_, Or.inl ?_⟩ <;> dsimp [rawPoint] <;> linarith
+      refine ⟨?_, ?_, ?_, ?_, Or.inl ?_⟩ <;> norm_num [rawPoint] <;> linarith
 
 theorem rawRegion_inter_4_6 :
     rawRegion 4 ∩ rawRegion 6 = segment ℝ (rawPoint 9) (rawPoint 7) := by
@@ -451,25 +446,20 @@ theorem rawRegion_inter_4_6 :
       · dsimp [t]
         linarith
       · funext i
-        fin_cases i <;> dsimp [t, rawPoint] <;> linarith
+        fin_cases i <;> norm_num [t, rawPoint] <;> linarith
   · rintro ⟨a, b, ha, hb, hab, rfl⟩
     constructor
     · apply (mem_rawRegion_four _).mpr
       refine ⟨?_, ?_, ?_, ?_, ?_⟩
-      · dsimp [rawPoint]
-        linarith
-      · dsimp [rawPoint]
-        linarith
-      · dsimp [rawPoint]
-        linarith
-      · dsimp [rawPoint]
-        linarith
-      · dsimp [rawPoint]
-        by_cases h : 5 * (a * (-11) + b * 0) - 3 * (a * 0 + b * (-11)) ≤ -10
-        · exact Or.inl h
-        · exact Or.inr (by linarith)
+      · norm_num [rawPoint] <;> linarith
+      · norm_num [rawPoint] <;> linarith
+      · norm_num [rawPoint] <;> linarith
+      · norm_num [rawPoint] <;> linarith
+      · norm_num [rawPoint]
+        by_contra! h
+        exact (by linarith [h.1, h.2] : False)
     · apply (mem_rawRegion_six _).mpr
-      refine ⟨?_, ?_, ?_, ?_⟩ <;> dsimp [rawPoint] <;> linarith
+      refine ⟨?_, ?_, ?_, ?_⟩ <;> norm_num [rawPoint] <;> linarith
 
 theorem rawRegion_inter_5_6 :
     rawRegion 5 ∩ rawRegion 6 = segment ℝ (rawPoint 7) (rawPoint 8) := by
@@ -488,25 +478,20 @@ theorem rawRegion_inter_5_6 :
       · dsimp [t]
         linarith
       · funext i
-        fin_cases i <;> dsimp [t, rawPoint] <;> linarith
+        fin_cases i <;> norm_num [t, rawPoint] <;> linarith
   · rintro ⟨a, b, ha, hb, hab, rfl⟩
     constructor
     · apply (mem_rawRegion_five _).mpr
       refine ⟨?_, ?_, ?_, ?_, ?_⟩
-      · dsimp [rawPoint]
-        linarith
-      · dsimp [rawPoint]
-        linarith
-      · dsimp [rawPoint]
-        linarith
-      · dsimp [rawPoint]
-        linarith
-      · dsimp [rawPoint]
-        by_cases h : 5 * (a * (-11) + b * 0) - 3 * (a * 0 + b * (-11)) ≤ -10
-        · exact Or.inl h
-        · exact Or.inr (by linarith)
+      · norm_num [rawPoint] <;> linarith
+      · norm_num [rawPoint] <;> linarith
+      · norm_num [rawPoint] <;> linarith
+      · norm_num [rawPoint] <;> linarith
+      · norm_num [rawPoint]
+        by_contra! h
+        exact (by linarith [h.1, h.2] : False)
     · apply (mem_rawRegion_six _).mpr
-      refine ⟨?_, ?_, ?_, ?_⟩ <;> dsimp [rawPoint] <;> linarith
+      refine ⟨?_, ?_, ?_, ?_⟩ <;> norm_num [rawPoint] <;> linarith
 
 def rawCommonCell (f g : Fin 7) : Set Space :=
   convexHull ℝ (rawPoint ''
@@ -522,49 +507,48 @@ theorem rawCommonCell_symm (f g : Fin 7) : rawCommonCell f g = rawCommonCell g f
 theorem rawRegion_pair_intersection_of_lt (f g : Fin 7) (hfg : f.val < g.val) :
     rawRegion f ∩ rawRegion g = rawCommonCell f g := by
   fin_cases f <;> fin_cases g <;> norm_num at hfg
-  all_goals first
-    | simpa [rawCommonCell, faceCycle, surfaceIncidence, Incidence.commonVertices,
-        convexHull_pair] using rawRegion_inter_0_1
-    | simpa [rawCommonCell, faceCycle, surfaceIncidence, Incidence.commonVertices,
-        convexHull_pair] using rawRegion_inter_0_2
-    | simpa [rawCommonCell, faceCycle, surfaceIncidence, Incidence.commonVertices,
-        convexHull_pair] using rawRegion_inter_0_3
-    | simpa [rawCommonCell, faceCycle, surfaceIncidence, Incidence.commonVertices,
-        convexHull_pair] using rawRegion_inter_0_4
-    | simpa [rawCommonCell, faceCycle, surfaceIncidence, Incidence.commonVertices,
-        convexHull_pair] using rawRegion_inter_0_5
-    | simpa [rawCommonCell, faceCycle, surfaceIncidence, Incidence.commonVertices,
-        convexHull_pair] using rawRegion_inter_0_6
-    | simpa [rawCommonCell, faceCycle, surfaceIncidence, Incidence.commonVertices,
-        convexHull_pair] using rawRegion_inter_1_2
-    | simpa [rawCommonCell, faceCycle, surfaceIncidence, Incidence.commonVertices,
-        convexHull_pair] using rawRegion_inter_1_3
-    | simpa [rawCommonCell, faceCycle, surfaceIncidence, Incidence.commonVertices,
-        convexHull_pair] using rawRegion_inter_1_4
-    | simpa [rawCommonCell, faceCycle, surfaceIncidence, Incidence.commonVertices,
-        convexHull_pair] using rawRegion_inter_1_5
-    | simpa [rawCommonCell, faceCycle, surfaceIncidence, Incidence.commonVertices,
-        convexHull_pair] using rawRegion_inter_1_6
-    | simpa [rawCommonCell, faceCycle, surfaceIncidence, Incidence.commonVertices,
-        convexHull_pair] using rawRegion_inter_2_3
-    | simpa [rawCommonCell, faceCycle, surfaceIncidence, Incidence.commonVertices,
-        convexHull_pair] using rawRegion_inter_2_4
-    | simpa [rawCommonCell, faceCycle, surfaceIncidence, Incidence.commonVertices,
-        convexHull_pair] using rawRegion_inter_2_5
-    | simpa [rawCommonCell, faceCycle, surfaceIncidence, Incidence.commonVertices,
-        convexHull_pair] using rawRegion_inter_2_6
-    | simpa [rawCommonCell, faceCycle, surfaceIncidence, Incidence.commonVertices,
-        convexHull_pair] using rawRegion_inter_3_4
-    | simpa [rawCommonCell, faceCycle, surfaceIncidence, Incidence.commonVertices,
-        convexHull_pair] using rawRegion_inter_3_5
-    | simpa [rawCommonCell, faceCycle, surfaceIncidence, Incidence.commonVertices,
-        convexHull_pair] using rawRegion_inter_3_6
-    | simpa [rawCommonCell, faceCycle, surfaceIncidence, Incidence.commonVertices,
-        convexHull_pair] using rawRegion_inter_4_5
-    | simpa [rawCommonCell, faceCycle, surfaceIncidence, Incidence.commonVertices,
-        convexHull_pair] using rawRegion_inter_4_6
-    | simpa [rawCommonCell, faceCycle, surfaceIncidence, Incidence.commonVertices,
-        convexHull_pair] using rawRegion_inter_5_6
+  · simpa [rawCommonCell, faceCycle, surfaceIncidence, Incidence.commonVertices,
+      convexHull_pair, List.getD_eq_getElem?_getD] using rawRegion_inter_0_1
+  · simpa [rawCommonCell, faceCycle, surfaceIncidence, Incidence.commonVertices,
+      convexHull_pair, List.getD_eq_getElem?_getD] using rawRegion_inter_0_2
+  · simpa [rawCommonCell, faceCycle, surfaceIncidence, Incidence.commonVertices,
+      convexHull_pair, List.getD_eq_getElem?_getD] using rawRegion_inter_0_3
+  · simpa [rawCommonCell, faceCycle, surfaceIncidence, Incidence.commonVertices,
+      convexHull_pair, List.getD_eq_getElem?_getD] using rawRegion_inter_0_4
+  · simpa [rawCommonCell, faceCycle, surfaceIncidence, Incidence.commonVertices,
+      convexHull_pair, List.getD_eq_getElem?_getD] using rawRegion_inter_0_5
+  · simpa [rawCommonCell, faceCycle, surfaceIncidence, Incidence.commonVertices,
+      convexHull_pair, List.getD_eq_getElem?_getD] using rawRegion_inter_0_6
+  · simpa [rawCommonCell, faceCycle, surfaceIncidence, Incidence.commonVertices,
+      convexHull_pair, List.getD_eq_getElem?_getD] using rawRegion_inter_1_2
+  · simpa [rawCommonCell, faceCycle, surfaceIncidence, Incidence.commonVertices,
+      convexHull_pair, List.getD_eq_getElem?_getD] using rawRegion_inter_1_3
+  · simpa [rawCommonCell, faceCycle, surfaceIncidence, Incidence.commonVertices,
+      convexHull_pair, List.getD_eq_getElem?_getD] using rawRegion_inter_1_4
+  · simpa [rawCommonCell, faceCycle, surfaceIncidence, Incidence.commonVertices,
+      convexHull_pair, List.getD_eq_getElem?_getD] using rawRegion_inter_1_5
+  · simpa [rawCommonCell, faceCycle, surfaceIncidence, Incidence.commonVertices,
+      convexHull_pair, List.getD_eq_getElem?_getD] using rawRegion_inter_1_6
+  · simpa [rawCommonCell, faceCycle, surfaceIncidence, Incidence.commonVertices,
+      convexHull_pair, List.getD_eq_getElem?_getD] using rawRegion_inter_2_3
+  · simpa [rawCommonCell, faceCycle, surfaceIncidence, Incidence.commonVertices,
+      convexHull_pair, List.getD_eq_getElem?_getD] using rawRegion_inter_2_4
+  · simpa [rawCommonCell, faceCycle, surfaceIncidence, Incidence.commonVertices,
+      convexHull_pair, List.getD_eq_getElem?_getD] using rawRegion_inter_2_5
+  · simpa [rawCommonCell, faceCycle, surfaceIncidence, Incidence.commonVertices,
+      convexHull_pair, List.getD_eq_getElem?_getD] using rawRegion_inter_2_6
+  · simpa [rawCommonCell, faceCycle, surfaceIncidence, Incidence.commonVertices,
+      convexHull_pair, List.getD_eq_getElem?_getD] using rawRegion_inter_3_4
+  · simpa [rawCommonCell, faceCycle, surfaceIncidence, Incidence.commonVertices,
+      convexHull_pair, List.getD_eq_getElem?_getD] using rawRegion_inter_3_5
+  · simpa [rawCommonCell, faceCycle, surfaceIncidence, Incidence.commonVertices,
+      convexHull_pair, List.getD_eq_getElem?_getD] using rawRegion_inter_3_6
+  · simpa [rawCommonCell, faceCycle, surfaceIncidence, Incidence.commonVertices,
+      convexHull_pair, List.getD_eq_getElem?_getD] using rawRegion_inter_4_5
+  · simpa [rawCommonCell, faceCycle, surfaceIncidence, Incidence.commonVertices,
+      convexHull_pair, List.getD_eq_getElem?_getD] using rawRegion_inter_4_6
+  · simpa [rawCommonCell, faceCycle, surfaceIncidence, Incidence.commonVertices,
+      convexHull_pair, List.getD_eq_getElem?_getD] using rawRegion_inter_5_6
 
 theorem rawRegion_pair_intersection (f g : Fin 7) (hne : f ≠ g) :
     rawRegion f ∩ rawRegion g = rawCommonCell f g := by
@@ -579,8 +563,11 @@ theorem spatialScale_rawPoint (v : Nat) : spatialScale (rawPoint v) = surfacePoi
 theorem spatialScale_rawCommonCell (f g : Fin 7) :
     spatialScale '' rawCommonCell f g =
       commonSpatialCell surfaceIncidence surfacePoint f g := by
+  change spatialScale.toAffineMap '' rawCommonCell f g = _
   rw [rawCommonCell, spatialScale.toAffineMap.image_convexHull]
-  simp only [Set.image_image, spatialScale_rawPoint, commonSpatialCell, faceCycle]
+  simp only [Set.image_image, commonSpatialCell, faceCycle]
+  rw [show (fun x => spatialScale.toAffineMap (rawPoint x)) = surfacePoint from
+    funext spatialScale_rawPoint]
 
 /-- Distinct actual face images have precisely their original common
 cell as intersection, so no additional spatial contact is present. -/
@@ -594,4 +581,3 @@ theorem surfaceChart_pair_intersection (f g : Fin 7) (hne : f ≠ g) :
 end Ununfoldability.Vertex.SevenFace
 
 end
-

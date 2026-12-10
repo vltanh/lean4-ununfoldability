@@ -99,7 +99,9 @@ theorem continuous_arcs_cross_of_opposite_strict_supports
       (Real.pi : ℂ) * Complex.I) := by
     apply Continuous.add _ continuous_const
     exact (D.continuous.comp (continuous_const.prodMk continuous_id)).neg.clog
-      (fun t => Or.inl (by simpa only [Complex.neg_re] using neg_pos.mpr (hL t)))
+      (fun t => Or.inl (by
+        change 0 < (-D (0, t)).re
+        exact Complex.neg_re _ ▸ neg_pos.mpr (hL t)))
   have hFB : (fun s : I => F (s, 0)) = fun s => Complex.log (D (s, 0)) :=
     continuous_exp_lifts_eq
       (F.continuous.comp (continuous_id.prodMk continuous_const)) hlogB
@@ -129,6 +131,8 @@ theorem continuous_arcs_cross_of_opposite_strict_supports
       (F.continuous.comp (continuous_const.prodMk continuous_id)) hlogL ?_ 0
       (hFzero.trans hstart)
     intro t
+    change Complex.exp (F (0, t)) = Complex.exp
+      (Complex.log (-D (0, t)) + (Real.pi : ℂ) * Complex.I)
     rw [hFexp, Complex.exp_add, Complex.exp_log (neg_ne_zero.mpr (hDne (0, t))),
       Complex.exp_pi_mul_I]
     ring

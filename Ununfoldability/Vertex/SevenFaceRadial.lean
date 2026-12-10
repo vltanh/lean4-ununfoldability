@@ -65,7 +65,7 @@ theorem spaceLength_smul_nonneg {t : ℝ} (ht : 0 ≤ t) (p : Space) :
   nlinarith
 
 theorem continuous_spaceLength : Continuous spaceLength := by
-  dsimp [spaceLength, spaceNormSq]
+  change Continuous (fun p : Space => Real.sqrt (p 0 ^ 2 + p 1 ^ 2 + p 2 ^ 2))
   fun_prop
 
 /-- Radial normalization for an arbitrary continuous positive homogeneous
@@ -132,8 +132,10 @@ def radialLevelHomeomorph (center : Space) (g : Space → ℝ)
     exact ((continuous_spaceLength.comp hdiff).inv₀
       fun p => ne_of_gt (hlevelLength p)).smul hdiff
   · apply Continuous.subtype_mk
-    exact (((hgcont.comp continuous_subtype_val).inv₀
-      fun p => ne_of_gt (hgpos p (hspherene p))).smul continuous_subtype_val).add continuous_const
+    have hproj : Continuous (fun p : ↥standardSphere => g (p : Space)) :=
+      hgcont.comp continuous_subtype_val
+    have hne (p : ↥standardSphere) : g (p : Space) ≠ 0 := ne_of_gt (hgpos p (hspherene p))
+    exact ((hproj.inv₀ hne).smul continuous_subtype_val).add continuous_const
 
 def coordinateSum (p : Space) : ℝ := p 0 + p 1 + p 2
 
@@ -180,7 +182,7 @@ theorem unionGauge_smul (t : ℝ) (ht : 0 ≤ t) (p : Space) :
   rw [tetraGaugeU_smul t ht, tetraGaugeV_smul t ht, mul_min_of_nonneg _ _ ht]
 
 theorem continuous_unionGauge : Continuous unionGauge := by
-  dsimp [unionGauge, tetraGaugeU, tetraGaugeV, bottomForm, slopingForm, coordinateSum]
+  unfold unionGauge tetraGaugeU tetraGaugeV bottomForm slopingForm coordinateSum
   fun_prop
 
 theorem tetraGaugeU_pos (p : Space) (hp : p ≠ 0) : 0 < tetraGaugeU p := by
@@ -194,7 +196,13 @@ theorem tetraGaugeU_pos (p : Space) (hp : p ≠ 0) : 0 < tetraGaugeU p := by
   dsimp [bottomForm, slopingForm, coordinateSum] at hb h0 h1 h2
   apply hp
   funext i
-  fin_cases i <;> change _ = 0 <;> linarith
+  fin_cases i
+  · change p 0 = 0
+    linarith
+  · change p 1 = 0
+    linarith
+  · change p 2 = 0
+    linarith
 
 theorem tetraGaugeV_pos (p : Space) (hp : p ≠ 0) : 0 < tetraGaugeV p := by
   by_contra h
@@ -206,7 +214,13 @@ theorem tetraGaugeV_pos (p : Space) (hp : p ≠ 0) : 0 < tetraGaugeV p := by
   dsimp [bottomForm, coordinateSum] at hb
   apply hp
   funext i
-  fin_cases i <;> change _ = 0 <;> linarith
+  fin_cases i
+  · change p 0 = 0
+    linarith
+  · change p 1 = 0
+    linarith
+  · change p 2 = 0
+    linarith
 
 theorem unionGauge_pos (p : Space) (hp : p ≠ 0) : 0 < unionGauge p :=
   lt_min (tetraGaugeU_pos p hp) (tetraGaugeV_pos p hp)

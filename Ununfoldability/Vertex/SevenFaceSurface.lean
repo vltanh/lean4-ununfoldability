@@ -54,6 +54,14 @@ theorem surfaceRotations_valid : IsRotationSystem surfaceIncidence surfaceRotati
 
 def faceCycle (f : Fin 7) : List Nat := surfaceIncidence.faces.getD f.val []
 
+private theorem faceCycle_labels_bounded (f : Fin 7) {v : Nat} (hv : v ∈ faceCycle f) :
+    v < 10 := by
+  have hf : f.val < surfaceIncidence.faces.length := f.isLt
+  have hcycle : faceCycle f ∈ surfaceIncidence.faces := by
+    simpa only [faceCycle, List.getD_eq_getElem surfaceIncidence.faces [] hf] using
+      List.getElem_mem hf
+  exact (surfaceIncidence_wellFormed.face_cycle hcycle).2.2 v hv
+
 def rootTwo : ℝ := Real.sqrt 2
 def rootThree : ℝ := Real.sqrt 3
 
@@ -87,7 +95,7 @@ theorem rawPoint_injective : Set.InjOn rawPoint (Finset.range 10 : Set Nat) := b
   have hu' : u < 10 := Finset.mem_range.mp hu
   have hv' : v < 10 := Finset.mem_range.mp hv
   interval_cases u <;> interval_cases v <;>
-    norm_num [rawPoint, funext_iff, Fin.forall_fin_succ] at huv ⊢
+    first | rfl | norm_num [rawPoint, funext_iff, Fin.forall_fin_succ] at huv
 
 theorem surfacePoint_injective :
     Set.InjOn surfacePoint (Finset.range 10 : Set Nat) := by
@@ -187,6 +195,9 @@ def spatialFrameChart (o u v : Space) : Plane →ᵃ[ℝ] Space where
     map_smul' := by intro r p; funext i; dsimp; ring }
   map_vadd' := by intro p q; funext i; dsimp; ring
 
+@[simp] theorem spatialFrameChart_apply (o u v : Space) (p : Plane) (i : Fin 3) :
+    spatialFrameChart o u v p i = o i + u i * p.1 + v i * p.2 := rfl
+
 def spaceDot (u v : Space) : ℝ := u 0 * v 0 + u 1 * v 1 + u 2 * v 2
 
 theorem spatialFrameChart_isometric (o u v : Space)
@@ -223,46 +234,16 @@ theorem surfaceChart_isometric (f : Fin 7) (p q : Plane) :
 
 theorem surfaceChart_vertex (f : Fin 7) (v : Nat) (hv : v ∈ faceCycle f) :
     surfaceChart f (faceVertex f v) = surfacePoint v := by
-  fin_cases f
-  · simp [faceCycle, surfaceIncidence] at hv
-    rcases hv with rfl | rfl | rfl | rfl <;>
-      funext i <;> fin_cases i <;>
-        dsimp [surfaceChart, spatialFrameChart, chartOrigin, chartU, chartV,
-          faceVertex, surfacePoint, rawPoint, kiteA, kiteL, kiteR] <;>
-            field_simp [ne_of_gt kiteHeight_pos] <;> ring
-  · simp [faceCycle, surfaceIncidence] at hv
-    rcases hv with rfl | rfl | rfl | rfl <;>
-      funext i <;> fin_cases i <;>
-        dsimp [surfaceChart, spatialFrameChart, chartOrigin, chartU, chartV,
-          faceVertex, surfacePoint, rawPoint, kiteA, kiteL, kiteR] <;>
-            field_simp [ne_of_gt kiteHeight_pos] <;> ring
-  · simp [faceCycle, surfaceIncidence] at hv
-    rcases hv with rfl | rfl | rfl | rfl <;>
-      funext i <;> fin_cases i <;>
-        dsimp [surfaceChart, spatialFrameChart, chartOrigin, chartU, chartV,
-          faceVertex, surfacePoint, rawPoint, kiteA, kiteL, kiteR] <;>
-            field_simp [ne_of_gt kiteHeight_pos] <;> ring
-  · simp [faceCycle, surfaceIncidence] at hv
-    rcases hv with rfl | rfl | rfl | rfl | rfl <;>
-      funext i <;> fin_cases i <;>
-        dsimp [surfaceChart, spatialFrameChart, chartOrigin, chartU, chartV,
-          faceVertex, surfacePoint, rawPoint, pentagonX, pentagonZ, pentagonW] <;> ring
-  · simp [faceCycle, surfaceIncidence] at hv
-    rcases hv with rfl | rfl | rfl | rfl | rfl <;>
-      funext i <;> fin_cases i <;>
-        dsimp [surfaceChart, spatialFrameChart, chartOrigin, chartU, chartV,
-          faceVertex, surfacePoint, rawPoint, pentagonX, pentagonZ, pentagonW] <;> ring
-  · simp [faceCycle, surfaceIncidence] at hv
-    rcases hv with rfl | rfl | rfl | rfl | rfl <;>
-      funext i <;> fin_cases i <;>
-        dsimp [surfaceChart, spatialFrameChart, chartOrigin, chartU, chartV,
-          faceVertex, surfacePoint, rawPoint, pentagonX, pentagonZ, pentagonW] <;> ring
-  · simp [faceCycle, surfaceIncidence] at hv
-    rcases hv with rfl | rfl | rfl <;>
-      funext i <;> fin_cases i <;>
-        dsimp [surfaceChart, spatialFrameChart, chartOrigin, chartU, chartV,
-          faceVertex, surfacePoint, rawPoint] <;>
-            field_simp [ne_of_gt rootThree_pos] <;> ring
+  have happly (f : Fin 7) (p : Plane) (i : Fin 3) :
+      surfaceChart f p i = chartOrigin f i + chartU f i * p.1 + chartV f i * p.2 := rfl
+  have hv10 : v < 10 := faceCycle_labels_bounded f hv
+  fin_cases f <;> interval_cases v <;>
+    norm_num [faceCycle, surfaceIncidence] at hv <;>
+    funext i <;> fin_cases i <;>
+    simp [happly, chartOrigin, chartU, chartV, faceVertex, surfacePoint, rawPoint,
+      kiteA, kiteL, kiteR, pentagonX, pentagonZ, pentagonW] <;>
+    field_simp [ne_of_gt kiteHeight_pos, ne_of_gt rootThree_pos] <;>
+    nlinarith [rootThree_sq]
 
 def Light (f : Fin 7) : Prop := f.val < 3
 
@@ -275,11 +256,14 @@ theorem mixed_hinge_cases (f g : Fin 7) (hf : Light f) (hg : ¬ Light g)
        (faceVertex f v = 0 ∧ faceVertex g v = pentagonW) ∨
        (faceVertex f v = kiteL ∧ faceVertex g v = pentagonX) ∨
        (faceVertex f v = kiteR ∧ faceVertex g v = pentagonX)) := by
-  fin_cases f <;> fin_cases g <;>
-    norm_num [Light, faceCycle, surfaceIncidence] at hf hg hvf hvg
+  have hv10 : v < 10 := faceCycle_labels_bounded f hvf
+  fin_cases f <;> norm_num [Light] at hf
+  all_goals fin_cases g <;> norm_num [Light] at hg
+  all_goals interval_cases v
+  all_goals norm_num [faceCycle, surfaceIncidence] at hvf
+  all_goals norm_num [faceCycle, surfaceIncidence] at hvg
   all_goals
-    rcases hvf with rfl | rfl | rfl | rfl <;>
-      norm_num [faceVertex] at hvg ⊢
+    norm_num [faceVertex]
 
 def OriginalHinge (place : Fin 7 → Plane → Plane) (f g : Fin 7) : Prop :=
   ∃ v, v ∈ faceCycle f ∧ v ∈ faceCycle g ∧
@@ -347,7 +331,7 @@ theorem no_connected_original_hinge_layout
   have hcolor : ∀ g, Relation.ReflTransGen (OriginalHinge place) (0 : Fin 7) g → Light g := by
     intro g h
     induction h with
-    | refl => decide
+    | refl => norm_num [Light]
     | tail _ hstep ih => exact (originalHinge_preserves_color place hrigid hdis hstep).mp ih
   have hbad := hcolor 6 hpath
   norm_num [Light] at hbad

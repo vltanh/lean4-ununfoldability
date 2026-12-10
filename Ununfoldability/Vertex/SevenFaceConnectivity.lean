@@ -183,6 +183,7 @@ theorem deletionNext_valid : ∀ (a b : Fin 11) (u : Fin 10),
         orderedPair u.val (deletionNext a b u).val ∈ surfaceIncidence.edges) := by
   decide
 
+set_option maxRecDepth 8192 in
 theorem deletionWalkEnd_five : ∀ (a b : Fin 11) (u : Fin 10),
     u.val ≠ a.val → u.val ≠ b.val →
       deletionWalkEnd a b 5 u = deletionRoot a b := by
@@ -248,7 +249,6 @@ private theorem deletionWalk_reachable (removed : Finset Nat) (a b : Fin 11)
           u.val (deletionNext a b u).val := by
         rcases hstep with heq | hedge
         · rw [heq]
-          exact .refl
         · exact .single ⟨u.isLt, (deletionNext a b u).isLt,
             huRemoved, hvRemoved, hedge⟩
       exact hwalk.trans (ih (deletionNext a b u) hva hvb)
@@ -287,4 +287,3 @@ theorem surfaceIncidence_threeConnected : ThreeConnected surfaceIncidence := by
 end Ununfoldability.Vertex.SevenFace
 
 end
-

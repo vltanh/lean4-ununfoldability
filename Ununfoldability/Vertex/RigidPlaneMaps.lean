@@ -259,8 +259,9 @@ theorem kite_overlaps_rigid_pentagon_edges (B : Set Plane)
   · rw [h]
     exact kite_overlaps_rotated_pentagon_edges B hB hX hZ hWX d
   · rw [h]
-    simpa only [Set.image_image, Function.comp_def] using
-      kite_overlaps_reflected_pentagon_edges B hB hX hZ hWX d
+    have hoverlap := kite_overlaps_reflected_pentagon_edges B hB hX hZ hWX d
+    change (interior kiteRegion ∩ interior (kiteReflection '' (d.rotate '' B))).Nonempty at hoverlap
+    simpa only [Set.image_image, Function.comp_def] using hoverlap
 
 /-- Unconditional overlap for the actual intact pentagon under an arbitrary
 rigid map fixing its original `Y` hinge. -/

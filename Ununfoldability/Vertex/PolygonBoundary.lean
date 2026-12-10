@@ -213,7 +213,7 @@ theorem polygonBoundary_reverse (cycle : List Nat) (point : Nat → Plane) :
 theorem SimplePolygonBoundary.reverse {cycle : List Nat} {point : Nat → Plane}
     (h : SimplePolygonBoundary cycle point) : SimplePolygonBoundary cycle.reverse point := by
   refine ⟨by simpa only [List.length_reverse] using h.length_ge_three,
-    h.cycle_nodup.reverse, ?_, ?_⟩
+    List.nodup_reverse.mpr h.cycle_nodup, ?_, ?_⟩
   · simpa only [List.toFinset_reverse] using h.vertex_inj
   · intro i hi k hk hik p hpi hpk
     have hi' : i < cycle.length := by simpa only [List.length_reverse] using hi
@@ -223,7 +223,7 @@ theorem SimplePolygonBoundary.reverse {cycle : List Nat} {point : Nat → Plane}
     have hjl : j ≠ l := by
       intro heq
       apply hik
-      apply cycle_getD_injective h.cycle_nodup.reverse hi hk
+      apply cycle_getD_injective (List.nodup_reverse.mpr h.cycle_nodup) hi hk
       rw [hstart, hstart', heq]
     have hpj : p ∈ polygonEdge cycle point j := by
       simpa only [polygonEdge, hstart, hend,
@@ -381,10 +381,14 @@ theorem SimplePolygonBoundary.boundary_segments_meet
   obtain ⟨j, hj, hendsJ⟩ := (boundaryEdge_true_iff cycle w z).mp hwz
   have hsetI : ({cycle.getD i 0, cycle.getD ((i + 1) % cycle.length) 0} : Finset Nat) =
       {u, v} := by
-    rcases hendsI with ⟨hIu, hIv⟩ | ⟨hIv, hIu⟩ <;> simp [hIu, hIv, Finset.pair_comm]
+    rcases hendsI with ⟨hIu, hIv⟩ | ⟨hIv, hIu⟩
+    · rw [hIu, hIv]
+    · rw [hIu, hIv, Finset.pair_comm]
   have hsetJ : ({cycle.getD j 0, cycle.getD ((j + 1) % cycle.length) 0} : Finset Nat) =
       {w, z} := by
-    rcases hendsJ with ⟨hJw, hJz⟩ | ⟨hJz, hJw⟩ <;> simp [hJw, hJz, Finset.pair_comm]
+    rcases hendsJ with ⟨hJw, hJz⟩ | ⟨hJz, hJw⟩
+    · rw [hJw, hJz]
+    · rw [hJw, hJz, Finset.pair_comm]
   have hij : i ≠ j := by
     intro heq
     apply hne

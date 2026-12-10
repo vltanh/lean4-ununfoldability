@@ -60,8 +60,10 @@ namespace PolygonRegion
 
 variable {cycle : List Nat} (P : PolygonRegion cycle)
 
+include P in
 theorem cycle_nodup : cycle.Nodup := P.simple_boundary.cycle_nodup
 
+include P in
 theorem cycle_length_ge_three : 3 ≤ cycle.length := P.simple_boundary.length_ge_three
 
 theorem vertex_inj : Set.InjOn P.vertex (cycle.toFinset : Set Nat) :=
@@ -153,6 +155,7 @@ def affineImage (e : Plane ≃ᵃ[ℝ] Plane) : PolygonRegion cycle := by
   · intro p hp
     obtain ⟨q, hq, rfl⟩ := hp
     have hmem := Set.mem_image_of_mem e (P.hull_containment hq)
+    change e q ∈ e.toAffineMap '' convexHull ℝ (P.vertex '' (cycle.toFinset : Set Nat)) at hmem
     rw [e.toAffineMap.image_convexHull, Set.image_image] at hmem
     exact hmem
 

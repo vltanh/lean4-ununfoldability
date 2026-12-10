@@ -82,7 +82,7 @@ theorem normalized_kite_iff (u v : ℝ) :
     show 5 * (kiteHeight * v) = kiteHeight * (5 * v) by ring,
     show kiteHeight * v + kiteHeight * |u| = kiteHeight * (v + |u|) by ring,
     show 4 * kiteHeight = kiteHeight * 4 by ring,
-    mul_le_mul_left kiteHeight_pos, mul_le_mul_left kiteHeight_pos]
+    mul_le_mul_iff_of_pos_left kiteHeight_pos, mul_le_mul_iff_of_pos_left kiteHeight_pos]
   rcases le_total 0 u with hu | hu
   · rw [abs_of_nonneg hu]
     constructor
@@ -139,8 +139,8 @@ theorem canonicalLightChart_inverse (p : Space)
     canonicalLightChart (lightInverse p) = p := by
   have hx : p 0 = (3 * p 1 + 3 * p 2 - 10) / 5 := by linarith
   funext i
-  fin_cases i <;> dsimp [canonicalLightChart, spatialFrameChart, lightInverse] <;>
-    simp only [hx] <;> field_simp [ne_of_gt kiteHeight_pos] <;> ring
+  fin_cases i <;> simp [canonicalLightChart, lightInverse, hx] <;>
+    field_simp [ne_of_gt kiteHeight_pos] <;> ring
 
 theorem canonicalLightChart_image : canonicalLightChart '' kiteRegion = rawLightRegion := by
   ext p
@@ -162,8 +162,7 @@ theorem darkInverse_chart (p : Plane) : darkInverse (canonicalDarkChart p) = p :
 theorem canonicalDarkChart_inverse (p : Space) (hplane : p 0 = 0) :
     canonicalDarkChart (darkInverse p) = p := by
   funext i
-  fin_cases i <;> dsimp [canonicalDarkChart, spatialFrameChart, darkInverse] <;>
-    simp only [hplane] <;> ring
+  fin_cases i <;> simp [canonicalDarkChart, darkInverse, hplane] <;> ring
 
 theorem canonicalDarkChart_image : canonicalDarkChart '' pentagonRegion = rawDarkRegion := by
   ext p
@@ -221,13 +220,13 @@ theorem canonicalBaseChart_image : canonicalBaseChart '' baseRegion = rawBaseReg
   rw [baseRegion, canonicalBaseChart.image_convexHull, rawBaseRegion_eq_hull]
   have h0 : canonicalBaseChart (0, 0) = rawPoint 7 := by
     funext i
-    fin_cases i <;> dsimp [canonicalBaseChart, spatialFrameChart, rawPoint] <;> ring
+    fin_cases i <;> norm_num [canonicalBaseChart, rawPoint] <;> ring
   have h1 : canonicalBaseChart (22, 0) = rawPoint 8 := by
     funext i
-    fin_cases i <;> dsimp [canonicalBaseChart, spatialFrameChart, rawPoint] <;> ring
+    fin_cases i <;> norm_num [canonicalBaseChart, rawPoint] <;> ring
   have h2 : canonicalBaseChart (11, 11 * rootThree) = rawPoint 9 := by
     funext i
-    fin_cases i <;> dsimp [canonicalBaseChart, spatialFrameChart, rawPoint] <;>
+    fin_cases i <;> norm_num [canonicalBaseChart, rawPoint] <;>
       field_simp [ne_of_gt rootThree_pos] <;> ring
   simp [Set.image_insert_eq, h0, h1, h2]
 
@@ -274,7 +273,7 @@ theorem surfaceChart_eq_scale_rawChart (f : Fin 7) (p : Plane) :
     surfaceChart f p = spatialScale (rawChart f p) := by
   rw [spatialScale_apply]
   fin_cases f <;> funext i <;> fin_cases i <;>
-    dsimp [surfaceChart, spatialFrameChart, chartOrigin, chartU, chartV,
+    simp [surfaceChart, chartOrigin, chartU, chartV,
       rawChart, cycleSpace, canonicalLightChart, canonicalDarkChart, canonicalBaseChart] <;>
         field_simp [ne_of_gt kiteHeight_pos, ne_of_gt rootThree_pos] <;> ring
 
@@ -319,12 +318,23 @@ theorem mem_rawRegion_five (p : Space) :
   rw [cycleSpace_mem_image]
   rfl
 
+private theorem unionGauge_rotate (p q : Space)
+    (h0 : q 0 = p 2) (h1 : q 1 = p 0) (h2 : q 2 = p 1) :
+    unionGauge q = unionGauge p := by
+  have hsum : coordinateSum q = coordinateSum p := by
+    rw [coordinateSum, coordinateSum, h0, h1, h2]
+    ac_rfl
+  unfold unionGauge tetraGaugeU tetraGaugeV bottomForm slopingForm
+  rw [hsum, h0, h1, h2]
+  ac_rfl
+
 theorem unionGauge_cycle_center (i : Fin 3) (p : Space) :
     unionGauge (cycleSpace i p - rawCenter) = unionGauge (p - rawCenter) := by
-  fin_cases i <;>
-    simp [cycleSpace, unionGauge, tetraGaugeU, tetraGaugeV, bottomForm, slopingForm,
-      coordinateSum, rawCenter, add_assoc, add_comm, add_left_comm,
-      max_assoc, max_comm, max_left_comm]
+  fin_cases i
+  · rfl
+  · exact unionGauge_rotate _ _ rfl rfl rfl
+  · exact (unionGauge_rotate (cycleSpace 1 p - rawCenter) _ rfl rfl rfl).trans
+      (unionGauge_rotate _ _ rfl rfl rfl)
 
 theorem rawLightRegion_subset_radial : rawLightRegion ⊆ rawRadialCarrier := by
   intro p hp

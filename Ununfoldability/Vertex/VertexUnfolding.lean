@@ -220,9 +220,11 @@ def componentIndicator (f : Fin S.incidence.faces.length) : C.Space → Bool := 
 theorem continuous_componentIndicator (f : Fin S.incidence.faces.length) :
     Continuous (C.componentIndicator f) := by
   classical
-  apply continuous_quot_lift
-  apply continuous_sigma
+  unfold componentIndicator
+  apply continuous_quot_lift (r := C.Identifies)
+  apply (continuous_sigma_iff (X := Bool)).mpr
   intro g
+  change Continuous (fun _ : (S.polygon g).region => decide (Relation.ReflTransGen C.Adjacent f g))
   exact continuous_const
 
 /-- Actual topological connectivity forces the graph of retained original
@@ -317,9 +319,12 @@ theorem placement_agreement {x y : S.FacePoint} (h : U.cut.Identifies x y) :
       euclideanSq_preserving_combo (U.place e.first) (U.rigid e.first)
         (1 - t) t (by ring),
       euclideanSq_preserving_combo (U.place e.second) (U.rigid e.second)
-        (1 - t) t (by ring),
-      U.corner_agreement e.firstStart e.secondStart (U.cut.endpoints e he).1,
-      U.corner_agreement e.firstFinish e.secondFinish (U.cut.endpoints e he).2]
+        (1 - t) t (by ring)]
+    have hstart := U.corner_agreement e.firstStart e.secondStart (U.cut.endpoints e he).1
+    have hfinish := U.corner_agreement e.firstFinish e.secondFinish (U.cut.endpoints e he).2
+    simpa only [PolyhedralSurface.CommonEdge.firstStart, PolyhedralSurface.CommonEdge.secondStart,
+      PolyhedralSurface.CommonEdge.firstFinish, PolyhedralSurface.CommonEdge.secondFinish] using
+      congrArg₂ (fun p q => (1 - t) • p + t • q) hstart hfinish
 
 def planarMap : U.cut.Space → Plane :=
   Quot.lift (fun x : S.FacePoint => U.place x.1 x.2.val)

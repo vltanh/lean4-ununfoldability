@@ -34,10 +34,18 @@ def surface : PolyhedralSurface where
   chart_isometric := surfaceChart_isometric
   chart_vertex := by
     intro f v hv
-    simpa only [surfacePolygon_vertex] using surfaceChart_vertex f v hv
+    let index : Fin 7 := f
+    exact (congrArg (surfaceChart index) (surfacePolygon_vertex index v)).trans
+      (surfaceChart_vertex index v hv)
   pair_intersection := by
     intro f g hfg
-    simpa only [surfacePolygon_region] using surfaceChart_pair_intersection f g hfg
+    let first : Fin 7 := f
+    let second : Fin 7 := g
+    have hf := congrArg (fun region : Set Plane => surfaceChart first '' region)
+      (surfacePolygon_region first)
+    have hg := congrArg (fun region : Set Plane => surfaceChart second '' region)
+      (surfacePolygon_region second)
+    exact (congrArg₂ (· ∩ ·) hf hg).trans (surfaceChart_pair_intersection first second hfg)
   sphere := by
     have h : (⋃ f : Fin 7, surfaceChart f '' (surfacePolygon f).region) =
         ⋃ f : Fin 7, surfaceChart f '' planarRegion f := by

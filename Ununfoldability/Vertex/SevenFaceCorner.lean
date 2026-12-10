@@ -100,10 +100,10 @@ theorem mem_interior_pentagon_of_strict {p : Plane}
     (q.2 < 4 * q.1 ∨ 4 * q.1 + q.2 < -16)}
   have ho : IsOpen U := by
     exact (isOpen_lt continuous_const continuous_snd).inter
-      ((isOpen_lt (by fun_prop) continuous_const).inter
-        ((isOpen_lt (by fun_prop) continuous_const).inter
-          ((isOpen_lt continuous_snd (by fun_prop)).union
-            (isOpen_lt (by fun_prop) continuous_const))))
+      ((isOpen_lt (f := fun q : Plane => q.1 + q.2) (by fun_prop) continuous_const).inter
+        ((isOpen_lt (f := fun q : Plane => q.2 - q.1) (by fun_prop) continuous_const).inter
+          ((isOpen_lt (g := fun q : Plane => 4 * q.1) continuous_snd (by fun_prop)).union
+            (isOpen_lt (f := fun q : Plane => 4 * q.1 + q.2) (by fun_prop) continuous_const))))
   have hsub : U ⊆ pentagonRegion := by
     rintro q ⟨h0, h1, h2, h3⟩
     exact (mem_pentagonRegion_iff q).mpr
@@ -181,26 +181,26 @@ theorem dot_sq_add_det_sq (p q : Plane) :
 /-- The exact cosine bound for the narrow cone, proved without angles. -/
 theorem narrowCone_dot_bound {p q : Plane} (hp : p ∈ narrowCone) (hq : q ∈ narrowCone) :
     225 * (planeNormSq p * planeNormSq q) ≤ 289 * planeDot p q ^ 2 := by
-  have hp₋ : 0 ≤ p.2 - 4 * p.1 := by
+  have hp_sub : 0 ≤ p.2 - 4 * p.1 := by
     have := le_abs_self p.1
     change 4 * |p.1| ≤ p.2 at hp
     linarith
-  have hp₊ : 0 ≤ p.2 + 4 * p.1 := by
+  have hp_add : 0 ≤ p.2 + 4 * p.1 := by
     have := neg_le_abs p.1
     change 4 * |p.1| ≤ p.2 at hp
     linarith
-  have hq₋ : 0 ≤ q.2 - 4 * q.1 := by
+  have hq_sub : 0 ≤ q.2 - 4 * q.1 := by
     have := le_abs_self q.1
     change 4 * |q.1| ≤ q.2 at hq
     linarith
-  have hq₊ : 0 ≤ q.2 + 4 * q.1 := by
+  have hq_add : 0 ≤ q.2 + 4 * q.1 := by
     have := neg_le_abs q.1
     change 4 * |q.1| ≤ q.2 at hq
     linarith
-  have hAC := mul_nonneg hp₋ hq₋
-  have hAD := mul_nonneg hp₋ hq₊
-  have hBC := mul_nonneg hp₊ hq₋
-  have hBD := mul_nonneg hp₊ hq₊
+  have hAC := mul_nonneg hp_sub hq_sub
+  have hAD := mul_nonneg hp_sub hq_add
+  have hBC := mul_nonneg hp_add hq_sub
+  have hBD := mul_nonneg hp_add hq_add
   have hminus : 0 ≤ 8 * planeDot p q - 15 * planeDet p q := by
     dsimp [planeDot, planeDet]
     nlinarith

@@ -55,8 +55,10 @@ theorem mem_interior_kite_of_strict {p : Plane}
   let U : Set Plane := {q | -kiteHeight * |q.1| < 5 * q.2 ∧
     q.2 + kiteHeight * |q.1| < 4 * kiteHeight}
   have ho : IsOpen U := by
-    exact (isOpen_lt (by fun_prop) (by fun_prop)).inter
-      (isOpen_lt (by fun_prop) continuous_const)
+    exact (isOpen_lt (f := fun q : Plane => -kiteHeight * |q.1|)
+      (g := fun q : Plane => 5 * q.2) (by fun_prop) (by fun_prop)).inter
+      (isOpen_lt (f := fun q : Plane => q.2 + kiteHeight * |q.1|)
+        (by fun_prop) continuous_const)
   have hsub : U ⊆ kiteRegion := fun _ h => ⟨h.1.le, h.2.le⟩
   exact interior_maximal hsub ho ⟨hl, hu⟩
 
@@ -97,7 +99,8 @@ theorem ray_mem_missingCone_of_disjoint {B : Set Plane} {q : Plane}
   let t : ℝ := kiteHeight / den
   have hden : 0 < den := by
     dsimp [den]
-    positivity
+    exact add_pos_of_nonneg_of_pos
+      (add_nonneg (abs_nonneg _) (mul_nonneg kiteHeight_pos.le (abs_nonneg _))) kiteHeight_pos
   have ht : 0 < t := div_pos kiteHeight_pos hden
   have ht1 : t ≤ 1 := by
     apply (div_le_one hden).mpr
