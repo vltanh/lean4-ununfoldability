@@ -1,0 +1,51 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,tabularx,graphicx,placeins}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Edge and vertex ununfoldability of polyhedra},
+  pdfauthor={The-Anh Vu-Le}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ang}{\angle}
+\newcommand{\lean}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\supplement}[2]{\href{run:../proof/#1.pdf}{#2}}
+\graphicspath{{../figures/}}
+
+\title{Edge and vertex ununfoldability of polyhedra}
+\author{The-Anh Vu-Le}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Among embedded polyhedra with the incidence structure of a convex
+polyhedron, allowing concave faces, the sharp minima for edge
+ununfoldability are five vertices, eight edges, and five faces.
+A concave quadrangular pyramid realizes all three minima, and the
+obstruction persists under arbitrary longitudinal stretches.
+The same pyramid unfolds at its vertices. For vertex ununfoldability
+the sharp face minimum is seven. A star-shaped realization of a
+once-truncated cube gives the upper bound, and strip constructions for
+the small incidence types give the lower bound. For every positive
+integer $k$ we construct a surface with $6k+2$ maximal planar faces
+for which exactly $k+1$ intact-face components are necessary and
+sufficient. Lean checks the edge obstruction for the normalized pyramid
+family in a rigid tree model.
+\end{abstract}
+
+\input{sections/introduction}
+\input{sections/edge}
+\input{sections/vertex}
+\input{sections/prior-work}
+\input{sections/verification}
+\FloatBarrier
+\input{references}
+
+\end{document}

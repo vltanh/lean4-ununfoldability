@@ -1,0 +1,36 @@
+\section{Lean verification}\label{sec:verification}
+
+The Lean statements concern rigid edge-tree placements of the explicit
+pyramid in Theorem~\ref{thm:edge}. For $r>0$, the spatial map is
+$(x,y,z)\mapsto(x,\sqrt r\,y,\sqrt r\,z)$. A planar point $(X,Y)$ in
+normalized coordinates represents $(X,\sqrt r\,Y)$, so squared planar
+distance is $\Delta X^2+r\Delta Y^2$. The model fixes the base and
+requires the two hinge endpoints, the three triangle lengths and the
+strict outward side for every child face.
+
+The Lean geometry proves that these data uniquely determine the child
+point. Induction from the base then identifies any rigid tree
+placement with the canonical development. A finite enumeration covers
+every rooted dual tree. Over each closed rational cell in a cover of
+$[0,1]$, the certificate gives a point strictly inside triangles of
+distinct original faces for each tree. Exact interval arithmetic
+certifies the orientation inequalities uniformly over the cell.
+The endpoint $r=0$ belongs to the arithmetic cover. The physical
+family uses $0<r\le1$.
+
+The namespace \lean{UnunfoldabilityChallenge} contains the following
+declarations.
+\begin{itemize}
+\item \lean{edgeCounterexample}, the integer-coordinate pyramid.
+\item \lean{family_edgeCounterexample}, the normalized real family.
+\end{itemize}
+The statements are in \lean{Palomar.Challenge} and the proofs are in
+\lean{Palomar.Solution}.
+The geometric interpretation of the coordinate model starts with a
+dual spanning tree of a conventional unfolding. Fix the base by a
+planar isometry. At a retained edge, both faces contain a one-sided
+neighborhood of any interior point of the edge. Disjoint interiors
+force those neighborhoods onto opposite sides, which gives the
+outward-side condition. Embeddedness, this extraction of a rigid tree
+net, the sharp minima, and the vertex results are mathematical
+proofs in the manuscript and its supplements.
