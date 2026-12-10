@@ -38,7 +38,14 @@ def alternatives : List Alternative := [
 theorem alternatives_checked : HasAlternativeTrailsWith
     (fun t => IsRotationSystem entry.incidence rotations ∧ NoninterlacingTrail rotations t)
     entry.incidence (modelTable entry.incidence) original alternatives := by
-  decide +kernel
+  have hvalid : HasAlternativeTrails entry.incidence (modelTable entry.incidence)
+      original alternatives := by decide +kernel
+  have hr : IsRotationSystem entry.incidence rotations :=
+    (checkRotationSystem_iff _ _).mp (by decide +kernel)
+  refine ⟨hvalid.1, fun w hw => ⟨hvalid.2 w hw, hr, ?_⟩⟩
+  apply (checkNoninterlacingTrail_iff _ _).mp
+  exact List.all_eq_true.mp (by decide +kernel :
+    alternatives.all (fun w => checkNoninterlacingTrail rotations w.trail) = true) w hw
 
 def firstFace : Fin entry.incidence.faces.length := ⟨0, by decide⟩
 

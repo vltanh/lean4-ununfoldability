@@ -87,6 +87,9 @@ def supportTrailOriginalCut {rotations : VertexRotations}
       (S.face_labels_bounded c.face c.vertex c.on_face) he
       (fun hh => hcd (cornerToTrail_injective h.1 hh))
       (fun hh => hef (cornerToTrail_injective h.1 hh)) hc hf
+    change ¬ ChordsInterlace (rotations.getD c.vertex [])
+      (cornerChord (cornerToTrail h.1 c) (cornerToTrail h.1 d))
+      (cornerChord (cornerToTrail h.1 e) (cornerToTrail h.1 f)) at hn
     simpa only [cornerChord_toTrail] using hn
   retained := fun _ => False
   endpoints := by intro e he; exact False.elim he
@@ -163,6 +166,7 @@ theorem cornerPosition_toTrail (ht : IsSupportTrail S.incidence table a t)
   change place ((trailFaceEquiv ht).symm c.face)
       (S.geometry.vertex (trailFace ht ((trailFaceEquiv ht).symm c.face)) c.vertex) = _
   rw [trailFace_inverse ht]
+  rfl
 
 /-- Every geometrically supported checked noncrossing trail supplies a
 witness of the unrestricted whole-face vertex-unfolding definition. -/

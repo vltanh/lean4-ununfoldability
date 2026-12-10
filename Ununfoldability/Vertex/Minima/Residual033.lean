@@ -21,6 +21,8 @@ namespace Ununfoldability.Vertex.Minima.Residual033
 open Set ResidualData
 
 abbrev incidence : Incidence := residual25.incidence
+
+local instance : NeZero incidence.faces.length := ⟨by decide +kernel⟩
 abbrev table : List (List Model) := refinementTable incidence residual25.original
 def assignment : Assignment := List.replicate incidence.faces.length 0
 
@@ -38,9 +40,11 @@ theorem models_supported (geom : FaceGeometry incidence)
   exact (hhull f).pairs_supported p (hpairs f hp)
 
 theorem alternatives_valid : HasAlternativeTrails incidence table assignment residual25.alternatives := by
+  have hchecked := residual25_checked
+  unfold checkResidualEntry at hchecked
   obtain ⟨code, hcode, hvalid⟩ := checkResidualRows_sound residual25 table
     (assignmentsFor table) residual25.outcomes
-    (Bool.and_eq_true_iff.mp (Bool.and_eq_true_iff.mp residual25_checked).2).2
+    (Bool.and_eq_true_iff.mp (Bool.and_eq_true_iff.mp hchecked).2).2
     assignment (by decide +kernel)
   have heq : code = 3 := by simpa only [residual25, List.mem_singleton] using hcode
   subst code
@@ -121,7 +125,11 @@ theorem extra_supported
   have hpoint65 := h6.spatial_equation point (chart 6) (hchart 6) (by decide) hsum65 hlocal65
   have h1hull : point 1 ∈ convexHull ℝ ({point 3, point 0, point 8} : Set Space) := by
     have h := h4.spatial_mem point (chart 4) (hchart 4) (v := 1) (by decide)
-    simpa only [Set.insert_comm (point 8) (point 0)] using h
+    have he : ({point 3, point 0, point 8} : Set Space) = {point 3, point 8, point 0} := by
+      ext x
+      simp only [Set.mem_insert_iff, Set.mem_singleton_iff]
+      tauto
+    rwa [he]
   have h1notch : point 1 ∈ convexHull ℝ ({point 8, point 6, point 5} : Set Space) := by
     apply mem_triangle_of_combination hp.le hr.le hq.le (by linarith)
     simpa only [add_comm, add_left_comm, add_assoc] using hnotch
@@ -142,7 +150,7 @@ theorem extra_supported
     · exact h0plane
   have hplane : ∀ i ∈ ([0, 1, 2, 3, 5, 6, 8] : List (Fin 9)), point i.val ∈ reference := by
     intro i hi
-    simp only [List.mem_cons, List.mem_singleton] at hi
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hi
     rcases hi with rfl | rfl | rfl | rfl | rfl | rfl | rfl
     · exact h0plane
     · exact convexHull_subset_affineSpan _ h1hull
@@ -162,8 +170,10 @@ theorem extra_supported
     apply v033_flat_alternative_of_spatial_relations (fun i : Fin 9 => point i.val)
       hspan reference ⟨point 0, h0plane⟩ (affineSpan_triangle_space_ne_top _ _ _) hplane
       a3 b3 c3 b1 a1 c1 b5 a5 c5 hsum3 (by linarith) (by linarith) hpoint3
-    · simpa only [add_comm, add_left_comm, add_assoc] using hpoint1
-    · simpa only [add_comm, add_left_comm, add_assoc] using hpoint5
+    · change point 1 = b1 • point 6 + a1 • point 8 + c1 • point 7
+      simpa only [add_comm, add_left_comm, add_assoc] using hpoint1
+    · change point 5 = b5 • point 6 + a5 • point 8 + c5 • point 7
+      simpa only [add_comm, add_left_comm, add_assoc] using hpoint5
   have hc3zero : c3 = 0 := hflat.resolve_right (fun h => hc1zero h.1)
   exact ⟨residual25.alternatives.getD 0 default, by decide +kernel, by decide +kernel,
     h5.support_of_local_combination ha3.le hb3.le hsum3 hlocal3 hc3zero⟩

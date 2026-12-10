@@ -21,6 +21,8 @@ namespace Ununfoldability.Vertex.Minima.Residual057
 open Set ResidualData
 
 abbrev incidence : Incidence := residual26.incidence
+
+local instance : NeZero incidence.faces.length := ⟨by decide +kernel⟩
 abbrev table : List (List Model) := refinementTable incidence residual26.original
 def assignment : Assignment := List.replicate incidence.faces.length 0
 
@@ -38,9 +40,11 @@ theorem models_supported (geom : FaceGeometry incidence)
   exact (hhull f).pairs_supported p (hpairs f hp)
 
 theorem alternatives_valid : HasAlternativeTrails incidence table assignment residual26.alternatives := by
+  have hchecked := residual26_checked
+  unfold checkResidualEntry at hchecked
   obtain ⟨code, hcode, hvalid⟩ := checkResidualRows_sound residual26 table
     (assignmentsFor table) residual26.outcomes
-    (Bool.and_eq_true_iff.mp (Bool.and_eq_true_iff.mp residual26_checked).2).2
+    (Bool.and_eq_true_iff.mp (Bool.and_eq_true_iff.mp hchecked).2).2
     assignment (by decide +kernel)
   have heq : code = 3 := by simpa only [residual26, List.mem_singleton] using hcode
   subst code
@@ -143,7 +147,7 @@ theorem extra_supported
   have h5plane : point 5 ∈ reference := mem_affineSpan ℝ (by simp)
   have hplane : ∀ i ∈ ([0, 3, 4, 5] : List (Fin 9)), point i.val ∈ reference := by
     intro i hi
-    simp only [List.mem_cons, List.mem_singleton] at hi
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hi
     rcases hi with rfl | rfl | rfl | rfl
     · exact h0plane
     · exact h3plane
@@ -155,11 +159,14 @@ theorem extra_supported
       a alpha beta ell b c d e f p q r c0 b0 a0
       ha (by linarith) hb hc he hf hp hq
       (by linarith) hsum5 (by linarith) (by linarith) (by linarith)
-    · simpa only [add_comm, add_left_comm, add_assoc] using hpoint6
+    · change point 6 = a • point 1 + alpha • point 4 + beta • point 5
+      simpa only [add_comm, add_left_comm, add_assoc] using hpoint6
     · exact hpoint5
-    · simpa only [add_comm, add_left_comm, add_assoc] using hpoint1
+    · change point 1 = d • point 6 + e • point 7 + f • point 8
+      simpa only [add_comm, add_left_comm, add_assoc] using hpoint1
     · exact hnotch
-    · simpa only [add_comm, add_left_comm, add_assoc] using hpoint0
+    · change point 0 = c0 • point 2 + b0 • point 1 + a0 • point 3
+      simpa only [add_comm, add_left_comm, add_assoc] using hpoint0
   have hczero : c = 0 := hflat.resolve_right hc0zero
   exact ⟨residual26.alternatives.getD 0 default, by decide +kernel, by decide +kernel,
     h4.support_of_local_combination hell.le hb.le hsum5 hlocal5 hczero⟩

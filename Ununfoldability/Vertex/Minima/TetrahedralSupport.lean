@@ -152,7 +152,8 @@ theorem exists_nonnegative_reference_height
       apply convexHull_min ?_ reference.convex (hglobal v (Finset.mem_range.mp hv))
       rintro _ ⟨w, hw, rfl⟩
       by_cases heq : w = apex
-      · simpa only [heq] using hp
+      · subst w
+        exact hp
       · exact hplane w hw heq
     have hle : affineSpan ℝ (point '' (Finset.range n : Set Nat)) ≤ reference :=
       affineSpan_le.mpr hvertices
@@ -170,10 +171,10 @@ theorem exists_nonnegative_reference_height
     apply convexHull_min ?_ hconvex (hglobal v hv)
     rintro _ ⟨w, hw, rfl⟩
     by_cases heq : w = apex
-    · simpa only [heq] using hpos.le
+    · subst w
+      exact hpos.le
     · change 0 ≤ height (point w)
       rw [hzero _ (hplane w hw heq)]
-      exact le_rfl
   rcases lt_or_gt_of_ne hneheight with hneg | hpos
   · have hzero' : ∀ p ∈ reference, (-height) p = 0 := by
       intro p hp

@@ -61,11 +61,15 @@ theorem geometricSupportPair_of_functional {g : Incidence}
       ext <;> simp
     calc
       L p = L (p.1 • ((1, 0) : Plane) + p.2 • ((0, 1) : Plane)) := congrArg L hp
-      _ = d.1 * p.1 + d.2 * p.2 := by simp [d, mul_comm]
+      _ = d.1 * p.1 + d.2 * p.2 := by
+        rw [map_add, map_smul, map_smul]
+        change p.1 * d.1 + p.2 * d.2 = _
+        ring
   have hd : d ≠ 0 := by
     intro hz
     apply hL
-    ext p
+    apply ContinuousLinearMap.ext
+    intro p
     rw [hrepr]
     simp [hz]
   refine ⟨d, hd, ?_, ?_⟩
@@ -156,7 +160,9 @@ theorem exists_geometric_triangular_model {g : Incidence}
   have hbc : b ≠ c := by
     intro h
     apply harea
-    simp [h, planarArea]
+    rw [h]
+    unfold planarArea
+    ring
   obtain ⟨hsab, hsbc, hsca⟩ := triangle_all_three_strict_support_pairs harea
   have hsab' := geometricSupportPair_of_strictAntipodal geom f a b _ hface hsab
   have hsbc' := geometricSupportPair_of_strictAntipodal geom f b c _ hface hsbc
@@ -304,7 +310,9 @@ theorem exists_admissible_model_selection (table : List (List Model))
     refine ⟨j.val :: a, ⟨j.isLt, ha⟩, ?_⟩
     intro i hi
     cases i with
-    | zero => simpa [selectedModel, hget] using hPm
+    | zero =>
+      change P 0 (ms.getD j.val default)
+      rwa [hget]
     | succ i =>
       have hi' : i < rest.length := by simpa using hi
       simpa [selectedModel] using hPa i hi'
@@ -519,7 +527,8 @@ theorem exists_realized_strict_model_of_actual_triangle {g : Incidence}
     rw [hhull]
     simp only [Finset.mem_insert, Finset.mem_singleton] at hx' ⊢
     rcases hx' with rfl | rfl | rfl <;> tauto
-  simpa only [← coe_hullVertices] using hmem
+  rw [← coe_hullVertices]
+  exact Finset.mem_coe.mpr hmem
 
 theorem exists_realized_extreme_model_of_actual_triangle {g : Incidence}
     (geom : FaceGeometry g) (f : Fin g.faces.length)

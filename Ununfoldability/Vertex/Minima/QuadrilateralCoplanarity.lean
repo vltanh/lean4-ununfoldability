@@ -141,9 +141,9 @@ theorem fourth_extreme_point_mem_affineSubspace
         openSegment ℝ (chart (p k)) (chart (p l))).Nonempty := by
     obtain ⟨z, hz, hz'⟩ := hcross
     refine ⟨chart z, ?_, ?_⟩
-    · rw [← AffineMap.image_openSegment]
+    · rw [← image_openSegment]
       exact ⟨z, hz, rfl⟩
-    · rw [← AffineMap.image_openSegment]
+    · rw [← image_openSegment]
       exact ⟨z, hz', rfl⟩
   rcases four_planar_extreme_points_cross p hinjective hextreme with h | h | h
   · exact fourth_mem_of_crossing reference h0 h1 h2 (hmap h)
@@ -293,7 +293,7 @@ theorem quadrilateral_adjacent_geometric_support
         intro q hq
         rcases hq with rfl | rfl | rfl | rfl
         · exact ⟨le_rfl, hy⟩
-        · simpa only [← hequal] using (show L (p 0) ≤ L (p 0) ∧ L (p 0) ≤ L (p 3) from ⟨le_rfl, hy⟩)
+        · exact ⟨hequal.le, hequal.symm.le.trans hy⟩
         · exact ⟨hd, hdy⟩
         · exact ⟨hy, le_rfl⟩
       exact Or.inl (geometricSupportPair_of_functional geom f a y L hL
@@ -306,9 +306,9 @@ theorem quadrilateral_adjacent_geometric_support
         intro q hq
         rcases hq with rfl | rfl | rfl | rfl
         · exact ⟨hequal.symm.le, hd⟩
-        · exact ⟨le_rfl, by simpa only [← hequal] using hd⟩
-        · exact ⟨by simpa only [← hequal] using hd, le_rfl⟩
-        · exact ⟨by simpa only [← hequal] using hy, hyd⟩
+        · exact ⟨le_rfl, hequal.symm.le.trans hd⟩
+        · exact ⟨hequal.symm.le.trans hd, le_rfl⟩
+        · exact ⟨hequal.symm.le.trans hy, hyd⟩
       exact geometricSupportPair_of_functional geom f b d L hL
         (fun z hz => (hbounds z hz).1) (fun z hz => (hbounds z hz).2)
   rcases le_total (L (p 0)) (L (p 2)) with hd | hd
@@ -340,15 +340,15 @@ theorem local_coplanarity_of_quadrilateral_hull
         (openSegment_subset_segment ℝ _ _ hz01) (openSegment_subset_segment ℝ _ _ hz23))
     · apply Or.inl
       refine ⟨chart z, ?_, ?_⟩
-      · rw [← AffineMap.image_openSegment]
+      · rw [← image_openSegment]
         exact ⟨z, hz02, rfl⟩
-      · rw [← AffineMap.image_openSegment]
+      · rw [← image_openSegment]
         exact ⟨z, hz13, rfl⟩
     · apply Or.inr
       refine ⟨chart z, ?_, ?_⟩
-      · rw [← AffineMap.image_openSegment]
+      · rw [← image_openSegment]
         exact ⟨z, hz12, rfl⟩
-      · rw [← AffineMap.image_openSegment]
+      · rw [← image_openSegment]
         exact ⟨z, hz03, rfl⟩
   by_contra hd
   let reference : AffineSubspace ℝ Space :=

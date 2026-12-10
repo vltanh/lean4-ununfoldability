@@ -268,9 +268,10 @@ theorem cornerCopy_eq_hinge_iff
     · exact Or.inl h.symm
     · exact Or.inr
         (CornerAdjacent.neighbor_unique ht h (Or.inl hcd))
-  · rintro (rfl | rfl)
-    · rfl
-    · exact (cornerCopy_eq_iff ht c d).2 (Or.inr (Or.inl hcd))
+  · rintro (he | he)
+    · rw [he]
+    · rw [he]
+      exact (cornerCopy_eq_iff ht c d).2 (Or.inr (Or.inl hcd))
 
 /-- Corners not selected as either port remain singleton classes. They are
 retained in the quotient, not silently omitted from the face boundary. -/

@@ -114,7 +114,7 @@ theorem exists_allCyclicSupportGraph (n : Nat) (R : Nat → Nat → Prop)
     refine ⟨orderedPair i j, hcontains i hi j hj hne hR, ?_⟩
     rcases le_total i j with hij | hji
     · exact Or.inl (min_eq_left hij)
-    · exact Or.inr (max_eq_right hji)
+    · exact Or.inr (max_eq_left hji)
   · intro e he q hq
     exact hcompatible e (hmem.mp he).1 q (hmem.mp hq).1
       (hmem.mp he).2 (hmem.mp hq).2

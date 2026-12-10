@@ -49,8 +49,8 @@ theorem FaceModelRealized.region_subset_hull {g : Incidence} {geom : FaceGeometr
     · exact subset_convexHull ℝ _ (Set.mem_image_of_mem _ (List.mem_toFinset.mpr hvh))
     · have hvo : v ∈ m.omitted := by
         rw [hcomplete.2]
-        simp only [List.mem_filter, Bool.not_eq_true', List.contains_eq_false]
-        exact ⟨hv, hvh⟩
+        apply List.mem_filter.mpr
+        exact ⟨hv, by simpa using hvh⟩
       exact (hm.2.2 v hvo).2.2
   · exact convex_convexHull ℝ _
 

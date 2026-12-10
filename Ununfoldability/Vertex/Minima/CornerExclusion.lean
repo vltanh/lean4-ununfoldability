@@ -143,7 +143,7 @@ theorem forcedCorner_triangularHullCorner_of_complete_triangle
     · have hxomit : x ∈ m.omitted := by
         have hxcycle := List.mem_toFinset.mp hx
         rw [hcomplete.2]
-        simp [hxcycle, hxhull]
+        exact List.mem_filter.mpr ⟨hxcycle, by simp [hxhull]⟩
       simpa only [hvertexfun] using (hreal.2.2 x hxomit).2.2
   have hfull : P.region ⊆ convexHull ℝ (P.vertex '' (m.hull.toFinset : Set Nat)) :=
     P.hull_containment.trans (convexHull_min hgenerators (convex_convexHull ℝ _))
@@ -207,8 +207,9 @@ theorem AdmissibleAssignment.selected_mem {table : List (List Model)} {a : Assig
       cases f with
       | zero =>
         have hj : j < ms.length := ha.1
-        simpa [selectedModel, List.getD_eq_getElem ms default hj] using
-          (List.getElem_mem hj : ms[j] ∈ ms)
+        change ms.getD j default ∈ ms
+        rw [List.getD_eq_getElem ms default hj]
+        exact List.getElem_mem hj
       | succ f =>
         have hf' : f < rest.length := by simpa using hf
         simpa [selectedModel] using ih ha.2 f hf'
@@ -290,11 +291,11 @@ theorem common_neighbor_of_degree_three {g : Incidence} (hg : g.WellFormed)
     intro e he
     obtain ⟨w, hw, rfl⟩ := Finset.mem_image.mp he
     simp only [Finset.mem_insert, Finset.mem_singleton] at hw
-    rcases hw with rfl | rfl | rfl | rfl
-    · exact hmem a ha
-    · exact hmem b hb
-    · exact hmem c hc
-    · exact hmem d hd
+    rcases hw with h | h | h | h
+    · exact h.symm ▸ hmem a ha
+    · exact h.symm ▸ hmem b hb
+    · exact h.symm ▸ hmem c hc
+    · exact h.symm ▸ hmem d hd
   have hfour : (({a, b, c, d} : Finset Nat).image (orderedPair v)).card = 4 := by
     rw [Finset.card_image_of_injective _ (orderedPair_right_injective v)]
     simp [hab, hac, had, hbc, hbd, hcd]
@@ -312,11 +313,11 @@ private theorem commonVertices_card_le_two (S : PolyhedralSurface)
     (Incidence.commonVertices (S.incidence.faces.getD f.val [])
       (S.incidence.faces.getD h.val [])).toFinset.card ≤ 2 := by
   by_cases hfh : f.val < h.val
-  · exact List.toFinset_card_le.trans (S.incidence_wellFormed.face_pair f h hfh).1
+  · exact (List.toFinset_card_le _).trans (S.incidence_wellFormed.face_pair f h hfh).1
   · have hhf : h.val < f.val := by
       have hvals : f.val ≠ h.val := fun heq => hne (Fin.ext heq)
       omega
-    have hcard := List.toFinset_card_le.trans
+    have hcard := (List.toFinset_card_le _).trans
       (S.incidence_wellFormed.face_pair h f hhf).1
     simpa only [commonVertices_toFinset, Finset.inter_comm] using hcard
 
@@ -338,12 +339,14 @@ theorem surface_intersection_subset_common_edge (S : PolyhedralSurface)
     intro x hx
     simp only [Finset.mem_insert, Finset.mem_singleton] at hx
     rcases hx with rfl | rfl
-    · simp [common, Incidence.commonVertices, hvf, hvh]
-    · simp [common, Incidence.commonVertices, hwf, hwh]
+    · exact List.mem_toFinset.mpr (List.mem_filter.mpr ⟨hvf, List.contains_iff_mem.mpr hvh⟩)
+    · exact List.mem_toFinset.mpr (List.mem_filter.mpr ⟨hwf, List.contains_iff_mem.mpr hwh⟩)
   have heq : common = {v, w} := by
     symm
     apply Finset.eq_of_subset_of_card_le hsub
-    simpa [hvw] using commonVertices_card_le_two S f h hne
+    calc
+      common.card ≤ 2 := commonVertices_card_le_two S f h hne
+      _ = ({v, w} : Finset Nat).card := by simp [hvw]
   rw [S.pair_intersection f h hne]
   change convexHull ℝ (S.point '' (common : Set Nat)) ⊆ _
   rw [heq]

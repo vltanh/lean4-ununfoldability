@@ -236,7 +236,8 @@ theorem chordsInterlace_pullback (rotations : VertexRotations) {v : Nat}
   have h := chordsInterlace_map_perm (rotations.getD (R.vertex v) [])
     R.facePermutation.symm (R.facePermutation a.val) (R.facePermutation b.val)
       (R.facePermutation c.val) (R.facePermutation d.val)
-  simpa only [Equiv.symm_apply_apply, facePermutation_apply] using h
+  simp only [Equiv.symm_apply_apply] at h
+  simpa only [facePermutation_apply] using h
 
 end SurfaceReindexing
 

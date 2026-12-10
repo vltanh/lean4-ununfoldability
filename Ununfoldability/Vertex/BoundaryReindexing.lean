@@ -45,7 +45,9 @@ theorem pair_mem_face_iff (cycle : List Nat) (u v : Nat) :
     refine ⟨orderedPair (cycle.getD i 0) (cycle.getD ((i + 1) % cycle.length) 0),
       List.mem_map.mpr ⟨i, List.mem_range.mpr hi, rfl⟩, ?_⟩
     rw [pair_ordered_boundary]
-    rcases hends with ⟨hu, hv⟩ | ⟨hv, hu⟩ <;> simp [hu, hv, Finset.pair_comm]
+    rcases hends with ⟨hu, hv⟩ | ⟨hv, hu⟩
+    · rw [hu, hv]
+    · rw [hu, hv, Finset.pair_comm]
 
 theorem face_vertices (cycle : List Nat) : (face cycle).biUnion id = cycle.toFinset := by
   ext v
@@ -54,10 +56,10 @@ theorem face_vertices (cycle : List Nat) : (face cycle).biUnion id = cycle.toFin
     obtain ⟨e, he, hve⟩ := Finset.mem_biUnion.mp hv
     obtain ⟨p, hp, rfl⟩ := List.mem_map.mp (List.mem_toFinset.mp he)
     have hends := Incidence.boundaryEdges_endpoints hp
-    simp only [pair, Finset.mem_insert, Finset.mem_singleton] at hve
-    rcases hve with rfl | rfl
-    · exact List.mem_toFinset.mpr hends.1
-    · exact List.mem_toFinset.mpr hends.2
+    change v ∈ ({p.1, p.2} : Finset Nat) at hve
+    rcases Finset.mem_insert.mp hve with h | h
+    · exact List.mem_toFinset.mpr (h.symm ▸ hends.1)
+    · exact List.mem_toFinset.mpr ((Finset.mem_singleton.mp h).symm ▸ hends.2)
   · intro hv
     obtain ⟨i, hi⟩ := List.mem_iff_get.mp (List.mem_toFinset.mp hv)
     have hget : cycle.getD i.val 0 = v := (List.getD_eq_get cycle 0 i).trans hi

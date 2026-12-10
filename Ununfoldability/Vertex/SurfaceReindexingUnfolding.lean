@@ -116,7 +116,7 @@ theorem pullbackCut_faces_connected (C : T.OriginalCut)
     simpa only [Equiv.apply_symm_apply] using hab
   have hp := Relation.ReflTransGen.lift R.face.symm hstep
     (R.face f) (R.face g) (hC (R.face f) (R.face g))
-  simpa only [Equiv.symm_apply_apply] using hp
+  simpa only [Function.onFun, Equiv.symm_apply_apply] using hp
 
 def pullbackUnfolding (U : VertexUnfolding T) : VertexUnfolding S where
   cut := R.pullbackCut U.cut
@@ -134,6 +134,7 @@ def pullbackUnfolding (U : VertexUnfolding T) : VertexUnfolding S where
       (fun heq => hfg (R.face.injective heq))
     simpa only [R.region_eq f, R.region_eq g] using h
 
+include R in
 /-- Vertex unfoldability is invariant under the exact reindexing of the
 original vertices and intact faces. This transports arbitrary unfoldings,
 without a support-trail hypothesis. -/

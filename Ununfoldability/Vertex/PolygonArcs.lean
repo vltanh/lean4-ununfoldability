@@ -131,7 +131,8 @@ theorem polygonChain_pathConnected (point : Nat → Plane) (start n : Nat) :
   induction n with
   | zero => exact isPathConnected_singleton _
   | succ n ih =>
-    exact ih.union ((convex_segment ℝ _ _).isPathConnected
+    exact ih.union ((convex_segment (𝕜 := ℝ) (point (start + n))
+      (point (start + n + 1))).isPathConnected
       ⟨_, left_mem_segment ℝ _ _⟩)
       ⟨point (start + n), polygonChain_end point start n, left_mem_segment ℝ _ _⟩
 
@@ -166,12 +167,15 @@ theorem polygonWrap_pathConnected (cycle : List Nat) (point : Nat → Plane)
     (first last : Nat) (hlast : last < cycle.length) :
     IsPathConnected (polygonWrap cycle point first last) := by
   have hsum : last + (cycle.length - 1 - last) = cycle.length - 1 := by omega
+  have hend : polygonVertexAt cycle point (cycle.length - 1) ∈
+      polygonChain (polygonVertexAt cycle point) last (cycle.length - 1 - last) := by
+    simpa only [hsum] using
+      polygonChain_end (polygonVertexAt cycle point) last (cycle.length - 1 - last)
   have hfirst := (polygonChain_pathConnected (polygonVertexAt cycle point) last
     (cycle.length - 1 - last)).union
-    ((convex_segment ℝ _ _).isPathConnected ⟨_, left_mem_segment ℝ _ _⟩)
-    ⟨polygonVertexAt cycle point (cycle.length - 1),
-      by simpa only [hsum] using polygonChain_end (polygonVertexAt cycle point) last
-        (cycle.length - 1 - last), left_mem_segment ℝ _ _⟩
+    ((convex_segment (𝕜 := ℝ) (polygonVertexAt cycle point (cycle.length - 1))
+      (polygonVertexAt cycle point 0)).isPathConnected ⟨_, left_mem_segment ℝ _ _⟩)
+    ⟨_, hend, left_mem_segment ℝ _ _⟩
   exact hfirst.union (polygonChain_pathConnected (polygonVertexAt cycle point) 0 first)
     ⟨polygonVertexAt cycle point 0, Or.inr (right_mem_segment ℝ _ _),
       polygonChain_start _ _ _⟩

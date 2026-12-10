@@ -2,12 +2,13 @@ module
 
 public import Ununfoldability.Vertex.Minima.StrictRefinement
 public import Ununfoldability.Vertex.Minima.ResidualData
+import Mathlib.Data.Fintype.Fin
+import Mathlib.Tactic.FinCases
 
 @[expose] public section
 
-/-! Literal direct trails for all larger-hull strict refinements.
-Old small-hull rows are retained by exact selected-model equality.
-All kernel computations here are uncompiled proof expressions. -/
+/-! Literal direct trails for strict refinements with larger hulls.
+Small-hull rows use equality of the selected models. -/
 
 set_option maxRecDepth 1000000
 set_option maxHeartbeats 0

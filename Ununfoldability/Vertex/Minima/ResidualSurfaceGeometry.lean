@@ -48,8 +48,8 @@ theorem quad_extreme_of_selected (j : Fin 2)
     (table : List (List Model)) (a : Assignment)
     (hreal : ∀ f, FaceModelRealized R.geometry f (selectedModel table a f.val))
     (hextreme : ∀ f, FaceModelHullExtreme R.geometry f (selectedModel table a f.val))
-    (hcomplete : ∀ f, CompleteHullModel ((entry j).incidence.faces.getD f.val [])
-      (selectedModel table a f.val))
+    (hcomplete : ∀ f : Fin (entry j).incidence.faces.length,
+      CompleteHullModel ((entry j).incidence.faces.getD f.val []) (selectedModel table a f.val))
     (hhulls : ∀ f, (selectedModel table a f.val).hull.toFinset = generators j f) :
     ∀ k : Fin 4, quadPoints R.geometry k ∈
       (convexHull ℝ (Set.range (quadPoints R.geometry))).extremePoints ℝ := by
@@ -60,7 +60,12 @@ theorem quad_extreme_of_selected (j : Fin 2)
       (generators j (source j) : Set Nat) = Set.range (quadPoints R.geometry) := by
     rw [hlabels]
     ext x
-    simp [quadPoints, List.mem_ofFn]
+    constructor
+    · rintro ⟨v, hv, rfl⟩
+      obtain ⟨k, rfl⟩ := List.mem_ofFn.mp (List.mem_toFinset.mp hv)
+      exact ⟨k, rfl⟩
+    · rintro ⟨k, rfl⟩
+      exact ⟨quadLabels j k, List.mem_toFinset.mpr (List.mem_ofFn.mpr ⟨k, rfl⟩), rfl⟩
   intro k
   have hk : quadLabels j k ∈ (selectedModel table a (source j).val).hull := by
     apply List.mem_toFinset.mp
@@ -76,8 +81,10 @@ end ResidualQuadrilateral
 
 namespace ExactResidualData
 
-/-- All 17 additional-pair refinement rows now supply an actual supported
-member of their checked finite alternatives. -/
+local instance : NeZero (entry 25).incidence.faces.length := ⟨by decide +kernel⟩
+local instance : NeZero (entry 26).incidence.faces.length := ⟨by decide +kernel⟩
+
+/-- Every additional-pair refinement has a supported alternative. -/
 theorem extra_supported (i : Fin 29) (a : Assignment)
     (R : SpatialPolygonData (entry i).incidence)
     (h : ExtraHullInput i a)
@@ -87,7 +94,10 @@ theorem extra_supported (i : Fin 29) (a : Assignment)
       GeometricSupportPair R.geometry ⟨w.extra.face, hf⟩ w.extra.entry w.extra.exit := by
   have hcases : i = 0 ∨ i = 3 ∨ i = 5 ∨ i = 6 ∨ i = 18 ∨ i = 19 ∨
       i = 20 ∨ i = 22 ∨ i = 25 ∨ i = 26 ∨ i = 28 := by
-    simpa only [List.mem_cons, List.mem_singleton, Fin.ext_iff] using h.1
+    simp only [Fin.ext_iff]
+    change i.val = 0 ∨ i.val = 3 ∨ i.val = 5 ∨ i.val = 6 ∨ i.val = 18 ∨
+      i.val = 19 ∨ i.val = 20 ∨ i.val = 22 ∨ i.val = 25 ∨ i.val = 26 ∨ i.val = 28
+    simpa only [List.mem_cons, List.not_mem_nil, or_false] using h.1
   rcases hcases with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
   · apply ResidualTetrahedral.extra_supported 0 R.geometry R.boundary R.point R.chart
       R.chart_vertex R.point_injective R.full_span

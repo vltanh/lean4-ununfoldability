@@ -36,12 +36,15 @@ theorem preconnected_subset_interior_of_avoids_frontier
     {s region : Set Plane} (hs : IsPreconnected s)
     (havoid : Disjoint s (frontier region))
     (hmeet : (s ∩ interior region).Nonempty) : s ⊆ interior region := by
-  apply hs.subset_left_of_subset_union isOpen_interior isOpen_interior
-    (Set.disjoint_left.mpr (fun _ hx hy => (interior_subset hy) (interior_subset hx)))
-    ?_ hmeet
-  rw [← compl_frontier_eq_union_interior]
-  intro p hp
-  exact fun hf => (Set.disjoint_left.mp havoid) hp hf
+  refine IsPreconnected.subset_left_of_subset_union (v := interior regionᶜ)
+    isOpen_interior isOpen_interior ?_ ?_ hmeet hs
+  · apply Set.disjoint_left.mpr
+    intro p hp hpc
+    have hnot : p ∈ regionᶜ := interior_subset hpc
+    exact hnot (interior_subset hp)
+  · rw [← compl_frontier_eq_union_interior]
+    intro p hp
+    exact fun hf => (Set.disjoint_left.mp havoid) hp hf
 
 private theorem isClosed_polygonEdge (cycle : List Nat) (point : Nat → Plane) (i : Nat) :
     IsClosed (polygonEdge cycle point i) := by
@@ -240,19 +243,19 @@ theorem exists_corner_normalization (v a b : Plane)
     ∃ e : Plane ≃ᵃ[ℝ] Plane, e v = 0 ∧ e a = (1, 0) ∧ e b = (0, 1) := by
   let u := a - v
   let w := b - v
-  have hdet : u.1 * w.2 - u.2 * w.1 ≠ 0 := by
-    simpa only [u, w, planarArea] using harea
+  let det := u.1 * w.2 - u.2 * w.1
+  have hdet : det ≠ 0 := harea
   let L : Plane →ₗ[ℝ] Plane := {
     toFun := fun p => p.1 • u + p.2 • w
     map_add' := by intro p q; ext <;> dsimp <;> ring
     map_smul' := by intro r p; ext <;> dsimp <;> ring }
   let inv : Plane → Plane := fun p =>
-    ((w.2 * p.1 - w.1 * p.2) / (u.1 * w.2 - u.2 * w.1),
-      (-u.2 * p.1 + u.1 * p.2) / (u.1 * w.2 - u.2 * w.1))
+    ((w.2 * p.1 - w.1 * p.2) / det,
+      (-u.2 * p.1 + u.1 * p.2) / det)
   have hleft (p : Plane) : inv (L p) = p := by
-    ext <;> dsimp [inv, L] <;> field_simp [hdet] <;> ring
+    apply Prod.ext <;> dsimp [inv, L] <;> field_simp [hdet] <;> unfold det <;> ring
   have hright (p : Plane) : L (inv p) = p := by
-    ext <;> dsimp [inv, L] <;> field_simp [hdet] <;> ring
+    apply Prod.ext <;> dsimp [inv, L] <;> field_simp [hdet] <;> unfold det <;> ring
   have hbij : Function.Bijective L := by
     constructor
     · intro p q hpq
@@ -315,8 +318,9 @@ theorem PolygonRegion.triangle_corner_reverse_rays_of_positive_opposite
     exists_corner_normalization (P.vertex v) (P.vertex a) (P.vertex b) hnonflat
   have heq : (0 : Plane) = α • ((1, 0) : Plane) + β • ((0, 1) : Plane) +
       γ • e (P.vertex c) := by
-    simpa only [hev, hea, heb] using
-      Minima.affine_map_of_three_point_combination e.toAffineMap hsum hpoint
+    have hcomb := Minima.affine_map_of_three_point_combination e.toAffineMap hsum hpoint
+    change e (P.vertex v) = α • e (P.vertex a) + β • e (P.vertex b) + γ • e (P.vertex c) at hcomb
+    simpa only [hev, hea, heb] using hcomb
   have hec : e (P.vertex c) = (-(α / γ), -(β / γ)) := by
     ext
     · have hx := congrArg Prod.fst heq
@@ -332,10 +336,10 @@ theorem PolygonRegion.triangle_corner_reverse_rays_of_positive_opposite
   have hnewhull : (P.affineImage e).region ⊆ convexHull ℝ
       ({(P.affineImage e).vertex a, (P.affineImage e).vertex b,
         (P.affineImage e).vertex c} : Set Plane) := by
-    have himage := Set.image_mono (f := e) hhull
-    rw [e.toAffineMap.image_convexHull] at himage
-    simpa only [PolygonRegion.affineImage_region, PolygonRegion.affineImage_vertex,
-      Set.image_insert_eq, Set.image_singleton] using himage
+    have himage := Set.image_mono (f := e.toAffineMap) hhull
+    rw [e.toAffineMap.image_convexHull, Set.image_insert_eq, Set.image_insert_eq,
+      Set.image_singleton] at himage
+    exact himage
   obtain ⟨ε, hε, hnew⟩ := (P.affineImage e).normalized_triangle_corner_reverse_rays
     v a b c hcorner hc hev hea heb (α / γ) (β / γ)
     (div_nonneg hα hγ.le) (div_nonneg hβ hγ.le)
@@ -371,36 +375,36 @@ directly, without taking a limit of nonflat corners. -/
 theorem PolygonRegion.flat_corner_reverse_rays
     {cycle : List Nat} (P : PolygonRegion cycle) (v a b : Nat)
     (hcorner : CycleCorner cycle v a b)
-    (λ : ℝ) (hλ0 : 0 < λ) (hλ1 : λ < 1)
-    (hpoint : P.vertex v = (1 - λ) • P.vertex a + λ • P.vertex b) :
+    (weight : ℝ) (hweight0 : 0 < weight) (hweight1 : weight < 1)
+    (hpoint : P.vertex v = (1 - weight) • P.vertex a + weight • P.vertex b) :
     ∃ ε > 0, ∀ q : ℝ, 0 < q → q < ε →
       P.vertex v - q • (P.vertex a - P.vertex v) ∈ P.region ∧
         P.vertex v - q • (P.vertex b - P.vertex v) ∈ P.region := by
-  refine ⟨min λ (1 - λ), lt_min hλ0 (sub_pos.mpr hλ1), ?_⟩
+  refine ⟨min weight (1 - weight), lt_min hweight0 (sub_pos.mpr hweight1), ?_⟩
   intro q hq hqbound
-  have hql : q < λ := lt_of_lt_of_le hqbound (min_le_left _ _)
-  have hqr : q < 1 - λ := lt_of_lt_of_le hqbound (min_le_right _ _)
-  have hlne : λ ≠ 0 := ne_of_gt hλ0
-  have hrne : 1 - λ ≠ 0 := ne_of_gt (sub_pos.mpr hλ1)
-  have hleft0 : 0 ≤ q * λ / (1 - λ) :=
-    (div_pos (mul_pos hq hλ0) (sub_pos.mpr hλ1)).le
-  have hleft1 : q * λ / (1 - λ) < 1 := by
-    apply (div_lt_one (sub_pos.mpr hλ1)).mpr
-    nlinarith [mul_pos hq (sub_pos.mpr hλ1)]
-  have hright0 : 0 ≤ q * (1 - λ) / λ :=
-    (div_pos (mul_pos hq (sub_pos.mpr hλ1)) hλ0).le
-  have hright1 : q * (1 - λ) / λ < 1 := by
-    apply (div_lt_one hλ0).mpr
-    nlinarith [mul_pos hq hλ0]
+  have hql : q < weight := lt_of_lt_of_le hqbound (min_le_left _ _)
+  have hqr : q < 1 - weight := lt_of_lt_of_le hqbound (min_le_right _ _)
+  have hlne : weight ≠ 0 := ne_of_gt hweight0
+  have hrne : 1 - weight ≠ 0 := ne_of_gt (sub_pos.mpr hweight1)
+  have hleft0 : 0 ≤ q * weight / (1 - weight) :=
+    (div_pos (mul_pos hq hweight0) (sub_pos.mpr hweight1)).le
+  have hleft1 : q * weight / (1 - weight) < 1 := by
+    apply (div_lt_one (sub_pos.mpr hweight1)).mpr
+    nlinarith [mul_pos hq (sub_pos.mpr hweight1)]
+  have hright0 : 0 ≤ q * (1 - weight) / weight :=
+    (div_pos (mul_pos hq (sub_pos.mpr hweight1)) hweight0).le
+  have hright1 : q * (1 - weight) / weight < 1 := by
+    apply (div_lt_one hweight0).mpr
+    nlinarith [mul_pos hq hweight0]
   have hsegleft : P.vertex v - q • (P.vertex a - P.vertex v) ∈
       segment ℝ (P.vertex v) (P.vertex b) := by
-    refine ⟨1 - q * λ / (1 - λ), q * λ / (1 - λ),
+    refine ⟨1 - q * weight / (1 - weight), q * weight / (1 - weight),
       by linarith, hleft0, by ring, ?_⟩
     rw [hpoint]
     ext <;> dsimp <;> field_simp [hrne] <;> ring
   have hsegright : P.vertex v - q • (P.vertex b - P.vertex v) ∈
       segment ℝ (P.vertex a) (P.vertex v) := by
-    refine ⟨q * (1 - λ) / λ, 1 - q * (1 - λ) / λ,
+    refine ⟨q * (1 - weight) / weight, 1 - q * (1 - weight) / weight,
       hright0, by linarith, by ring, ?_⟩
     rw [hpoint]
     ext <;> dsimp <;> field_simp [hlne] <;> ring
@@ -435,7 +439,9 @@ theorem PolygonRegion.triangle_hull_corner_reverse_rays
   have hbc : P.vertex b ≠ P.vertex c := by
     intro heq
     apply harea
-    simp [heq, planarArea]
+    rw [heq]
+    unfold planarArea
+    ring
   obtain ⟨α, β, γ, hα, hβ, hγ, hsum, hpoint⟩ :=
     Minima.exists_triangle_coefficients hab hac hbc
       (hhull (P.vertex_mem v hcorner.center_mem))
@@ -456,7 +462,7 @@ theorem PolygonRegion.triangle_hull_corner_reverse_rays
     have hαeq : α = 1 - β := by linarith
     exact P.flat_corner_reverse_rays v a b hcorner β hβpos (by linarith)
       (by simpa only [hαeq] using hpoint')
-  · have hγpos : 0 < γ := lt_of_le_of_ne hγ hγ0.symm
+  · have hγpos : 0 < γ := lt_of_le_of_ne hγ (Ne.symm hγ0)
     obtain ⟨ε, hε, hray⟩ := P.triangle_corner_reverse_rays_of_positive_opposite
       v a b c hcorner hc hvc harea hhull α β γ hα hβ hγpos hsum hpoint
     exact ⟨ε, hε, fun q hq hqε =>

@@ -70,7 +70,9 @@ theorem PentagonFrontier.affineImage {cycle : List Nat} {P : PolygonRegion cycle
   have hsegment (u v : Nat) (hqseg : q ∈ segment ℝ (P.vertex u) (P.vertex v)) :
       e q ∈ segment ℝ ((P.affineImage e).vertex u) ((P.affineImage e).vertex v) := by
     change e q ∈ segment ℝ (e (P.vertex u)) (e (P.vertex v))
-    rw [← image_segment ℝ e.toAffineMap]
+    have himage := image_segment ℝ e.toAffineMap (P.vertex u) (P.vertex v)
+    simp only [AffineEquiv.coe_toAffineMap] at himage
+    rw [← himage]
     exact Set.mem_image_of_mem e hqseg
   rcases h q hq with hax | hxy | hyb | hbc | hca
   · exact Or.inl (hsegment a x hax)
@@ -144,10 +146,9 @@ private theorem normalized_pentagon_diagonal_avoids_frontier
       have hβlt : β < 1 := by linarith
       have hult : u < 1 := by simpa only [hwzero, add_zero] using hyw
       have hsumu := congrArg (fun z : ℝ => z * u) hsum'
-      dsimp at hsumu
       nlinarith [mul_pos (sub_pos.mpr hβlt) hu,
         mul_nonneg hδ (sub_pos.mpr hult).le]
-    · have hwpos : 0 < w := lt_of_le_of_ne hw hwzero.symm
+    · have hwpos : 0 < w := lt_of_le_of_ne hw (Ne.symm hwzero)
       have hyab : planarArea (P.vertex y) (P.vertex a) (P.vertex b) ≠ 0 := by
         rw [hy, ha, hb]
         dsimp [planarArea]
@@ -194,7 +195,7 @@ theorem PolygonRegion.normalized_pentagon_diagonal_exterior
     rw [ha, hb, hc, hx]
     ext <;> simp
   have hxeq : ((0, 1) : Plane) = r • e (P.vertex b) + s • ((1, 0) : Plane) := by
-    simpa only [hea, hec, hex, smul_zero, zero_add] using
+    simpa only [AffineEquiv.coe_toAffineMap, hea, hec, hex, smul_zero, zero_add] using
       Minima.affine_map_of_three_point_combination e.toAffineMap (by ring) hxcomb
   have heb : e (P.vertex b) = (-s / r, 1 / r) := by
     ext
@@ -211,6 +212,7 @@ theorem PolygonRegion.normalized_pentagon_diagonal_exterior
     ext <;> simp
   have hey : e (P.vertex y) = (w - u * s / r, u / r) := by
     have heq := Minima.affine_map_of_three_point_combination e.toAffineMap (by ring) hycomb
+    simp only [AffineEquiv.coe_toAffineMap] at heq
     rw [hea, heb, hec] at heq
     rw [heq]
     ext <;> dsimp <;> ring
@@ -224,9 +226,9 @@ theorem PolygonRegion.normalized_pentagon_diagonal_exterior
     have hfull' : P.region ⊆ convexHull ℝ
         ({P.vertex b, P.vertex a, P.vertex c} : Set Plane) := by
       simpa only [ha, hb, hc, unitTriangle_eq_convexHull] using hfull
-    have himage := Set.image_mono (f := e) hfull'
+    have himage := Set.image_mono (f := e.toAffineMap) hfull'
     rw [e.toAffineMap.image_convexHull] at himage
-    simp only [Set.image_insert_eq, Set.image_singleton] at himage
+    simp only [AffineEquiv.coe_toAffineMap, Set.image_insert_eq, Set.image_singleton] at himage
     have hconv : Convex ℝ {p : Plane | 0 ≤ p.2} :=
       (convex_Ici (0 : ℝ)).linear_preimage (LinearMap.snd ℝ ℝ ℝ)
     have hsub : convexHull ℝ
@@ -235,7 +237,9 @@ theorem PolygonRegion.normalized_pentagon_diagonal_exterior
       apply convexHull_min _ hconv
       intro p hp
       rcases hp with rfl | rfl | rfl
-      · simpa only [heb] using (div_pos (by norm_num : (0 : ℝ) < 1) hr).le
+      · rw [heb]
+        change 0 ≤ 1 / r
+        exact (div_pos (by norm_num : (0 : ℝ) < 1) hr).le
       · simp [hea]
       · simp [hec]
     exact fun p hp => Or.inr (hsub (himage hp))
@@ -243,7 +247,8 @@ theorem PolygonRegion.normalized_pentagon_diagonal_exterior
     ha hb hc r s u w hx hy hu hw hyw (ne_of_lt hdet)
   have himageOpen : e '' openSegment ℝ (P.vertex a) (P.vertex y) =
       openSegment ℝ (0 : Plane) (e (P.vertex y)) := by
-    rw [image_openSegment ℝ e.toAffineMap, hea]
+    have h := image_openSegment ℝ e.toAffineMap (P.vertex a) (P.vertex y)
+    simpa only [AffineEquiv.coe_toAffineMap, hea] using h
   have havoid' : Disjoint (openSegment ℝ (0 : Plane) (e (P.vertex y)))
       (frontier (P.affineImage e).region) := by
     rw [← himageOpen]
@@ -411,11 +416,13 @@ theorem PolygonRegion.pentagon_notch_coefficients_of_no_reverse_ray
   have hxe : Q.vertex x = (βx, γx) := by
     have heq := Minima.affine_map_of_three_point_combination e.toAffineMap hsumx hx
     change e (P.vertex x) = (βx, γx)
+    simp only [AffineEquiv.coe_toAffineMap] at heq
     rw [heq, hea, heb, hec]
     ext <;> simp
   have hye : Q.vertex y = (βy, γy) := by
     have heq := Minima.affine_map_of_three_point_combination e.toAffineMap hsumy hy
     change e (P.vertex y) = (βy, γy)
+    simp only [AffineEquiv.coe_toAffineMap] at heq
     rw [heq, hea, heb, hec]
     ext <;> simp
   have hunit : convexHull ℝ ({(0 : Plane), (1, 0), (0, 1)} : Set Plane) = unitTriangle := by
@@ -426,9 +433,9 @@ theorem PolygonRegion.pentagon_notch_coefficients_of_no_reverse_ray
     tauto
   have hfullQ : Q.region ⊆ unitTriangle := by
     rintro p ⟨q, hq, rfl⟩
-    have himage := Set.mem_image_of_mem e (hfull hq)
+    have himage := Set.mem_image_of_mem e.toAffineMap (hfull hq)
     rw [e.toAffineMap.image_convexHull] at himage
-    simpa only [Set.image_insert_eq, Set.image_singleton, hea, heb, hec, hunit] using himage
+    simpa only [AffineEquiv.coe_toAffineMap, Set.image_insert_eq, Set.image_singleton, hea, heb, hec, hunit] using himage
   have hdet : 0 < βx * γy - γx * βy := by
     by_contra hn
     obtain ⟨ε, hε, hrays⟩ := Q.normalized_pentagon_reverse_rays a x y b c
@@ -440,8 +447,9 @@ theorem PolygonRegion.pentagon_notch_coefficients_of_no_reverse_ray
     intro q hq hqε
     have himage : AffineMap.lineMap (e (P.vertex x)) (e (P.vertex a)) (-q) ∈
         e '' P.region := by
-      simpa only [reverse_point_eq_lineMap] using (hrays q hq hqε).1
-    rw [← e.toAffineMap.apply_lineMap] at himage
+      simpa only [Q, PolygonRegion.affineImage_vertex, PolygonRegion.affineImage_region,
+        reverse_point_eq_lineMap] using (hrays q hq hqε).1
+    rw [← e.apply_lineMap] at himage
     obtain ⟨p, hp, heq⟩ := himage
     simpa only [e.injective heq] using hp
   have hγypos : 0 < γy := by
@@ -482,7 +490,7 @@ theorem PolygonRegion.pentagon_weak_notch_coefficients_of_no_reverse_ray
   · refine ⟨αx, βx, 0, hαx, hβx, le_rfl, ?_, ?_⟩
     · simpa only [hz] using hsumx
     · simpa only [hz, zero_smul, add_zero] using hx
-  · have hγxpos : 0 < γx := lt_of_le_of_ne hγx hz.symm
+  · have hγxpos : 0 < γx := lt_of_le_of_ne hγx (Ne.symm hz)
     obtain ⟨α, β, γ, hα, hβ, hγ, hsum, hpoint⟩ :=
       P.pentagon_notch_coefficients_of_no_reverse_ray a x y b c hcornerA hcornerX
         hedgeYB hfront hcMem harea hfull ⟨αx, βx, γx, hαx, hβx, hγxpos, hsumx, hx⟩ hY hno

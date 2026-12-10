@@ -98,10 +98,14 @@ theorem strict_pairs_cyclicCompatible_on_sublist
       (q.1 < e.1 ∧ e.1 < e.2 ∧ e.2 < q.2) := by omega
   have hp' : StrictAntipodalPair vertices
       (point (hull.get ⟨e.1, by omega⟩)) (point (hull.get ⟨e.2, hen⟩)) := by
-    simpa only [List.getD_eq_get] using hp
+    rw [List.getD_eq_getElem hull 0 (by omega : e.1 < hull.length),
+      List.getD_eq_getElem hull 0 hen] at hp
+    exact hp
   have hr' : StrictAntipodalPair vertices
       (point (hull.get ⟨q.1, by omega⟩)) (point (hull.get ⟨q.2, hqn⟩)) := by
-    simpa only [List.getD_eq_get] using hr
+    rw [List.getD_eq_getElem hull 0 (by omega : q.1 < hull.length),
+      List.getD_eq_getElem hull 0 hqn] at hr
+    exact hr
   exfalso
   rcases hcases with h | h | h | h
   · exact (sublist_index_strict_pair_exclusions hboundary hsub vertices hvertices
@@ -126,6 +130,7 @@ theorem actualHullLabels_strict_neighbor {g : Incidence} (geom : FaceGeometry g)
         (geom.vertex f ((actualHullLabels geom f).getD j 0)) := by
   classical
   let hull := actualHullLabels geom f
+  change 2 ≤ hull.length at hsize
   let a := hull.getD i 0
   have ha : a ∈ hull := polygon_getD_mem hull i hi
   have ha' := (mem_actualHullLabels geom f a).mp ha
@@ -138,7 +143,9 @@ theorem actualHullLabels_strict_neighbor {g : Incidence} (geom : FaceGeometry g)
   have hlabel : b₀ ≠ a := by
     intro heq
     have hget : hull.get ⟨j₀, hj₀⟩ = hull.get ⟨i, hi⟩ := by
-      simpa only [a, b₀, List.getD_eq_get] using heq
+      change hull.getD j₀ 0 = hull.getD i 0 at heq
+      rw [List.getD_eq_getElem hull 0 hj₀, List.getD_eq_getElem hull 0 hi] at heq
+      exact heq
     have heqi := hnodup.injective_get hget
     exact hij₀ (congrArg Fin.val heqi).symm
   have hpoint : geom.vertex f b₀ ≠ geom.vertex f a := by
@@ -166,7 +173,8 @@ theorem actualHullLabels_strict_neighbor {g : Incidence} (geom : FaceGeometry g)
   · intro heq
     apply hba
     rw [← hjv, ← heq]
-  · simpa only [a, hjv] using hs
+  · change StrictAntipodalPair _ (geom.vertex f a) (geom.vertex f (hull.getD j 0))
+    rwa [hjv]
 
 theorem exists_actual_strict_hull_graph {g : Incidence} (geom : FaceGeometry g)
     (f : Fin g.faces.length)
@@ -224,8 +232,12 @@ private theorem actual_hull_model_realized {g : Incidence} (geom : FaceGeometry 
   · intro v hv
     exact ((mem_actualHullLabels geom f v).mp hv).1
   · intro v hv
+    obtain ⟨hmem, hnot⟩ := List.mem_filter.mp hv
     have hv' : v ∈ g.faces.getD f.val [] ∧ v ∉ actualHullLabels geom f := by
-      simpa only [List.mem_filter, Bool.not_eq_true', List.contains_eq_false] using hv
+      refine ⟨hmem, fun h => ?_⟩
+      change (!(actualHullLabels geom f).contains v) = true at hnot
+      rw [List.contains_iff_mem.mpr h] at hnot
+      contradiction
     refine ⟨hv'.1, hv'.2, ?_⟩
     rw [actualHullLabels_convexHull]
     exact hface (geom.vertex_mem f v hv'.1)
@@ -264,8 +276,9 @@ theorem exists_realized_large_hull_refinement {g : Incidence}
     have hij : i ≠ j := by
       intro heq
       exact hR.2.2.1 (by rw [← hiv, ← hjv, heq])
-    have hed : orderedPair i j ∈ es :=
-      hcontains i hi j hj hij (by simpa only [hiv, hjv] using hR)
+    have hed : orderedPair i j ∈ es := hcontains i hi j hj hij (by
+      change StrictAntipodalPair _ (geom.vertex f (hull.getD i 0)) (geom.vertex f (hull.getD j 0))
+      rwa [hiv, hjv])
     apply List.mem_map.mpr
     refine ⟨orderedPair i j, hed, ?_⟩
     rw [onHull_orderedPair, hiv, hjv, hordered]
@@ -279,7 +292,9 @@ theorem exists_realized_large_hull_refinement {g : Incidence}
       (g.faces.getD f.val []).filter (fun v => !hull.contains v), hull⟩,
     strictRefinementsFor_mem hm (actualHullLabels_sublist geom f) (by omega)
       hports es ?_ hpreserve, ?_⟩
-  · simpa only [mixedHullGraphs, show hull.length ≠ 4 by omega, ↓reduceIte] using hes
+  · unfold mixedHullGraphs
+    rw [if_neg (show (actualHullLabels geom f).length ≠ 4 by omega)]
+    exact hes
   · exact actual_hull_model_realized geom f hface (onHull hull es) hsupport
 
 private theorem strict_pair_ordered_idempotent (a b : Nat) :
@@ -359,8 +374,8 @@ theorem exists_realized_strict_refinement {g : Incidence}
         intro i j hij
         apply hn.injective_get
         apply hboundary.vertex_inj
-          (List.mem_toFinset.mpr (hsub.subset (List.get_mem _ i)))
-          (List.mem_toFinset.mpr (hsub.subset (List.get_mem _ j)))
+          (List.mem_toFinset.mpr (hsub.subset (List.get_mem [a, b, c, d] i)))
+          (List.mem_toFinset.mpr (hsub.subset (List.get_mem [a, b, c, d] j)))
         simpa only [hget] using hij
       have hac := strictAntipodalPair_of_ordered (geom.vertex f) (faceVertices geom f : Set Plane)
         (hstrict (orderedPair a c) (by simp [fourPortModel]))
@@ -423,7 +438,8 @@ theorem exists_realized_strict_refinement_assignment {g : Incidence}
       (selectedModel (modelTable g) a i) (hboundary f) (hface f)
       (selectedModel_mem_modelsFor ha f) (hmodels f).1 (hmodels f).2.1 (hmodels f).2.2
     refine ⟨m, ?_, ?_⟩
-    · simpa only [strictRefinementTable_getD g a f] using hm
+    · change m ∈ (strictRefinementTable g a).getD f.val []
+      rwa [strictRefinementTable_getD g a f]
     · intro hbound
       exact ⟨hr, he⟩)
   refine ⟨b, (mem_assignmentsFor _ _).mpr hb, ?_⟩

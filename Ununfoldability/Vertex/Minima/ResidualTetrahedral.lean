@@ -211,31 +211,37 @@ theorem coplanarity_pair (j : Fin 4)
   have hsource : FaceTriangleHull geom source q.a q.d q.b := by
     have heq : (hulls j.succ).getD q.source [] = [q.a, q.d, q.b] := by
       fin_cases j <;> rfl
-    simpa [hull, source, heq] using hhull source
+    simpa only [hull, source, heq, List.getD_eq_getElem?_getD, List.getElem?_cons_zero,
+      List.getElem?_cons_succ, Option.getD_some] using hhull source
   have hleft : FaceTriangleHull geom leftFace q.a q.b q.c := by
     have heq : (hulls j.succ).getD q.leftFace [] = [q.a, q.b, q.c] := by
       fin_cases j <;> rfl
-    simpa [hull, leftFace, heq] using hhull leftFace
+    simpa only [hull, leftFace, heq, List.getD_eq_getElem?_getD, List.getElem?_cons_zero,
+      List.getElem?_cons_succ, Option.getD_some] using hhull leftFace
   have hright : FaceTriangleHull geom rightFace q.c q.d q.y := by
     have heq : (hulls j.succ).getD q.rightFace [] = [q.c, q.d, q.y] := by
       fin_cases j <;> rfl
-    simpa [hull, rightFace, heq] using hhull rightFace
+    simpa only [hull, rightFace, heq, List.getD_eq_getElem?_getD, List.getElem?_cons_zero,
+      List.getElem?_cons_succ, Option.getD_some] using hhull rightFace
   have htarget : FaceTriangleHull geom target q.left q.right 7 := by
     have heq : (hulls j.succ).getD q.target [] = [q.left, q.right, 7] := by
       fin_cases j <;> rfl
-    simpa [hull, target, heq] using hhull target
+    simpa only [hull, target, heq, List.getD_eq_getElem?_getD, List.getElem?_cons_zero,
+      List.getElem?_cons_succ, Option.getD_some] using hhull target
   refine ⟨ht, ?_⟩
   apply supported_pair_of_coplanarity_configuration geom hboundary point chart hchart
     hinjective hspan q.a q.b q.c q.d q.y q.x 7 q.port q.left q.right
     source leftFace rightFace target hsource hleft hright htarget
-  all_goals try (fin_cases j <;> decide +kernel)
+  all_goals try (dsimp only [source, leftFace, rightFace, target, q]; fin_cases j <;> decide +kernel)
   have hkept : kept j.succ = {q.b, q.c, q.d, 7} := by fin_cases j <;> decide +kernel
   simpa only [hkept, Finset.coe_insert, Finset.coe_singleton,
     Set.image_insert_eq, Set.image_singleton] using
     global_hull j.succ geom point chart hchart hinjective hhull
 
-/-- In the first row the hexagon's triangle already lies in the required
-facet plane. Positivity throughout the actual global hull makes `(1,5)`
+local instance : NeZero (entry 0).incidence.faces.length := ⟨by decide +kernel⟩
+
+/-- In the first row the hexagon's triangle lies in the facet plane.
+Positivity throughout the actual global hull makes `(1,5)`
 the additional weak pair of the quadrilateral. -/
 theorem first_pair
     (geom : FaceGeometry (entry 0).incidence)

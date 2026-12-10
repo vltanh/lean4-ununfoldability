@@ -11,16 +11,10 @@ noncomputable section
 /-!
 # Boundary-ordered hull diagonals give the certificate's cyclic support models
 
-This module replaces an assumption about antipodal-pair alternation by a
-purely geometric boundary-order condition: four actual extreme vertices,
-listed in their original face order, have intersecting open diagonals.
-Actual strict support functionals rule out both competing pairings. A
-four-label permutation argument then identifies the certificate's two
-diagonal pairs, including their original labels.
-
-The geometric boundary-order condition still needs to be derived from a
-formal simple-polygon model. It contains no support-model index, checker
-predicate, or unfolding assertion. All statements here are uncompiled.
+When four extreme vertices listed in their original face order have
+intersecting open diagonals, strict support functionals rule out the
+competing pairings. A permutation argument identifies the two diagonal
+pairs by their original labels.
 -/
 
 namespace Ununfoldability.Vertex
@@ -41,6 +35,7 @@ def ExtremeBoundaryDiagonals {g : Incidence} (geom : FaceGeometry g)
     (openSegment ℝ (geom.vertex f a) (geom.vertex f c) ∩
       openSegment ℝ (geom.vertex f b) (geom.vertex f d)).Nonempty
 
+set_option maxHeartbeats 1000000 in
 /-- The only strict pairing on a four-vertex boundary subsequence with
 intersecting diagonals is its diagonal pairing. Filtering the original
 cycle constructs that subsequence without guessing its cyclic order. -/

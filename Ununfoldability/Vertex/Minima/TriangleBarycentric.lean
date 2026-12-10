@@ -234,11 +234,11 @@ theorem FaceTriangleHull.exists_coefficients
   apply exists_triangle_coefficients
     (a := geom.vertex f a) (b := geom.vertex f b) (c := geom.vertex f c)
   · intro heq
-    exact h.area_ne_zero (by simp [heq, planarArea])
+    exact h.area_ne_zero (by rw [heq]; unfold planarArea; ring)
   · intro heq
-    exact h.area_ne_zero (by simp [heq, planarArea])
+    exact h.area_ne_zero (by rw [heq]; unfold planarArea; ring)
   · intro heq
-    exact h.area_ne_zero (by simp [heq, planarArea])
+    exact h.area_ne_zero (by rw [heq]; unfold planarArea; ring)
   · exact h.region_subset (geom.vertex_mem f v hv)
 
 /-- An omitted original vertex bracketed by `a,b` acquires its strict
@@ -266,7 +266,9 @@ theorem FaceTriangleHull.exists_strict_coefficients
   have hbc' : geom.vertex f b ≠ geom.vertex f c := by
     intro heq
     apply h.area_ne_zero
-    simp [heq, planarArea]
+    rw [heq]
+    unfold planarArea
+    ring
   exact exists_strict_bracketing_coefficients hab' hac' hbc'
     (h.region_subset (geom.vertex_mem f v hv))
     (havoid f v a c hv hac hva hvc) (havoid f v b c hv hbc hvb hvc)
@@ -413,7 +415,7 @@ theorem affineSpan_triangle_space_ne_top (a b c : Space) :
   have hrange : Set.range (![a, b, c] : Fin 3 → Space) =
       ({a, b, c} : Set Space) := by
     ext x
-    simp [Set.mem_range, Fin.exists_fin_succ]
+    simp [or_comm, or_left_comm]
   simpa only [hrange] using h
 
 end Ununfoldability.Vertex.Minima

@@ -165,7 +165,8 @@ theorem PolygonRegion.normalized_corner_reverse_rays_of_ear_exterior
   obtain ⟨p, hpball, hpinside⟩ := mem_closure_iff.mp hzcl
     (ball (0 : Plane) ε) isOpen_ball (mem_ball_self hε)
   have hpcoords : |p.1| < ε ∧ |p.2| < ε := by
-    simpa [Metric.mem_ball, Prod.dist_eq, Real.dist_eq] using hpball
+    rw [Metric.mem_ball, Prod.dist_eq, max_lt_iff] at hpball
+    simpa only [Real.dist_eq, Prod.fst_zero, Prod.snd_zero, sub_zero] using hpball
   have hx : p.1 < 1 / 4 := lt_of_le_of_lt (le_abs_self _) hpcoords.1 |>.trans_le (min_le_right _ _)
   have hy : p.2 < 1 / 4 := lt_of_le_of_lt (le_abs_self _) hpcoords.2 |>.trans_le (min_le_right _ _)
   have hpnegative : min p.1 p.2 < 0 := by
@@ -220,7 +221,8 @@ theorem PolygonRegion.normalized_outer_sector_exterior
       linarith
   refine ⟨r, hr, preconnected_subset_interior_of_avoids_frontier
     (outside_quadrant_ball_preconnected hr) hWavoid ?_⟩
-  exact ⟨(-r / 2, -r / 2), ⟨hsampleball, by dsimp; linarith⟩, hsampleout⟩
+  have hsampleNeg : -r / 2 < 0 := div_neg_of_neg_of_pos (neg_neg_of_pos hr) (by norm_num)
+  exact ⟨(-r / 2, -r / 2), ⟨hsampleball, min_lt_iff.mpr (Or.inl hsampleNeg)⟩, hsampleout⟩
 
 /-- A connected actual polygon interior avoiding a closed barrier's
 frontier lies outside that barrier if one point of the polygon's regular
@@ -275,7 +277,7 @@ theorem PolygonRegion.normalized_diagonal_exterior
   have hseg : t • y ∈ openSegment ℝ (0 : Plane) y := by
     exact ⟨1 - t, t, sub_pos.mpr ht1, ht, by ring, by simp⟩
   apply preconnected_subset_interior_of_avoids_frontier
-    (convex_openSegment ℝ (0 : Plane) y).isPreconnected
+    (convex_openSegment (𝕜 := ℝ) (0 : Plane) y).isPreconnected
     (by simpa only [frontier_compl] using havoid)
     ⟨t • y, hseg, houter ⟨hball, hnegative⟩⟩
 
@@ -334,7 +336,10 @@ theorem PolygonRegion.corner_reverse_rays_of_exterior_diagonal
       interior (P.affineImage e).regionᶜ := by
     intro p hp
     have himage : p ∈ e '' openSegment ℝ (P.vertex a) (P.vertex b) := by
-      rw [image_openSegment ℝ e.toAffineMap, hea, heb]
+      change p ∈ e.toAffineMap '' openSegment ℝ (P.vertex a) (P.vertex b)
+      rw [image_openSegment ℝ e.toAffineMap]
+      change p ∈ openSegment ℝ (e (P.vertex a)) (e (P.vertex b))
+      rw [hea, heb]
       exact hp
     obtain ⟨q, hq, rfl⟩ := himage
     change home q ∈ interior (home '' P.region)ᶜ
@@ -346,8 +351,10 @@ theorem PolygonRegion.corner_reverse_rays_of_exterior_diagonal
     have heareq : e '' convexHull ℝ
         ({P.vertex a, P.vertex v, P.vertex b} : Set Plane) =
         convexHull ℝ ({e (P.vertex a), e (P.vertex v), e (P.vertex b)} : Set Plane) := by
-      rw [e.toAffineMap.image_convexHull]
-      simp only [Set.image_insert_eq, Set.image_singleton]
+      change e.toAffineMap '' convexHull ℝ ({P.vertex a, P.vertex v, P.vertex b} : Set Plane) = _
+      rw [e.toAffineMap.image_convexHull, Set.image_insert_eq, Set.image_insert_eq,
+        Set.image_singleton]
+      rfl
     rw [← heareq]
     rintro ⟨q, hq, heq⟩
     exact hcnot (by simpa only [e.injective heq] using hq)

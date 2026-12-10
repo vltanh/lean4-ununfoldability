@@ -31,6 +31,8 @@ open ResidualData
 
 abbrev incidence : Incidence := residual28.incidence
 
+local instance : NeZero incidence.faces.length := ⟨by decide +kernel⟩
+
 abbrev table : List (List Model) :=
   refinementTable incidence residual28.original
 
@@ -59,10 +61,12 @@ theorem models_supported (geom : FaceGeometry incidence)
 in the actual residual checker. This extracts the existing checked theorem. -/
 theorem alternatives_valid :
     HasAlternativeTrails incidence table assignment residual28.alternatives := by
+  have hchecked := residual28_checked
+  unfold checkResidualEntry at hchecked
   obtain ⟨code, hcode, hvalid⟩ := checkResidualRows_sound residual28 table
     (assignmentsFor table) residual28.outcomes
     (Bool.and_eq_true_iff.mp
-      (Bool.and_eq_true_iff.mp residual28_checked).2).2
+      (Bool.and_eq_true_iff.mp hchecked).2).2
     assignment (by decide +kernel)
   have heq : code = 3 := by simpa only [residual28, List.mem_singleton] using hcode
   subst code
@@ -145,7 +149,7 @@ theorem supported_pair_alternative
   have hplane : ∀ i ∈ ([0, 3, 4, 5, 8] : List (Fin 9)), point i.val ∈ reference := by
     intro i hi
     have hiv : i.val ∈ incidence.faces.getD 7 [] := by
-      simp only [List.mem_cons, List.mem_singleton] at hi
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hi
       rcases hi with rfl | rfl | rfl | rfl | rfl <;> decide +kernel
     exact convexHull_subset_affineSpan _
       (h7.spatial_mem point (chart 7) (hchart 7) hiv)
@@ -155,10 +159,10 @@ theorem supported_pair_alternative
       a alpha beta ell b c d e f u k v
       ha (by linarith) hb hc (by linarith) he
       (by linarith) hsum5 (by linarith) (by linarith)
-    · simpa only [add_comm, add_left_comm, add_assoc] using hpoint6
+    · simpa [add_comm, add_left_comm, add_assoc] using hpoint6
     · exact hpoint5
-    · simpa only [add_comm, add_left_comm, add_assoc] using hpoint1
-    · simpa only [add_comm, add_left_comm, add_assoc] using hpoint8
+    · simpa [add_comm, add_left_comm, add_assoc] using hpoint1
+    · simpa [add_comm, add_left_comm, add_assoc] using hpoint8
   let first : TriangularHullPort geom c := {
     face := 3
     port := 5

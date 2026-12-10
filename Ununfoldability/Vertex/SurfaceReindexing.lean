@@ -124,6 +124,7 @@ def incidenceRelabelingOfRename {g h : Incidence} (hg : g.WellFormed) (hh : h.We
     obtain ⟨c, hc, hck⟩ := Finset.mem_image.mp hmem
     obtain ⟨f, hf⟩ := exists_face_index hc
     refine ⟨f, face_index_injective hh ?_⟩
+    change face (h.faces.getD (faceMap f).val []) = face (h.faces.getD k.val [])
     rw [hmap f, hf]
     exact hck
   exact {
@@ -172,6 +173,7 @@ theorem boundary_edge (f : Fin g.faces.length) (u v : Nat) :
   simpa only [I.vertex.symm_apply_apply] using
     (boundaryEdge_of_face_relabel I.vertex (I.face_boundary f) (I.vertex u) (I.vertex v)).symm
 
+include I in
 theorem vertex_count : g.vertices = h.vertices := by
   have hc := congrArg Finset.card I.vertices
   simpa only [Finset.card_image_of_injective _ I.vertex.injective, Finset.card_range] using hc
@@ -199,7 +201,8 @@ theorem IncidenceRelabeling.edge_mem_iff {g h : Incidence}
     (I : IncidenceRelabeling g h) (hg : g.WellFormed) (hh : h.WellFormed) (u v : Nat) :
     orderedPair u v ∈ g.edges ↔ orderedPair (I.vertex u) (I.vertex v) ∈ h.edges := by
   rw [← pair_mem_edges_iff hg, ← pair_mem_edges_iff hh]
-  change ({u, v} : Finset Nat) ∈ (g.edges.map pair).toFinset ↔ _
+  change ({u, v} : Finset Nat) ∈ (g.edges.map pair).toFinset ↔
+    ({I.vertex u, I.vertex v} : Finset Nat) ∈ (h.edges.map pair).toFinset
   rw [← I.edges]
   have hpair : renameEdge I.vertex ({u, v} : Finset Nat) = {I.vertex u, I.vertex v} := by
     simp [renameEdge]
@@ -302,7 +305,7 @@ private theorem reindex_common_point_image (f h : Fin g.faces.length) :
     simpa [Incidence.commonVertices] using And.intro
       ((I.inverse_cycle_mem f v).mp hvmem.1) ((I.inverse_cycle_mem h v).mp hvmem.2)
 
-private theorem reindex_carrier :
+theorem reindex_carrier :
     (⋃ f : Fin g.faces.length,
       S.chart (I.face.symm f) '' (S.reindexPolygon g hg I f).region) =
     (⋃ f : Fin S.incidence.faces.length, S.chart f '' (S.polygon f).region) := by
@@ -315,7 +318,8 @@ private theorem reindex_carrier :
     obtain ⟨f, hf⟩ := Set.mem_iUnion.mp hp
     apply Set.mem_iUnion.mpr
     refine ⟨I.face f, ?_⟩
-    simpa only [reindexPolygon_region, I.face.symm_apply_apply] using hf
+    change p ∈ S.chart (I.face.symm (I.face f)) '' (S.polygon (I.face.symm (I.face f))).region
+    rwa [I.face.symm_apply_apply]
 
 /-- The relabeled surface has exactly the original filled faces in
 space. The target rotation list is ordinary checked incidence data; cuts
@@ -350,7 +354,7 @@ def reindex (rotations : VertexRotations) (hr : IsRotationSystem g rotations) :
     rw [S.pair_intersection _ _ hsource]
     unfold commonSpatialCell
     rw [S.reindex_common_point_image g I f h]
-  sphere := ⟨(Homeomorph.setCongr (S.reindex_carrier g hg I)).trans (Classical.choice S.sphere)⟩
+  sphere := ⟨(Homeomorph.setCongr (reindex_carrier S g hg I)).trans (Classical.choice S.sphere)⟩
   rotations := rotations
   rotations_valid := hr
 

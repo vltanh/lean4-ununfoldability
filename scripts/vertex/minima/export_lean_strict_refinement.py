@@ -54,7 +54,7 @@ def main():
     graphs = {g['id']: g for g in read_json(DATA / 'minima_graph_catalogue.json')['graphs']}
     originals = {g['id']: g for g in read_json(DATA / 'minima_support_residuals.json')}
     rows = read_json(DATA / 'minima_weak_refine_results.json')
-    out = 'module\n\npublic import Ununfoldability.Vertex.Minima.StrictRefinement\npublic import Ununfoldability.Vertex.Minima.ResidualData\n\n@[expose] public section\n\n/-! Literal direct trails for all larger-hull strict refinements.\nOld small-hull rows are retained by exact selected-model equality.\nAll kernel computations here are uncompiled proof expressions. -/\n\nset_option maxRecDepth 1000000\nset_option maxHeartbeats 0\n\nnamespace Ununfoldability.Vertex.Minima.StrictRefinementData\n\nopen ResidualData\n\n'
+    out = 'module\n\npublic import Ununfoldability.Vertex.Minima.StrictRefinement\npublic import Ununfoldability.Vertex.Minima.ResidualData\nimport Mathlib.Data.Fintype.Fin\nimport Mathlib.Tactic.FinCases\n\n@[expose] public section\n\n/-! Literal direct trails for strict refinements with larger hulls.\nSmall-hull rows use equality of the selected models. -/\n\nset_option maxRecDepth 1000000\nset_option maxHeartbeats 0\n\nnamespace Ununfoldability.Vertex.Minima.StrictRefinementData\n\nopen ResidualData\n\n'
     report = []
     for i, row in enumerate(rows):
         graph = graphs[row['id']]

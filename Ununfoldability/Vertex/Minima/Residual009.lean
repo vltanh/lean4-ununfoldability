@@ -27,6 +27,8 @@ open Set
 open ResidualData
 
 abbrev incidence : Incidence := residual22.incidence
+
+local instance : NeZero incidence.faces.length := ⟨by decide +kernel⟩
 abbrev table : List (List Model) := refinementTable incidence residual22.original
 def assignment : Assignment := List.replicate incidence.faces.length 0
 
@@ -46,9 +48,11 @@ theorem models_supported (geom : FaceGeometry incidence)
 
 theorem alternatives_valid :
     HasAlternativeTrails incidence table assignment residual22.alternatives := by
+  have hchecked := residual22_checked
+  unfold checkResidualEntry at hchecked
   obtain ⟨code, hcode, hvalid⟩ := checkResidualRows_sound residual22 table
     (assignmentsFor table) residual22.outcomes
-    (Bool.and_eq_true_iff.mp (Bool.and_eq_true_iff.mp residual22_checked).2).2
+    (Bool.and_eq_true_iff.mp (Bool.and_eq_true_iff.mp hchecked).2).2
     assignment (by decide +kernel)
   have heq : code = 3 := by simpa only [residual22, List.mem_singleton] using hcode
   subst code
@@ -170,10 +174,10 @@ theorem extra_supported
     (by decide +kernel) (by decide +kernel) (by decide +kernel)
     (by decide +kernel) (by decide +kernel) (by decide +kernel)
   have hT18' : T ∈ chart 7 '' segment ℝ (geom.vertex 7 1) (geom.vertex 7 8) := by
-    rw [AffineMap.image_segment, hchart 7 1 (by decide +kernel), hchart 7 8 (by decide +kernel)]
+    rw [image_segment, hchart 7 1 (by decide +kernel), hchart 7 8 (by decide +kernel)]
     exact openSegment_subset_segment ℝ _ _ hT18
   have hT56' : T ∈ chart 7 '' segment ℝ (geom.vertex 7 5) (geom.vertex 7 6) := by
-    rw [AffineMap.image_segment, hchart 7 5 (by decide +kernel), hchart 7 6 (by decide +kernel)]
+    rw [image_segment, hchart 7 5 (by decide +kernel), hchart 7 6 (by decide +kernel)]
     exact openSegment_subset_segment ℝ _ _ hT56
   obtain ⟨p, hp, hpT⟩ := hT18'
   obtain ⟨q, hq, hqT⟩ := hT56'

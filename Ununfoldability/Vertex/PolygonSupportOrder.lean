@@ -30,8 +30,12 @@ private theorem functional_coordinate_formula (L : StrongDual ℝ Plane) (p : Pl
     L p = L (1, 0) * p.1 + L (0, 1) * p.2 := by
   have hp : p = p.1 • ((1, 0) : Plane) + p.2 • ((0, 1) : Plane) := by
     ext <;> simp
-  rw [hp]
-  simp [mul_comm]
+  calc
+    L p = L (p.1 • ((1, 0) : Plane) + p.2 • ((0, 1) : Plane)) := congrArg L hp
+    _ = L (1, 0) * p.1 + L (0, 1) * p.2 := by
+      rw [map_add, map_smul, map_smul]
+      change p.1 * L (1, 0) + p.2 * L (0, 1) = _
+      ring
 
 /-- The two strict-support coordinates are independent when a third
 support extremum lies above the first pair and between their first

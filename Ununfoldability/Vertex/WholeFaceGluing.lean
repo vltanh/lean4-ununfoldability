@@ -245,7 +245,8 @@ theorem cutPoint_eq_iff
     cutPoint ht geom x = cutPoint ht geom y ↔ SameCutPoint ht geom x y := by
   constructor
   · intro h
-    have hg := Quot.eqvGen_exact h
+    have hg := Quot.eqvGen_exact (r := FacePointHinge ht geom) h
+    clear h
     have heq := sameCutPoint_equivalence ht geom hm
     induction hg with
     | rel x y h => exact Or.inr (Or.inl h)
@@ -336,10 +337,8 @@ theorem FacePointHinge.exists_corners
   let d := entryCorner ht y.1
   have hh : CornerHinge c d := exitCorner_entryCorner_hinge ht x.1 y.1 h.1
   refine ⟨c, d, hh, ?_, ?_, CornerHinge.vertex_eq ht hh⟩
-  · apply TrailFacePoint.ext rfl
-    exact h.2.1.symm
-  · apply TrailFacePoint.ext rfl
-    exact h.2.2.symm
+  · exact TrailFacePoint.ext (by rfl) h.2.1.symm
+  · exact TrailFacePoint.ext (by rfl) h.2.2.symm
 
 theorem cornerFacePoint_injective
     {g : Incidence} {table : List (List Model)} {a : Assignment} {t : Trail}
@@ -350,7 +349,7 @@ theorem cornerFacePoint_injective
   rintro ⟨i, u, hu⟩ ⟨j, v, hv⟩ heq
   have hij : i = j := congrArg (fun x : TrailFacePoint ht geom => x.1) heq
   cases hij
-  apply TrailCorner.ext rfl
+  refine TrailCorner.ext (by rfl) ?_
   apply hinj (trailFace ht i) (List.mem_toFinset.mpr hu) (List.mem_toFinset.mpr hv)
   exact congrArg (fun x : TrailFacePoint ht geom => x.2.val) heq
 
@@ -595,8 +594,9 @@ theorem VertexCutSpace.range_planarMap
     rintro ⟨i, p⟩
     exact Set.mem_iUnion.mpr ⟨i, p.val, p.property, rfl⟩
   · intro hp'
-    obtain ⟨i, p, hp', rfl⟩ := Set.mem_iUnion.mp hp'
-    exact ⟨faceToCut ht geom i ⟨p, hp'⟩, rfl⟩
+    obtain ⟨i, hi⟩ := Set.mem_iUnion.mp hp'
+    obtain ⟨x, hx, rfl⟩ := hi
+    exact ⟨faceToCut ht geom i ⟨x, hx⟩, rfl⟩
 
 /-- If the actual face maps are homeomorphisms of the plane, their maps
 into the quotient are topological embeddings. Thus any simple polygonal
