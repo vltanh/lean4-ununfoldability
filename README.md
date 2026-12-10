@@ -26,7 +26,7 @@ Sharp minima are listed in vertex, edge, and face order.
 
 | Surface class | Edge unfolding | Vertex unfolding |
 | --- | --- | --- |
-| Topologically convex | **This project.** A single concave pyramid attains the sharp minima $(5,8,5)$. Lean verifies its rigid edge-tree obstruction and its scaled family. | **This project.** A single surface attains the sharp minima $(10,15,7)$. Lean proves that every surface in the model with at most nine vertices admits a vertex unfolding. [Lean minimum theorem](Ununfoldability/Vertex/Minimum.lean) |
+| Topologically convex | **This project.** A single concave pyramid attains the sharp minima $(5,8,5)$. Lean verifies its rigid edge-tree obstruction and its scaled family. | **This project.** A single surface attains the sharp minima $(10,15,7)$. Lean proves that every surface in the model with at most nine vertices admits a vertex unfolding. For every integer $k\ge1$, the manuscript constructs a polyhedron whose minimum piece count with vertex hinges is $k+1$. [Lean minimum theorem](Ununfoldability/Vertex/Minimum.lean) · [Component proof](docs/proof/vertex/components.md) |
 | Convex-faced and topologically convex | Bern et al.'s spiked tetrahedra and Grünbaum's star-shaped example. Sharp minima remain open. | **Open for general polygonal faces.** The simplicial theorem covers surfaces with triangular original faces. |
 | Geometrically convex | Barish's Lean-verified triangulated counterexample to Dürer's conjecture. Sharp minima remain open. | **Open for general polygonal facets.** The simplicial theorem covers convex polyhedra with triangular facets. |
 
@@ -51,7 +51,7 @@ The Vertex package compares `smallSurfaceVertexUnfolding`, `sharpMinima`, `sharp
 - **Vertex unfolding of pyramids.** Put the intact base on one side of a supporting line at an exposed vertex. Orient successive side triangles in disjoint strips and join them in boundary order at their original base vertices. [Strip proof](docs/proof/vertex/unfolding.md)
 - **Vertex obstruction and lower bound.** In the seven-face example, every hinge connecting the two face groups forces interior overlap, by an angle sum or a crossing under every locally permitted rotation. For the lower bound, every incidence type with at most six faces admits a construction by suitable face strips. [Construction](docs/proof/vertex/seven-face-construction.pdf) · [Lower bound and tables](docs/proof/vertex/six-face-lower-bound.pdf)
 - **Vertex and edge count minima.** An exhaustive incidence certificate covers the original cell decompositions of surfaces with at most nine vertices. Exact support tables reduce vertex unfolding of their geometric realizations to coplanarity, corner, and weak-support arguments. The ten-vertex example attains the vertex, edge, and face minima simultaneously. [Count-minima proof](docs/proof/vertex/count-minima.md)
-- **Component count.** A chain of copies of a vertex obstruction has $12k$ vertices, $18k$ edges, and $6k+2$ maximal planar faces. One group spans the light faces, while each dark group requires a separate piece. Matching layouts give exactly $k+1$ pieces. [Component proof](docs/proof/vertex/components.md)
+- **Component count.** A chain of copies of a vertex obstruction has $12k$ vertices, $18k$ edges, and $6k+2$ maximal planar faces. One connected piece spans the light faces, and each dark group requires its own piece. [Component proof](docs/proof/vertex/components.md)
 
 ## Prior work
 
