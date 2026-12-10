@@ -24,7 +24,7 @@ Each class is strictly contained in the class below it. A counterexample under a
 
 | Assumptions | Edge unfolding | Vertex unfolding |
 | --- | --- | --- |
-| Topologically convex, concave faces allowed | **This project.** Sharp minima of five vertices, eight edges, and five faces. One pyramid attains all three. Lean checks its rigid edge-tree obstruction and normalized real family. | **This project.** Sharp minima $V_{\min}=10$, $E_{\min}=15$, $F_{\min}=7$, attained by one example, and a family requiring exactly $k+1$ pieces. The full minimum theorem now has an **uncompiled Lean draft**, including actual surfaces, general vertex unfoldings, complete census coverage, every residual, and the sharp example. [Count-minima proof](docs/proof/vertex/count-minima.md) · [Exact Lean status](docs/proof/vertex/lean-formalization.md). |
+| Topologically convex, concave faces allowed | **This project.** Sharp minima of five vertices, eight edges, and five faces. One pyramid attains all three. Lean checks its rigid edge-tree obstruction and normalized real family. | **This project.** Sharp minima $V_{\min}=10$, $E_{\min}=15$, $F_{\min}=7$, attained by one example, and a family requiring exactly $k+1$ pieces. The Lean development covers actual surfaces, general vertex unfoldings, the incidence census, geometric residuals, and the sharp example. [Count-minima proof](docs/proof/vertex/count-minima.md) · [Exact Lean status](docs/proof/vertex/lean-formalization.md). |
 | Topologically convex, every original face convex | **Published examples.** Bern et al. give convex-faced spiked tetrahedra. Grünbaum gives a star-shaped example with thirteen convex faces. The sharp minima for the convex-faced class remain open. | **Open.** Does every such surface admit a vertex unfolding with its original polygonal faces intact? The published simplicial theorem answers yes when every original face is triangular. |
 | Geometrically convex | **External, Lean-verified.** Barish's registered triangulated counterexample refutes Dürer's conjecture. The sharp size minima remain open. | **Open.** Does every convex polyhedron admit a vertex unfolding of its original polygonal facets? The simplicial theorem applies to convex polyhedra with triangular facets, including Barish's example. |
 
@@ -37,7 +37,7 @@ The Palomar package selects these statements about `RigidEdgeUnfoldable`. The sp
 | `edgeCounterexample` | There is no nonoverlapping rigid edge-tree net at $r=1$. |
 | `family_edgeCounterexample` | There is no nonoverlapping rigid edge-tree net for any real $0<r\le1$. |
 
-[Challenge](Palomar/Challenge.lean) · [Solution](Palomar/Solution.lean) · [Statement correspondence](docs/definitions.md#conventional-unfoldings)
+[Challenge](Palomar/Edge/TopologicallyConvex/Challenge.lean) · [Solution](Palomar/Edge/TopologicallyConvex/Solution.lean) · [Statement correspondence](docs/definitions.md#conventional-unfoldings)
 
 ## Proof outline
 
@@ -71,28 +71,17 @@ scripts/                    Lean audit, synchronization, and arithmetic checks
 
 ## Verification
 
-The full minimum theorem is assembled as an **uncompiled draft** in
-[Minimum.lean](Ununfoldability/Vertex/Minimum.lean). Its `sharp_minima` declaration
-states the three least values `(10,15,7)` for the general vertex-unfolding
-predicate on actual embedded polyhedral spheres. The
-[current draft report](docs/proof/vertex/current-draft.md) describes the complete
-proof chain and exact scope. No Lean, Lake, elaboration, compilation, build,
-axiom audit, comparator, or CI was run for this continuation. The commands
-below are for later verification.
+The vertex Challenge concerns the explicit embedded-surface model.
+`Ununfoldability.Vertex.sharp_minima` states the least obstruction sizes
+for connected unfoldings of intact original faces. [Minimum theorem](Ununfoldability/Vertex/Minimum.lean).
 
 ```sh
 lake exe cache get
 lake build
 lake env lean scripts/Audit.lean
 python3 scripts/sync_challenge_defs.py --check
-lake env lake comparator --config=Palomar/comparator.json
+lake env lake comparator --config=Palomar/Edge/TopologicallyConvex/comparator.json
+lake env lake comparator --config=Palomar/Vertex/TopologicallyConvex/comparator.json
 ```
 
 [Verification guide](docs/verification.md) · [Palomar package](docs/palomar.md) · [Credits](docs/CREDITS.md) · [Apache-2.0 license](LICENSE)
-
-The vertex sources can later be checked separately with
-`lake build Ununfoldability.Vertex` and `lake env lean scripts/AuditVertex.lean`.
-Separate proof entry points are in [Palomar/VertexSolution.lean](Palomar/VertexSolution.lean).
-The [formalization status](docs/proof/vertex/lean-formalization.md) distinguishes
-the completed source draft from the unperformed kernel-verification pass.
-

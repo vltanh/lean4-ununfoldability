@@ -5,7 +5,7 @@ The explicit import list covers the committed vertex modules.
 module
 
 public meta import Lean.Elab.Command
-import all Palomar.VertexSolution
+import all Palomar.Vertex.TopologicallyConvex.Solution
 import all Ununfoldability.Vertex.AntipodalCrossing
 import all Ununfoldability.Vertex.BoundaryReindexing
 import all Ununfoldability.Vertex.CertifiedPlacement
@@ -1272,7 +1272,7 @@ elab "#audit_vertex" : command => do
   let mut checked := 0
   let mut modules := 0
   for moduleName in env.header.moduleNames, moduleData in env.header.moduleData do
-    if (`Ununfoldability.Vertex).isPrefixOf moduleName || moduleName == `Palomar.VertexSolution then
+    if (`Ununfoldability.Vertex).isPrefixOf moduleName || moduleName == `Palomar.Vertex.TopologicallyConvex.Solution then
       modules := modules + 1
       for decl in moduleData.constNames do
         let axioms ← liftCoreM <| collectAxioms decl

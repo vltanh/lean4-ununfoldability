@@ -71,12 +71,12 @@ fidelity:
     proof enumerates dual trees and checks exact rational overlap certificates
     over a closed cover of the parameter interval. The geometric bridge
     identifies freely chosen rigid placements with the canonical
-    developments. See docs/STATEMENT_FIDELITY.md.
+    developments. See docs/definitions.md.
 
 review:
   status: "agent-reviewed"
   notes: >-
-    Geometry and certificate checks are described in docs/VERIFICATION.md.
+    Geometry and certificate checks are described in docs/verification.md.
     The scope is the explicit rigid edge-tree model.
 
 alignment:
@@ -84,12 +84,12 @@ alignment:
   statements:
     - source: "Integer-coordinate pyramid, docs/proof/edge/pyramid.tex"
       lean: "UnunfoldabilityChallenge.edgeCounterexample"
-      module: "Palomar.Solution"
+      module: "Palomar.Edge.TopologicallyConvex.Solution"
       status: "proved"
       note: "The rigid edge tree predicate uses the five intact original faces at r = 1."
     - source: "Longitudinal family, docs/proof/edge/pyramid.tex"
       lean: "UnunfoldabilityChallenge.family_edgeCounterexample"
-      module: "Palomar.Solution"
+      module: "Palomar.Edge.TopologicallyConvex.Solution"
       status: "proved"
       note: "After uniform rescaling of the stretched solid, r = 1/n² for n ≥ 1."
 

@@ -29,7 +29,7 @@ count refers to the graph of retained original connections.
 
 ## The Lean model
 
-The [Challenge](../Palomar/Challenge.lean) states the obstruction for the integer-coordinate pyramid and the positive real family. The [manuscript](paper/main.pdf) gives the geometric argument and relates the model to conventional unfoldings.
+The [Challenge](../Palomar/Edge/TopologicallyConvex/Challenge.lean) states the obstruction for the integer-coordinate pyramid and the positive real family. The [manuscript](paper/main.pdf) gives the geometric argument and relates the model to conventional unfoldings.
 
 ## Coordinates and face interiors
 

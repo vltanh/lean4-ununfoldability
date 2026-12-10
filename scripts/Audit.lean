@@ -6,8 +6,8 @@ https://github.com/vltanh/lean4-regular-polygon-tiling at
 module
 
 public meta import Lean.Elab.Command
-import all Palomar.Solution
-import all Palomar.VertexSolution
+import all Palomar.Edge.TopologicallyConvex.Solution
+import all Palomar.Vertex.TopologicallyConvex.Solution
 import all Ununfoldability
 import all Ununfoldability.Edge
 import all Ununfoldability.Edge.Cells
@@ -39,6 +39,7 @@ import all Ununfoldability.Edge.Development
 import all Ununfoldability.Edge.Interval
 import all Ununfoldability.Edge.RigidPlacement.Bridge
 import all Ununfoldability.Edge.RigidPlacement.Geometry
+import all Ununfoldability.Vertex
 import all Ununfoldability.Vertex.AntipodalCrossing
 import all Ununfoldability.Vertex.BoundaryReindexing
 import all Ununfoldability.Vertex.CertifiedPlacement
@@ -1306,8 +1307,8 @@ elab "#audit" : command => do
   let allowed := [``propext, ``Classical.choice, ``Quot.sound]
   let mut failures : Array String := #[]
   for moduleName in env.header.moduleNames, moduleData in env.header.moduleData do
-    if (`Ununfoldability).isPrefixOf moduleName || moduleName == `Palomar.Solution ||
-        moduleName == `Palomar.VertexSolution then
+    if (`Ununfoldability).isPrefixOf moduleName || moduleName == `Palomar.Edge.TopologicallyConvex.Solution ||
+        moduleName == `Palomar.Vertex.TopologicallyConvex.Solution then
       for decl in moduleData.constNames do
         let axioms ← liftCoreM <| collectAxioms decl
         let unexpected := axioms.filter fun ax => !allowed.contains ax

@@ -1,0 +1,80 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Sharp size minima for vertex-ununfoldable polyhedra"
+  description: >-
+    Every embedded polyhedral sphere in the model with at most nine original vertices admits
+    a vertex unfolding into a connected piece of intact polygonal faces. The minimum numbers
+    of vertices, edges, and faces of a vertex-ununfoldable surface are ten, fifteen, and seven.
+    A single example attains all the bounds. Every obstruction with fifteen edges or seven
+    faces attains the bounds and has degree three at every vertex.
+  authors: ["The-Anh Vu-Le"]
+  responsible_maintainers: ["The-Anh Vu-Le"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.MG", "cs.CG"]
+  msc2020: ["52B10", "52B70"]
+
+sources:
+  - title: "Vertex and edge count minima for vertex ununfoldability"
+    authors: ["The-Anh Vu-Le"]
+    type: "paper"
+    relationship: "formalizes"
+    location: "docs/proof/vertex/count-minima.md, Section 1"
+  - title: "Ununfoldable polyhedra with 6 vertices or 6 faces"
+    authors: ["Hugo A. Akitaya", "Erik D. Demaine", "David Eppstein", "Tomohiro Tachi", "Ryuhei Uehara"]
+    id: "doi:10.1016/j.comgeo.2021.101857"
+    type: "paper"
+    relationship: "background"
+    note: "The paper discusses the minimum sizes of polyhedral unfolding obstructions."
+
+status:
+  scope: >-
+    The compared statements concern the explicit PolyhedralSurface model, including affine
+    isometric polygon charts, exact common cells, full affine span, a spherical carrier,
+    three-connected incidence, finite incidence identities, and valid cyclic links.
+    The unfolding predicate requires a connected original-face quotient and disjoint rigid
+    planar placements. The component-count and edge-ununfoldability results are outside this scope.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      tool_setup: "Exact certificate generation and proof development in Lean and Mathlib."
+      cost:
+        spend_usd: "not tracked"
+
+fidelity:
+  divergences: >-
+    The formal census uses normalized vertex stars, complete boundary extensions, and
+    certified diagonal deletions. The research note uses a flip-connectivity census.
+    The sharp witness uses the labelled spatial coordinates uniformly scaled by √2.
+    The formal statement specifies the geometric and incidence data of its surface model explicitly.
+
+review:
+  status: "agent-reviewed"
+  notes: "The compared statements were checked against the hypotheses and claims in Section 1."
+
+alignment:
+  namespace: "UnunfoldabilityVertexChallenge"
+  statements:
+    - source: "Section 1, existence of vertex unfoldings with at most nine vertices"
+      lean: "UnunfoldabilityVertexChallenge.smallSurfaceVertexUnfolding"
+      module: "Palomar.Vertex.TopologicallyConvex.Solution"
+      status: "unverified"
+    - source: "Section 1, least obstruction sizes"
+      lean: "UnunfoldabilityVertexChallenge.sharpMinima"
+      module: "Palomar.Vertex.TopologicallyConvex.Solution"
+      status: "unverified"
+    - source: "Section 1, simultaneous attainment of the bounds"
+      lean: "UnunfoldabilityVertexChallenge.sharpExample"
+      module: "Palomar.Vertex.TopologicallyConvex.Solution"
+      status: "unverified"
+    - source: "Section 1, degree-three equality corollary"
+      lean: "UnunfoldabilityVertexChallenge.cubicEqualityCase"
+      module: "Palomar.Vertex.TopologicallyConvex.Solution"
+      status: "unverified"

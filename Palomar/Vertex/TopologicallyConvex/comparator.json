@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Palomar.Vertex.TopologicallyConvex.Challenge",
+  "solution_module": "Palomar.Vertex.TopologicallyConvex.Solution",
+  "theorem_names": [
+    "UnunfoldabilityVertexChallenge.smallSurfaceVertexUnfolding",
+    "UnunfoldabilityVertexChallenge.sharpMinima",
+    "UnunfoldabilityVertexChallenge.sharpExample",
+    "UnunfoldabilityVertexChallenge.cubicEqualityCase"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}

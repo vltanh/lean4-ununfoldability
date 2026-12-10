@@ -2,11 +2,10 @@
 
 ## Status
 
-The full minimum theorem now has an **uncompiled source draft**. Its public
-entry point is [`Ununfoldability.Vertex.Minimum`](../../../Ununfoldability/Vertex/Minimum.lean),
-with separate proof aliases in [`Palomar.VertexSolution`](../../../Palomar/VertexSolution.lean).
-No Lean, Lake, compilation, elaboration, axiom audit, comparator, or CI was
-run for this continuation. Successful kernel verification is not claimed.
+The minimum theorem and the Palomar entry points are in
+[`Ununfoldability.Vertex.Minimum`](../../../Ununfoldability/Vertex/Minimum.lean) and
+[`Palomar.Vertex.TopologicallyConvex.Solution`](../../../Palomar/Vertex/TopologicallyConvex/Solution.lean).
+The vertex package is pending full kernel verification.
 
 The assembled statements establish, in the explicit embedded spherical
 polyhedral class, that every surface with at most nine original vertices

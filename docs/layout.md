@@ -13,7 +13,7 @@
 | [Edge/Combinatorics.lean](../Ununfoldability/Edge/Combinatorics.lean) | Rooted dual-tree enumeration |
 | [Edge/Interval.lean](../Ununfoldability/Edge/Interval.lean), [Development.lean](../Ununfoldability/Edge/Development.lean), [Certificate.lean](../Ununfoldability/Edge/Certificate.lean), [Cover.lean](../Ununfoldability/Edge/Cover.lean), [Cells.lean](../Ununfoldability/Edge/Cells.lean) | Rational interval arithmetic, real development enclosures, overlap witnesses, and coverage |
 | [Edge/Data](../Ununfoldability/Edge/Data) and [Data.lean](../Ununfoldability/Edge/Data.lean) | Per-cell certificate modules and their aggregation |
-| [Palomar](../Palomar) | Standalone Challenge, matching Solution, Comparator configuration, and submission metadata |
+| [Palomar](../Palomar) | Challenge, Solution, Comparator configuration, and metadata under the unfolding type and convexity class |
 
 The Lean library formalizes the rigid edge-tree obstruction for the explicit pyramid family. See [definitions](definitions.md) for its geometric interpretation and [results](results.md) for the manuscript claims.
 
@@ -38,7 +38,7 @@ The Lean library formalizes the rigid edge-tree obstruction for the explicit pyr
 - [ResidualRealization.lean](../Ununfoldability/Vertex/Minima/ResidualRealization.lean) derives residual height alternatives from spatial equations and turns zero coefficients into actual support completions.
 - [VertexCopies.lean](../Ununfoldability/Vertex/VertexCopies.lean) constructs the exact hinge quotient, relates it to checked transitions, and places its copies in the plane.
 - [GeometricPlacement.lean](../Ununfoldability/Vertex/Minima/GeometricPlacement.lean) composes geometry and checked coverage, retaining the precise unresolved cubic-corner and residual branches.
-- The full geometric minimum theorem is assembled in `Ununfoldability/Vertex/Minimum.lean` as an [uncompiled draft](proof/vertex/lean-formalization.md), with separate vertex proof entry points in `Palomar/VertexSolution.lean`.
+- [Minimum.lean](../Ununfoldability/Vertex/Minimum.lean) contains the sharp vertex minima. The [Palomar package](../Palomar/Vertex/TopologicallyConvex) compares the statements for topologically convex surfaces.
 - [Complete proof](proof/vertex/count-minima.md), with separate catalogue, lower-bound tables, geometric residuals, and audit notes.
 - [Exact finite certificates](../data/vertex/minima) are compact JSON or deterministic gzip files.
 - [Independent standard-library replays](../scripts/vertex/minima) verify incidence coverage and all support-model completions. Run `python3 scripts/vertex/minima/verify_minima.py`.

@@ -16,4 +16,4 @@ jobs:
       request_id: preflight001
       mode: full
       execution_profile: palomar-standard-v1
-      options: '{"comparator_config_path":"Palomar/comparator.json","formalization_metadata_path":"Palomar/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
+      options: '{"comparator_config_path":"Palomar/Edge/TopologicallyConvex/comparator.json","formalization_metadata_path":"Palomar/Edge/TopologicallyConvex/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'

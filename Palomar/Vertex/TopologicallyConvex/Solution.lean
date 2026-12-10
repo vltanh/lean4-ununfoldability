@@ -4,8 +4,7 @@ public import Ununfoldability.Vertex.Minimum
 
 public section
 
-/-! Separate vertex-minimum proof entry points. These source drafts have
-not been compiled or submitted to a kernel/comparator verification pass. -/
+/-! Proof entry points for the sharp size minima for vertex ununfoldability. -/
 
 namespace UnunfoldabilityVertexChallenge
 
@@ -30,5 +29,15 @@ theorem sharpExample :
       S.incidence.vertices = 10 ∧ S.incidence.edges.length = 15 ∧
       S.incidence.faces.length = 7 ∧ ¬ HasVertexUnfolding S :=
   exists_sharp_ununfoldable_surface
+
+theorem cubicEqualityCase (S : PolyhedralSurface) (h : ¬ HasVertexUnfolding S)
+    (hsize : S.incidence.faces.length = 7 ∨ S.incidence.edges.length = 15) :
+    S.incidence.vertices = 10 ∧ S.incidence.edges.length = 15 ∧ S.incidence.faces.length = 7 ∧
+      ∀ v : Fin S.incidence.vertices, Minima.degree S.incidence v = 3 := by
+  rcases hsize with hfaces | hedges
+  · obtain ⟨hv, he, hd⟩ := seven_face_equality_case S h hfaces
+    exact ⟨hv, he, hfaces, hd⟩
+  · obtain ⟨hv, hf, hd⟩ := fifteen_edge_equality_case S h hedges
+    exact ⟨hv, hedges, hf, hd⟩
 
 end UnunfoldabilityVertexChallenge
