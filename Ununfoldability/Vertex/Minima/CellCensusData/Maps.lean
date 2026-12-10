@@ -102,7 +102,7 @@ namespace Ununfoldability.Vertex.Minima.CellCensusData.Maps
 
 open CellComplex
 
-def maps : List Complex :=
+def maps : List CellComplex.Complex :=
   Part00.maps ++
   Part01.maps ++
   Part02.maps ++

@@ -294,7 +294,7 @@ theorem rows_checked (row : Attachment) (hr : row ∈ rows) :
 theorem rows_indices : rows.map Prod.fst = List.range Maps.maps.length := by
   decide +kernel
 
-theorem represented (C : Complex) (hC : C ∈ Maps.maps) :
+theorem represented (C : CellComplex.Complex) (hC : C ∈ Maps.maps) :
     Represented SupportCatalogue.maps C :=
   attachment_represented rows_indices rows_checked hC
 

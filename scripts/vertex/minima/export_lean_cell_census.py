@@ -53,11 +53,11 @@ def main():
    edges=fs(pair(e) for e in sorted(E))
    faces=fs(fs(pair(e) for e in sorted(f)) for f in sorted(F,key=lambda f:sorted(f)))
    rows.append(f'  ⟨Finset.range {r["V"]}, {edges}, {faces}⟩')
-  s+='def maps : List Complex := [\n'+',\n'.join(rows)+'\n]\n\nend '+ns+'\n'
+  s+='def maps : List CellComplex.Complex := [\n'+',\n'.join(rows)+'\n]\n\nend '+ns+'\n'
   (DEST/'Maps'/f'{name}.lean').write_text(s)
  ns='Ununfoldability.Vertex.Minima.CellCensusData.Maps'
  s=header(ns,['Ununfoldability.Vertex.Minima.CellCensusData.Maps.'+p for p in parts])
- s+='def maps : List Complex :=\n  '+' ++\n  '.join(p+'.maps' for p in parts)+'\n\n'
+ s+='def maps : List CellComplex.Complex :=\n  '+' ++\n  '.join(p+'.maps' for p in parts)+'\n\n'
  s+='theorem maps_length : maps.length = 2907 := by decide +kernel\n\nend '+ns+'\n'
  (DEST/'Maps.lean').write_text(s)
  for start in range(0,len(records),BATCH):
@@ -113,11 +113,11 @@ def export_attachments(data,parts):
  s+='theorem rows_checked (row : Attachment) (hr : row ∈ rows) :\n    AttachmentValid Maps.maps SupportCatalogue.maps row := by\n  simp only [rows, List.mem_append] at hr\n  rcases hr with '+' | '.join('hr' for p in parts)+'\n'
  for p in parts:s+='  · exact '+p+'.rows_checked row hr\n'
  s+='\ntheorem rows_indices : rows.map Prod.fst = List.range Maps.maps.length := by\n  decide +kernel\n\n'
- s+='theorem represented (C : Complex) (hC : C ∈ Maps.maps) :\n    Represented SupportCatalogue.maps C :=\n  attachment_represented rows_indices rows_checked hC\n\nend '+ns+'\n'
+ s+='theorem represented (C : CellComplex.Complex) (hC : C ∈ Maps.maps) :\n    Represented SupportCatalogue.maps C :=\n  attachment_represented rows_indices rows_checked hC\n\nend '+ns+'\n'
  (DEST/'Support.lean').write_text(s)
  ns='Ununfoldability.Vertex.Minima.CellCensusData.Triangulations'
  s=header(ns,['Ununfoldability.Vertex.Minima.CellCensusData.Maps','Ununfoldability.Vertex.Minima.TriangulationData.Targets'])
- s+='def maps : List Complex := TriangulationData.targets.map fun t => ofIncidence t.incidence\n\n'
+ s+='def maps : List CellComplex.Complex := TriangulationData.targets.map fun t => ofIncidence t.incidence\n\n'
  norm=load('minima_normalized_triangulations.json')
  rows=[]
  for i,(t,j) in enumerate(zip(norm['targets'],data['triangulation_targets'])):
@@ -126,7 +126,7 @@ def export_attachments(data,parts):
  s+='def rows : List Attachment := [\n'+',\n'.join(rows)+'\n]\n\n'
  s+='theorem rows_checked : ∀ row ∈ rows, AttachmentValid maps Maps.maps row := by\n  decide +kernel\n\n'
  s+='theorem rows_indices : rows.map Prod.fst = List.range maps.length := by\n  decide +kernel\n\n'
- s+='theorem represented (C : Complex) (hC : C ∈ maps) : Represented Maps.maps C :=\n  attachment_represented rows_indices rows_checked hC\n\nend '+ns+'\n'
+ s+='theorem represented (C : CellComplex.Complex) (hC : C ∈ maps) : Represented Maps.maps C :=\n  attachment_represented rows_indices rows_checked hC\n\nend '+ns+'\n'
  (DEST/'Triangulations.lean').write_text(s)
 
 if __name__=='__main__':main()

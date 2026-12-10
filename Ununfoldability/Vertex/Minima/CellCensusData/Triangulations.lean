@@ -13,7 +13,7 @@ namespace Ununfoldability.Vertex.Minima.CellCensusData.Triangulations
 
 open CellComplex
 
-def maps : List Complex := TriangulationData.targets.map fun t => ofIncidence t.incidence
+def maps : List CellComplex.Complex := TriangulationData.targets.map fun t => ofIncidence t.incidence
 
 def rows : List Attachment := [
   (0, 0, [0, 1, 2, 3]),
@@ -97,7 +97,7 @@ theorem rows_checked : ∀ row ∈ rows, AttachmentValid maps Maps.maps row := b
 theorem rows_indices : rows.map Prod.fst = List.range maps.length := by
   decide +kernel
 
-theorem represented (C : Complex) (hC : C ∈ maps) : Represented Maps.maps C :=
+theorem represented (C : CellComplex.Complex) (hC : C ∈ maps) : Represented Maps.maps C :=
   attachment_represented rows_indices rows_checked hC
 
 end Ununfoldability.Vertex.Minima.CellCensusData.Triangulations

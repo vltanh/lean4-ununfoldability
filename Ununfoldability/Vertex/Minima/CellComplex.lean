@@ -22,7 +22,11 @@ abbrev Face := Finset Edge
   vertices : Finset Nat
   edges : Finset Edge
   faces : Finset Face
-  deriving DecidableEq, Inhabited
+  deriving Inhabited
+
+instance : DecidableEq Complex := fun C D =>
+  decidable_of_iff (C.vertices = D.vertices ∧ C.edges = D.edges ∧ C.faces = D.faces)
+    ⟨fun h => Complex.ext h.1 h.2.1 h.2.2, fun h => h ▸ ⟨rfl, rfl, rfl⟩⟩
 
 def pair (e : Pair) : Edge := {e.1, e.2}
 
@@ -44,11 +48,22 @@ theorem renameFace_injective {p : Nat → Nat} (hp : Function.Injective p) :
     Function.Injective (renameFace p) := Finset.image_injective (renameEdge_injective hp)
 
 @[simp] theorem rename_id (C : Complex) : rename id C = C := by
-  ext <;> simp [rename, renameFace, renameEdge]
+  have hEdge : renameEdge id = id := funext fun _ => Finset.image_id
+  have hFace : renameFace id = id := by
+    funext f
+    simp [renameFace, hEdge]
+  apply Complex.ext <;> simp [rename, hEdge, hFace]
 
 theorem rename_comp (p q : Nat → Nat) (C : Complex) :
     rename q (rename p C) = rename (q ∘ p) C := by
-  ext <;> simp [rename, renameFace, renameEdge, Finset.image_image, Function.comp_def]
+  have hEdge : renameEdge q ∘ renameEdge p = renameEdge (q ∘ p) := by
+    funext e
+    exact Finset.image_image
+  have hFace : renameFace q ∘ renameFace p = renameFace (q ∘ p) := by
+    funext f
+    change (f.image (renameEdge p)).image (renameEdge q) = f.image (renameEdge (q ∘ p))
+    rw [Finset.image_image, hEdge]
+  apply Complex.ext <;> simp only [rename, Finset.image_image, ← Function.comp_def, hEdge, hFace]
 
 def Isomorphic (C D : Complex) : Prop := ∃ p : Equiv.Perm Nat, rename p C = D
 
@@ -59,7 +74,8 @@ theorem Isomorphic.symm {C D : Complex} (h : Isomorphic C D) : Isomorphic D C :=
   obtain ⟨p, rfl⟩ := h
   refine ⟨p.symm, ?_⟩
   rw [rename_comp]
-  simpa only [Function.comp_def, Equiv.symm_apply_apply] using rename_id C
+  have hp : (p.symm : Nat → Nat) ∘ p = id := funext p.symm_apply_apply
+  rw [hp, rename_id]
 
 theorem Isomorphic.trans {C D E : Complex} (h : Isomorphic C D)
     (k : Isomorphic D E) : Isomorphic C E := by
@@ -93,15 +109,20 @@ theorem delete_rename {p : Nat → Nat} (hp : Function.Injective p)
     (C : Complex) (e : Edge) :
     delete (rename p C) (renameEdge p e) = rename p (delete C e) := by
   have he := renameEdge_injective hp
-  ext
+  apply Complex.ext
   · rfl
   · exact (Finset.image_erase he _ _).symm
-  · simp only [delete, rename, Finset.image_insert, incident_rename hp,
-      Finset.filter_image, mem_renameFace hp]
-    congr 1
-    unfold renameFace
-    rw [Finset.image_erase he, Finset.image_biUnion, Finset.biUnion_image]
-    rfl
+  · have hmerged : (((incident (rename p C) (renameEdge p e)).biUnion id).erase (renameEdge p e)) =
+        renameFace p (((incident C e).biUnion id).erase e) := by
+      rw [incident_rename hp, Finset.image_biUnion]
+      change ((incident C e).biUnion fun f => f.image (renameEdge p)).erase (renameEdge p e) =
+        (((incident C e).biUnion id).erase e).image (renameEdge p)
+      rw [Finset.image_erase he, Finset.biUnion_image]
+      rfl
+    change insert _ ((C.faces.image (renameFace p)).filter _) =
+      (insert _ (C.faces.filter _)).image (renameFace p)
+    rw [hmerged, Finset.image_insert, Finset.filter_image]
+    simp only [mem_renameFace hp]
 
 def AdjacentAway (C : Complex) (removed : Finset Nat) (u v : Nat) : Prop :=
   u ∈ C.vertices ∧ v ∈ C.vertices ∧ u ∉ removed ∧ v ∉ removed ∧ {u, v} ∈ C.edges
@@ -112,9 +133,9 @@ def ThreeConnected (C : Complex) : Prop :=
       Relation.ReflTransGen (AdjacentAway C removed) u v
 
 def Separation (C : Complex) (removed left : Finset Nat) : Prop :=
-  removed.card ≤ 2 ∧ left.Nonempty ∧ left ⊆ C.vertices \ removed ∧
-  (C.vertices \ removed \ left).Nonempty ∧
-  ∀ u ∈ left, ∀ v ∈ C.vertices \ removed \ left, {u, v} ∉ C.edges
+  removed.card ≤ 2 ∧ left.Nonempty ∧ left ⊆ SDiff.sdiff C.vertices removed ∧
+  (SDiff.sdiff (SDiff.sdiff C.vertices removed) left).Nonempty ∧
+  ∀ u ∈ left, ∀ v ∈ SDiff.sdiff (SDiff.sdiff C.vertices removed) left, {u, v} ∉ C.edges
 
 instance (C : Complex) (removed left : Finset Nat) : Decidable (Separation C removed left) := by
   unfold Separation
@@ -135,7 +156,7 @@ theorem not_threeConnected_of_separation {C : Complex} {removed left : Finset Na
     | refl => exact hu
     | @tail z w path step ih =>
       by_contra hn
-      have hw : w ∈ C.vertices \ removed \ left :=
+      have hw : w ∈ SDiff.sdiff (SDiff.sdiff C.vertices removed) left :=
         Finset.mem_sdiff.mpr ⟨Finset.mem_sdiff.mpr ⟨step.2.1, step.2.2.2.1⟩, hn⟩
       exact h.2.2.2.2 z ih w hw step.2.2.2.2
   exact hvL (hpreserve v hp)
@@ -188,7 +209,7 @@ theorem rename_congrOn {C : Complex} (hC : Bounded C)
   have hedge : ∀ e, e ⊆ C.vertices → renameEdge p e = renameEdge q e := by
     intro e he
     exact Finset.image_congr (fun v hv => heq v (he hv))
-  ext
+  apply Complex.ext
   · exact Finset.image_congr heq
   · apply Finset.image_congr
     intro e he
@@ -220,8 +241,9 @@ theorem ListIsomorphism.isomorphic {n : Nat} {C D : Complex} {p : List Nat}
     have hi : i.val < p.length := by omega
     have hj : j.val < p.length := by omega
     have hget : p.get ⟨i.val, hi⟩ = p.get ⟨j.val, hj⟩ := by
-      simpa only [f, List.getD_eq_get] using heq
-    exact Fin.ext (congrArg Fin.val (hnodup.injective_get hget))
+      simpa only [f, List.getD_eq_getElem p 0 hi, List.getD_eq_getElem p 0 hj,
+        List.get_eq_getElem] using heq
+    exact Fin.ext (congrArg (fun k : Fin p.length => k.val) (hnodup.injective_get hget))
   obtain ⟨σ, hσ⟩ := Equiv.Perm.exists_extending_pair
     (fun i : Fin n => i.val) f Fin.val_injective hf
   refine ⟨σ, ?_⟩
