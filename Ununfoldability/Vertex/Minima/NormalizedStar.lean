@@ -4,6 +4,7 @@ public import Ununfoldability.Vertex.Minima.FanLinks
 public import Ununfoldability.Vertex.Minima.TriangulationDegree
 public import Ununfoldability.Vertex.Minima.TriangulationRename
 public import Ununfoldability.Vertex.Minima.TriangulationCells
+public import Ununfoldability.Vertex.Minima.TriangulationData
 public import Mathlib.Combinatorics.SimpleGraph.Matching
 
 @[expose] public section
@@ -16,8 +17,7 @@ noncomputable section
 The local degree-two and connectivity conditions give a genuine cyclic
 enumeration of each triangulated vertex link. This enumeration is extended
 to a permutation of all original labels before invoking the normalized
-finite census. No normalized-star hypothesis is assumed about the input.
-Uncompiled draft.
+finite census.
 -/
 
 namespace Ununfoldability.Vertex.Minima.TriangulationSearch
@@ -83,14 +83,14 @@ Its length is the number of original neighbors of the central vertex. -/
 structure LinkCycle (n : Nat) (T : Complex) (v : Nat) where
   length : Nat
   three_le : 3 ≤ length
-  at : Fin length ≃ ↥(neighbors n T v)
+  order : Fin length ≃ ↥(neighbors n T v)
   adjacent_iff : ∀ i j : Fin length,
-    linkAdjacent T v (at i).val (at j).val ↔
+    linkAdjacent T v (order i).val (order j).val ↔
       j.val = (i.val + 1) % length ∨ i.val = (j.val + 1) % length
 
 theorem LinkCycle.length_eq {n : Nat} {T : Complex} {v : Nat} (c : LinkCycle n T v) :
     c.length = (neighbors n T v).card := by
-  simpa only [Fintype.card_fin, Fintype.card_coe] using Fintype.card_congr c.at
+  simpa only [Fintype.card_fin, Fintype.card_coe] using Fintype.card_congr c.order
 
 /-- A finite connected degree-two link is a single cycle. The standard
 graph cycle theorem supplies a closed simple walk; all vertices occur
@@ -166,24 +166,24 @@ theorem exists_linkCycle {n : Nat} {T : Complex} {v : Nat}
 
 
 def LinkCycle.list {n : Nat} {T : Complex} {v : Nat} (c : LinkCycle n T v) : List Nat :=
-  List.ofFn fun i => (c.at i).val
+  List.ofFn fun i => (c.order i).val
 
 @[simp] theorem LinkCycle.list_length {n : Nat} {T : Complex} {v : Nat}
     (c : LinkCycle n T v) : c.list.length = c.length := by simp [LinkCycle.list]
 
 theorem LinkCycle.list_nodup {n : Nat} {T : Complex} {v : Nat}
     (c : LinkCycle n T v) : c.list.Nodup :=
-  List.nodup_ofFn.mpr (fun _ _ h => c.at.injective (Subtype.ext h))
+  List.nodup_ofFn.mpr (fun _ _ h => c.order.injective (Subtype.ext h))
 
 @[simp] theorem LinkCycle.mem_list {n : Nat} {T : Complex} {v w : Nat}
     (c : LinkCycle n T v) : w ∈ c.list ↔ w ∈ neighbors n T v := by
   rw [LinkCycle.list, List.mem_ofFn']
   constructor
   · rintro ⟨i, rfl⟩
-    exact (c.at i).property
+    exact (c.order i).property
   · intro hw
-    refine ⟨c.at.symm ⟨w, hw⟩, ?_⟩
-    exact congrArg Subtype.val (c.at.apply_symm_apply ⟨w, hw⟩)
+    refine ⟨c.order.symm ⟨w, hw⟩, ?_⟩
+    exact congrArg Subtype.val (c.order.apply_symm_apply ⟨w, hw⟩)
 
 theorem LinkCycle.length_lt {n : Nat} {T : Complex} {v : Nat}
     (c : LinkCycle n T v) (hv : v < n) : c.length < n := by
@@ -196,7 +196,7 @@ theorem LinkCycle.extending_permutation {n : Nat} {T : Complex} {v : Nat}
     (c : LinkCycle n T v) (hv : v < n) :
     ∃ p : Equiv.Perm Nat,
       (Finset.range n).image p = Finset.range n ∧ p 0 = v ∧
-      ∀ i : Fin c.length, p (i.val + 1) = (c.at i).val := by
+      ∀ i : Fin c.length, p (i.val + 1) = (c.order i).val := by
   classical
   let rest := Finset.range n \ insert v (neighbors n T v)
   let full := v :: (c.list ++ rest.toList)
@@ -230,7 +230,7 @@ theorem LinkCycle.extending_permutation {n : Nat} {T : Complex} {v : Nat}
   · exact (hp 0 (by omega)).trans rfl
   · intro i
     rw [hp (i.val + 1) (by have h := c.length_lt hv; have hi := i.isLt; omega)]
-    change (c.list ++ rest.toList).getD i.val 0 = (c.at i).val
+    change (c.list ++ rest.toList).getD i.val 0 = (c.order i).val
     rw [List.getD_append _ _ _ _ (by simpa only [c.list_length] using i.isLt)]
     rw [List.getD_eq_getElem c.list 0 (by simpa only [c.list_length] using i.isLt)]
     simp [LinkCycle.list]
@@ -255,10 +255,10 @@ theorem fan_successor_eq_mod {d i : Nat} (hi : i < d) :
 
 theorem LinkCycle.fan_triangle_image {n : Nat} {T : Complex} {v : Nat}
     (c : LinkCycle n T v) (p : Equiv.Perm Nat) (hp0 : p 0 = v)
-    (hp : ∀ i : Fin c.length, p (i.val + 1) = (c.at i).val) (i : Fin c.length) :
+    (hp : ∀ i : Fin c.length, p (i.val + 1) = (c.order i).val) (i : Fin c.length) :
     ({0, i.val + 1, if i.val + 1 = c.length then 1 else i.val + 2} : Triangle).image p =
-      {v, (c.at i).val,
-        (c.at ⟨(i.val + 1) % c.length, Nat.mod_lt _ (by have h := c.three_le; omega)⟩).val} := by
+      {v, (c.order i).val,
+        (c.order ⟨(i.val + 1) % c.length, Nat.mod_lt _ (by have h := c.three_le; omega)⟩).val} := by
   rw [fan_successor_eq_mod i.isLt]
   simp only [Finset.image_insert, Finset.image_singleton, hp0, hp i,
     hp ⟨(i.val + 1) % c.length, Nat.mod_lt _ (by have h := c.three_le; omega)⟩]
@@ -269,7 +269,7 @@ some triangles incident with the central vertex. -/
 theorem LinkCycle.vertexStar_image {n : Nat} {T : Complex} {v : Nat}
     (c : LinkCycle n T v) (hvalid : T ⊆ triangles n)
     (p : Equiv.Perm Nat) (hp0 : p 0 = v)
-    (hp : ∀ i : Fin c.length, p (i.val + 1) = (c.at i).val) :
+    (hp : ∀ i : Fin c.length, p (i.val + 1) = (c.order i).val) :
     vertexStar T v = permute p (fan c.length) := by
   have hpositive : 0 < c.length := by have h := c.three_le; omega
   ext t
@@ -290,11 +290,11 @@ theorem LinkCycle.vertexStar_image {n : Nat} {T : Complex} {v : Nat}
       ⟨htriangle.1 hat, hav, t, htT, hvt, hat⟩
     have hbN : b ∈ neighbors n T v := Finset.mem_filter.mpr
       ⟨htriangle.1 hbt, hbv, t, htT, hvt, hbt⟩
-    let i := c.at.symm ⟨a, haN⟩
-    let j := c.at.symm ⟨b, hbN⟩
-    have hai : (c.at i).val = a := congrArg Subtype.val (c.at.apply_symm_apply ⟨a, haN⟩)
-    have hbj : (c.at j).val = b := congrArg Subtype.val (c.at.apply_symm_apply ⟨b, hbN⟩)
-    have hadj : linkAdjacent T v (c.at i).val (c.at j).val := by
+    let i := c.order.symm ⟨a, haN⟩
+    let j := c.order.symm ⟨b, hbN⟩
+    have hai : (c.order i).val = a := congrArg Subtype.val (c.order.apply_symm_apply ⟨a, haN⟩)
+    have hbj : (c.order j).val = b := congrArg Subtype.val (c.order.apply_symm_apply ⟨b, hbN⟩)
+    have hadj : linkAdjacent T v (c.order i).val (c.order j).val := by
       rw [hai, hbj]
       exact ⟨hab, t, htT, hvt, hat, hbt⟩
     rcases (c.adjacent_iff i j).mp hadj with hij | hji
@@ -310,7 +310,9 @@ theorem LinkCycle.vertexStar_image {n : Nat} {T : Complex} {v : Nat}
       have hn : (⟨(j.val + 1) % c.length, Nat.mod_lt _ hpositive⟩ : Fin c.length) = i :=
         Fin.ext hji.symm
       rw [hn, hai, hbj, htset]
-      simp only [Finset.insert_comm]
+      ext k
+      simp only [Finset.mem_insert, Finset.mem_singleton]
+      tauto
   · intro ht
     obtain ⟨s, hs, rfl⟩ := Finset.mem_image.mp ht
     obtain ⟨i, hi, rfl⟩ := Finset.mem_image.mp hs
@@ -318,8 +320,8 @@ theorem LinkCycle.vertexStar_image {n : Nat} {T : Complex} {v : Nat}
     let j : Fin c.length := ⟨(i + 1) % c.length, Nat.mod_lt _ hpositive⟩
     have hadj := (c.adjacent_iff i' j).mpr (Or.inl rfl)
     obtain ⟨hne, t, ht, hvt, hit, hjt⟩ := hadj
-    have hiv : (c.at i').val ≠ v := (Finset.mem_filter.mp (c.at i').property).2.1
-    have hjv : (c.at j).val ≠ v := (Finset.mem_filter.mp (c.at j).property).2.1
+    have hiv : (c.order i').val ≠ v := (Finset.mem_filter.mp (c.order i').property).2.1
+    have hjv : (c.order j).val ≠ v := (Finset.mem_filter.mp (c.order j).property).2.1
     have htset := triangle_eq_three (Finset.mem_powersetCard.mp (hvalid ht)).2
       hvt hit hjt hiv.symm hjv.symm hne
     rw [c.fan_triangle_image p hp0 hp i']
@@ -403,4 +405,3 @@ theorem fan_cell_represented {g : Incidence}
 end Ununfoldability.Vertex.Minima.TriangulationSearch
 
 end
-

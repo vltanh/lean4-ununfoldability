@@ -53,7 +53,8 @@ theorem assembly_overlay (g : Incidence) (pieces : FaceIndex g → CellComplex.C
       ((CellComplex.ofIncidence g).edges ∪ _) ∪ (pieces f).edges
     rw [he]
     ac_rfl
-  · change _ = _ ∪ (pieces f).faces
+  · change Finset.univ.biUnion (fun k => (pieces k).faces) =
+      (Finset.univ.erase f).biUnion (fun k => (pieces k).faces) ∪ (pieces f).faces
     rw [hf, Finset.union_comm]
 
 theorem surrounding_update (g : Incidence) (pieces : FaceIndex g → CellComplex.Complex)
@@ -92,9 +93,10 @@ theorem surrounding_overlay_threeConnected {g : Incidence}
     (pieces : FaceIndex g → CellComplex.Complex) (f : FaceIndex g)
     (D : CellComplex.Complex) :
     CellComplex.ThreeConnected (CellComplex.overlay (surrounding g pieces f) D) := by
-  apply (CellComplex.threeConnected_ofIncidence hg).mono rfl
-  intro e he
-  exact Finset.mem_union.mpr (Or.inl (Finset.mem_union.mpr (Or.inl he)))
+  apply (CellComplex.threeConnected_ofIncidence hg).mono
+  · rfl
+  · intro e he
+    exact Finset.mem_union.mpr (Or.inl (Finset.mem_union.mpr (Or.inl he)))
 
 theorem cell_face_edge_subset {cycle : List Nat} {e : CellComplex.Edge}
     (he : e ∈ CellComplex.face cycle) : e ⊆ cycle.toFinset := by
@@ -152,18 +154,18 @@ theorem original_pair_mem_of_set {g : Incidence} (hw : g.WellFormed)
     {u v : Nat} (huv : u ≠ v)
     (he : ({u, v} : CellComplex.Edge) ∈ (CellComplex.ofIncidence g).edges) :
     orderedPair u v ∈ g.edges := by
-  obtain ⟨e, he, hpair⟩ := List.mem_map.mp (List.mem_toFinset.mp he)
+  obtain ⟨e, hmem, hpair⟩ := List.mem_map.mp (List.mem_toFinset.mp he)
   have hu : u = e.1 ∨ u = e.2 := by
     have hm : u ∈ CellComplex.pair e := by rw [hpair]; simp
     simpa only [CellComplex.pair, Finset.mem_insert, Finset.mem_singleton] using hm
   have hv : v = e.1 ∨ v = e.2 := by
     have hm : v ∈ CellComplex.pair e := by rw [hpair]; simp
     simpa only [CellComplex.pair, Finset.mem_insert, Finset.mem_singleton] using hm
-  have hle := (hw.edge_endpoints he).1.le
+  have hle := (hw.edge_endpoints hmem).1.le
   rcases hu with rfl | rfl <;> rcases hv with rfl | rfl
   · exact False.elim (huv rfl)
-  · simpa only [orderedPair, min_eq_left hle, max_eq_right hle, Prod.eta] using he
-  · simpa only [orderedPair, min_eq_right hle, max_eq_left hle, Prod.eta] using he
+  · simpa only [orderedPair, min_eq_left hle, max_eq_right hle, Prod.eta] using hmem
+  · simpa only [orderedPair, min_eq_right hle, max_eq_left hle, Prod.eta] using hmem
   · exact False.elim (huv rfl)
 
 theorem diagonal_outside_surrounding {g : Incidence} (hw : g.WellFormed)

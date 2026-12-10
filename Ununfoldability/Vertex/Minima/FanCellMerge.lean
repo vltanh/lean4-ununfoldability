@@ -32,7 +32,8 @@ theorem pair_orderedPair (u v : Nat) : pair (orderedPair u v) = {u, v} := by
 
 theorem pair_renameEdge (σ : Equiv.Perm Nat) (e : Pair) :
     pair (Incidence.renameEdge σ e) = renameEdge σ (pair e) := by
-  simp [Incidence.renameEdge, pair_orderedPair, renameEdge, pair]
+  rw [Incidence.renameEdge, pair_orderedPair]
+  simp [renameEdge, pair]
 
 theorem face_map (σ : Equiv.Perm Nat) (cycle : List Nat) :
     face (cycle.map σ) = renameFace σ (face cycle) := by
@@ -92,7 +93,7 @@ theorem delete_overlay (R L : Complex) (e : Edge)
     ext f
     by_cases hf : f ∈ R.faces
     · simp only [Finset.mem_filter, Finset.mem_union, hf, hnot f hf,
-        true_or, true_and]
+        true_or, true_and, not_false_eq_true]
     · simp only [Finset.mem_filter, Finset.mem_union, hf, false_or]
   apply Complex.ext
   · rfl
@@ -134,7 +135,8 @@ theorem localFaces_map (σ : Equiv.Perm Nat) (cycle : List Nat) (k : Nat) :
   simp only [localFaces, ← List.map_take, CellComplex.face_map, faceList_map,
     ← List.map_drop, list_toFinset_map, Finset.image_insert,
     Finset.image_image, Function.comp_def, CellComplex.renameFace,
-    CellComplex.renameEdge, CellComplex.powersetCard_image_perm]
+    CellComplex.powersetCard_image_perm]
+  rfl
 
 theorem localComplex_map (σ : Equiv.Perm Nat) (cycle : List Nat) (k : Nat) :
     localComplex (cycle.map σ) k = CellComplex.rename σ (localComplex cycle k) := by
@@ -144,13 +146,14 @@ theorem localComplex_map (σ : Equiv.Perm Nat) (cycle : List Nat) (k : Nat) :
       ((localFaces cycle k).biUnion id).image (CellComplex.renameEdge σ)
     rw [localFaces_map]
     simp only [Finset.image_biUnion, Finset.biUnion_image, CellComplex.renameFace]
+    rfl
   · exact localFaces_map σ cycle k
 
 theorem wholeFace_map (σ : Equiv.Perm Nat) (cycle : List Nat) :
     wholeFace (cycle.map σ) = CellComplex.rename σ (wholeFace cycle) := by
   apply CellComplex.Complex.ext <;>
     simp only [wholeFace, CellComplex.rename, list_toFinset_map,
-      CellComplex.face_map, Finset.image_singleton]
+      CellComplex.face_map, Finset.image_singleton] <;> rfl
 
 /-- A local cell merge only deletes a fresh original-face diagonal. -/
 def FaceMergeStep (cycle : List Nat) (C D : CellComplex.Complex) : Prop :=
@@ -248,7 +251,7 @@ All intermediate global graphs retain their original edges, which supplies
 the required ordinary three-connectivity at each deletion. -/
 theorem merge_path_overlay {cycle : List Nat} {C D : CellComplex.Complex}
     (hpath : Relation.ReflTransGen (FaceMergeStep cycle) C D)
-    (R : CellComplex.Complex) (hcovered : R.FaceEdgesCovered)
+    (R : CellComplex.Complex) (hcovered : CellComplex.FaceEdgesCovered R)
     (houtside : ∀ u ∈ cycle, ∀ v ∈ cycle, u ≠ v →
       orderedPair u v ∉ boundaryEdges cycle → ({u, v} : CellComplex.Edge) ∉ R.edges)
     (hconnected : ∀ L, CellComplex.ThreeConnected (CellComplex.overlay R L)) :

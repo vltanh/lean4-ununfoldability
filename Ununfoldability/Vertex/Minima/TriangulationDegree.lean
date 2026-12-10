@@ -142,4 +142,3 @@ theorem maximal_degree_vertex {n : Nat} {T : Complex} (hn : 4 ≤ n)
 end Ununfoldability.Vertex.Minima.TriangulationSearch
 
 end
-

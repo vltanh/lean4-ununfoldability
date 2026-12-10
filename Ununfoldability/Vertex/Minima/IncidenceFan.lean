@@ -93,11 +93,11 @@ theorem FacePairValid.common_pair {first second : List Nat}
     have hh := h.2 heq
     change orderedPair (common.getD 0 0) (common.getD 1 0) ∈ boundaryEdges first ∧
       orderedPair (common.getD 0 0) (common.getD 1 0) ∈ boundaryEdges second at hh
-    simpa only [hxy] using hh
+    simpa [hxy, List.getD_eq_getElem?_getD] using hh
   rcases huxy with rfl | rfl <;> rcases hvxy with rfl | rfl
   · exact False.elim (hne rfl)
   · exact hboundary
-  · simpa only [orderedPair_comm y x] using hboundary
+  · simpa only [orderedPair_comm v u] using hboundary
   · exact False.elim (hne rfl)
 
 theorem FacePairValid.common_card_le_two {first second : List Nat}
@@ -206,11 +206,11 @@ def faceList : List Nat → List Triangle
   | [] => []
   | a :: rest => chain a rest
 
-def face (cycle : List Nat) : Complex := (faceList cycle).toFinset
+def face (cycle : List Nat) : TriangulationSearch.Complex := (faceList cycle).toFinset
 
 /-- The subdivision retains the original vertex labels and only subdivides
 the combinatorial face cells used by the catalogue argument. -/
-def complex (g : Incidence) : Complex :=
+def complex (g : Incidence) : TriangulationSearch.Complex :=
   Finset.univ.biUnion fun f : Fin g.faces.length => face (g.faces.getD f.val [])
 
 theorem chain_length (a : Nat) (rest : List Nat) :
@@ -359,13 +359,13 @@ theorem exists_unique_parent {g : Incidence} (hw : g.WellFormed)
 and Euler identity; a census or triangulation theorem is not assumed. -/
 theorem complex_card {g : Incidence} (hw : g.WellFormed) :
     (complex g).card = 2 * g.vertices - 4 := by
-  have hdisjoint : (Finset.univ : Set (Fin g.faces.length)).PairwiseDisjoint
-      (fun f => face (g.faces.getD f.val [])) := by
+  have hdisjoint : (Set.univ : Set (Fin g.faces.length)).PairwiseDisjoint
+      (fun f : Fin g.faces.length => face (g.faces.getD f.val [])) := by
     intro f _ k _ hne
     exact distinct_faces_disjoint hw f k hne
   have hcard : (complex g).card =
       ∑ f : Fin g.faces.length, ((g.faces.getD f.val []).length - 2) := by
-    rw [complex, Finset.card_biUnion hdisjoint]
+    rw [complex, Finset.card_biUnion (by simpa using hdisjoint)]
     apply Finset.sum_congr rfl
     intro f _
     exact face_card _ (hw.cycle_at f).2.1
@@ -375,8 +375,7 @@ theorem complex_card {g : Incidence} (hw : g.WellFormed) :
       2 * g.edges.length - 2 * g.faces.length := by
     rw [Finset.sum_tsub_distrib]
     · simp only [hsum, Finset.sum_const, Finset.card_univ, Fintype.card_fin,
-        nsmul_eq_mul]
-      omega
+        nsmul_eq_mul, Nat.cast_id, Nat.mul_comm _ 2]
     · intro f _
       have hlen := (hw.cycle_at f).1
       omega

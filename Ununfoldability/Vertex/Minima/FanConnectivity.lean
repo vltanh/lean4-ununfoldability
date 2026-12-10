@@ -30,7 +30,7 @@ theorem cycle_predicate_constant (cycle : List Nat) (P : Nat → Prop)
     (hstep : ∀ u ∈ cycle, ∀ v ∈ cycle,
       orderedPair u v ∈ boundaryEdges cycle → (P u ↔ P v))
     {u v : Nat} (hu : u ∈ cycle) (hv : v ∈ cycle) : P u ↔ P v := by
-  have hindex : ∀ i, i < cycle.length → P (cycle.getD i 0) ↔ P (cycle.getD 0 0) := by
+  have hindex : ∀ i, i < cycle.length → (P (cycle.getD i 0) ↔ P (cycle.getD 0 0)) := by
     intro i
     induction i with
     | zero => intro _; rfl
@@ -46,9 +46,11 @@ theorem cycle_predicate_constant (cycle : List Nat) (P : Nat → Prop)
   obtain ⟨i, hi⟩ := List.mem_iff_get.mp hu
   obtain ⟨j, hj⟩ := List.mem_iff_get.mp hv
   have hui : P u ↔ P (cycle.getD 0 0) := by
-    simpa only [List.getD_eq_get, hi] using hindex i.val i.isLt
+    simpa only [List.getD_eq_getElem cycle 0 i.isLt, ← List.get_eq_getElem, hi] using
+      hindex i.val i.isLt
   have hvj : P v ↔ P (cycle.getD 0 0) := by
-    simpa only [List.getD_eq_get, hj] using hindex j.val j.isLt
+    simpa only [List.getD_eq_getElem cycle 0 j.isLt, ← List.get_eq_getElem, hj] using
+      hindex j.val j.isLt
   exact hui.trans hvj.symm
 
 namespace FanTriangulation
@@ -130,7 +132,7 @@ theorem face_star_predicate_constant (cycle : List Nat) (hn : cycle.Nodup)
       exact hstep x (List.mem_toFinset.mpr hx) y (List.mem_toFinset.mpr hy)
         (chain_anchor a rest hx) (chain_anchor a rest hy) hw
     · exact hstep s hs t ht hvs hvt
-        ⟨a, hva.symm, chain_anchor a rest hs', chain_anchor a rest ht'⟩
+        ⟨a, Ne.symm hva, chain_anchor a rest hs', chain_anchor a rest ht'⟩
 
 theorem face_boundary_triangle (cycle : List Nat) (hn : cycle.Nodup)
     (h3 : 3 ≤ cycle.length) (h9 : cycle.length ≤ 9) {u v : Nat}
@@ -283,6 +285,7 @@ theorem dual_connected {g : Incidence} (hw : g.WellFormed) (h9 : g.vertices ≤ 
   have hstart := hfill ht₀T hv₀ ht₀
   have hall (v : Nat) (hv : v < g.vertices) : FilledVertex v := by
     have hp := hconnected v₀ hv₀bound v hv
+    clear hv
     induction hp with
     | refl => exact hstart
     | tail _ he ih => exact hprop ih he

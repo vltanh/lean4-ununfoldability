@@ -113,15 +113,21 @@ theorem chain_map (σ : Equiv.Perm Nat) (a : Nat) (rest : List Nat) :
   | cons b rest ih =>
     cases rest with
     | nil => simp [chain]
-    | cons c rest => simp [chain, ih]
+    | cons c rest =>
+      simp only [List.map_cons] at ih ⊢
+      rw [chain, chain, List.map_cons, ih]
+      simp
 
 theorem face_map (σ : Equiv.Perm Nat) (cycle : List Nat) :
     face (cycle.map σ) = (face cycle).image (fun t => t.image σ) := by
   cases cycle with
   | nil => simp [face, faceList]
-  | cons a rest => simp [face, faceList, chain_map]
+  | cons a rest =>
+    simp only [face, List.map_cons, faceList, chain_map]
+    ext t
+    simp only [List.mem_toFinset, List.mem_map, Finset.mem_image]
 
-theorem edgeCount_image (σ : Equiv.Perm Nat) (P : Complex) (u v : Nat) :
+theorem edgeCount_image (σ : Equiv.Perm Nat) (P : TriangulationSearch.Complex) (u v : Nat) :
     edgeCount (P.image (fun t => t.image σ)) (σ u, σ v) = edgeCount P (u, v) := by
   unfold edgeCount edgeFaces
   rw [Finset.filter_image]
@@ -271,8 +277,7 @@ theorem edgeCount_face_of_original {g : Incidence} (hw : g.WellFormed)
   rcases hp with ⟨hzero, hbzero⟩ | ⟨hone, hbone⟩ | ⟨htwo, hbzero⟩
   · exact hzero.trans hbzero.symm
   · exact hone.trans hbone.symm
-  · obtain ⟨hu, hv⟩ := face_edge_endpoints hc.2.1 (by omega :
-      0 < edgeCount (face (g.faces.getD f.val [])) e)
+  · obtain ⟨hu, hv⟩ := face_edge_endpoints hc.2.1 (htwo.symm ▸ (by decide : 0 < 2))
     have hnmem : orderedPair e.1 e.2 ∉ boundaryEdges (g.faces.getD f.val []) := by
       rw [hsort]
       exact List.count_eq_zero.mp hbzero
@@ -326,9 +331,9 @@ theorem closed_edges {g : Incidence} (hw : g.WellFormed) (h9 : g.vertices ≤ 9)
   rw [orderedPair_of_lt hlt] at hp
   have htwo : edgeCount (face (g.faces.getD f.val [])) e = 2 := by
     rcases hp with ⟨hz, _⟩ | ⟨_, hb⟩ | ⟨ht, _⟩
-    · omega
+    · exact False.elim ((Nat.ne_of_gt hfpositive) hz)
     · have hbmem : e ∈ boundaryEdges (g.faces.getD f.val []) :=
-        List.count_pos_iff.mp (by omega)
+        List.count_pos_iff.mp (hb.symm ▸ (by decide : 0 < 1))
       exact False.elim (horiginal (hw.boundary_edge_mem f hbmem))
     · exact ht
   have hothers (k : Fin g.faces.length) (hkf : k ≠ f) :

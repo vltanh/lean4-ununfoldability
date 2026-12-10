@@ -1,6 +1,7 @@
 module
 
 public import Ununfoldability.Vertex.Minima.FanLinks
+public import Mathlib.Logic.Equiv.Fintype
 
 @[expose] public section
 
@@ -8,9 +9,44 @@ noncomputable section
 
 /-! Permutations transport all ordinary triangulation-search predicates.
 The permutations preserve the full bounded label set, so neither missing
-vertices nor extra vertices are introduced. Uncompiled draft. -/
+vertices nor extra vertices are introduced. -/
 
 namespace Ununfoldability.Vertex.Minima.TriangulationSearch
+
+/-- Extending a finite permutation to all natural-number labels introduces
+no extra vertices and agrees with every label used by the triangle set. -/
+theorem permutation_extension {n : Nat} {l : List Nat}
+    (hl : l.Perm (List.range n)) :
+    ∃ p : Equiv.Perm Nat,
+      (∀ v < n, p v = l.getD v 0) ∧ (Finset.range n).image p = Finset.range n := by
+  classical
+  have hlength : l.length = n := by simpa using hl.length_eq
+  have hnodup : l.Nodup := hl.nodup_iff.mpr (List.nodup_range (n := n))
+  let f : Fin n → Nat := fun i => l.getD i.val 0
+  have hf : Function.Injective f := by
+    intro i j hij
+    have hi : i.val < l.length := by omega
+    have hj : j.val < l.length := by omega
+    have hget : l.get ⟨i.val, hi⟩ = l.get ⟨j.val, hj⟩ := by
+      change l.getD i.val 0 = l.getD j.val 0 at hij
+      rw [List.getD_eq_getElem l 0 hi, List.getD_eq_getElem l 0 hj] at hij
+      exact hij
+    have heq := hnodup.injective_get hget
+    exact Fin.ext (congrArg (fun k : Fin l.length => k.val) heq)
+  obtain ⟨p, hp⟩ := Equiv.Perm.exists_extending_pair
+    (fun i : Fin n => i.val) f Fin.val_injective hf
+  have hagree : ∀ v < n, p v = l.getD v 0 := fun v hv => hp ⟨v, hv⟩
+  refine ⟨p, hagree, ?_⟩
+  apply Finset.eq_of_subset_of_card_le
+  · intro v hv
+    obtain ⟨w, hw, rfl⟩ := Finset.mem_image.mp hv
+    have hwn := Finset.mem_range.mp hw
+    rw [hagree w hwn]
+    have hwl : w < l.length := by omega
+    have hm : l.getD w 0 ∈ l := by
+      simpa only [List.getD_eq_getElem l 0 hwl] using (List.getElem_mem hwl)
+    exact Finset.mem_range.mpr (List.mem_range.mp (hl.mem_iff.mp hm))
+  · simp only [Finset.card_image_of_injective _ p.injective, le_refl]
 
 def permute (p : Equiv.Perm Nat) (T : Complex) : Complex :=
   T.image fun t => t.image p
@@ -41,8 +77,8 @@ theorem perm_range_symm {n : Nat} {p : Equiv.Perm Nat}
     (hp : (Finset.range n).image p = Finset.range n) :
     (Finset.range n).image p.symm = Finset.range n := by
   have h := congrArg (fun s : Finset Nat => s.image p.symm) hp
-  simpa only [Finset.image_image, Function.comp_def, Equiv.symm_apply_apply,
-    Finset.image_id] using h.symm
+  have hc : (p.symm : Nat → Nat) ∘ p = id := funext p.symm_apply_apply
+  simpa only [Finset.image_image, hc, Finset.image_id] using h.symm
 
 theorem perm_bounded_iff {n : Nat} {p : Equiv.Perm Nat}
     (hp : (Finset.range n).image p = Finset.range n) (v : Nat) :
@@ -224,4 +260,3 @@ theorem dualConnected_permute {n : Nat} {p : Equiv.Perm Nat} {T : Complex}
 end Ununfoldability.Vertex.Minima.TriangulationSearch
 
 end
-

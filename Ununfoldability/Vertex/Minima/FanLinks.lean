@@ -149,7 +149,7 @@ theorem linkReach_stable {n : Nat} {P : Complex} {v a : Nat}
       · exact Or.inl heq
       · right
         have hlt := Finset.card_lt_card (Finset.ssubset_iff_subset_ne.mpr
-          ⟨linkReach_mono_step n P v a 0, heq.symm⟩)
+          ⟨linkReach_mono_step n P v a 0, Ne.symm heq⟩)
         have hcard : (linkReach n P v a 0).card = 1 := by simp [linkReach]
         omega
     | succ k ih =>
@@ -160,7 +160,7 @@ theorem linkReach_stable {n : Nat} {P : Complex} {v a : Nat}
         · exact Or.inl heq
         · right
           have hlt := Finset.card_lt_card (Finset.ssubset_iff_subset_ne.mpr
-            ⟨linkReach_mono_step n P v a (k + 1), heq.symm⟩)
+            ⟨linkReach_mono_step n P v a (k + 1), Ne.symm heq⟩)
           omega
   rcases hgrowth n with hfixed | hlarge
   · exact hfixed
@@ -192,6 +192,7 @@ theorem neighbors_nonempty {g : Incidence} (hw : g.WellFormed)
   have hlen : 0 < incident.length := by omega
   let e := incident.getD 0 (0, 0)
   have hei : e ∈ incident := by
+    change incident.getD 0 (0, 0) ∈ incident
     rw [List.getD_eq_getElem incident (0, 0) hlen]
     exact List.getElem_mem hlen
   obtain ⟨he, hend⟩ := List.mem_filter.mp hei
@@ -227,7 +228,7 @@ theorem all_neighbors_reached {g : Incidence} (hw : g.WellFormed) (h9 : g.vertic
     have hxN : x ∈ neighbors g.vertices (complex g) v :=
       Finset.mem_filter.mpr ⟨Finset.mem_range.mpr (complex_triangle_bounded hw ht hxt),
         hxv, t, ht, hvt, hxt⟩
-    exact linkReach_closed ha hwR hxN ⟨hxw.symm, t, ht, hvt, hwt, hxt⟩
+    exact linkReach_closed ha hwR hxN ⟨Ne.symm hxw, t, ht, hvt, hwt, hxt⟩
   have hstep : ∀ s ∈ complex g, ∀ t ∈ complex g, v ∈ s → v ∈ t →
       (∃ w, w ≠ v ∧ w ∈ s ∧ w ∈ t) → (Filled s ↔ Filled t) := by
     intro s hs t ht hvs hvt ⟨w, hwv, hws, hwt⟩
