@@ -25,8 +25,8 @@ Each class is strictly contained in the class below it. A counterexample under a
 | Assumptions | Edge unfolding | Vertex unfolding |
 | --- | --- | --- |
 | Topologically convex, concave faces allowed | **This project.** Sharp minima of five vertices, eight edges, and five faces. One pyramid attains all three. Lean checks its rigid edge-tree obstruction and normalized real family. | **This project.** Sharp minima $V_{\min}=10$, $E_{\min}=15$, $F_{\min}=7$, attained by one example, and a family requiring exactly $k+1$ pieces. The full minimum theorem now has an **uncompiled Lean draft**, including actual surfaces, general vertex unfoldings, complete census coverage, every residual, and the sharp example. [Count-minima proof](docs/proof/vertex/count-minima.md) · [Exact Lean status](docs/proof/vertex/lean-formalization.md). |
-| Topologically convex, every original face convex | **Published examples.** Bern et al. give convex-faced spiked tetrahedra. Grünbaum gives a star-shaped example with thirteen convex faces. The sharp minima for the convex-faced class remain open. | **Open.** Does every such surface admit a vertex unfolding with its original polygonal faces intact? The published simplicial theorem answers yes when every original face is triangular. |
-| Geometrically convex | **External, Lean-verified.** Barish's registered triangulated counterexample refutes Dürer's conjecture. The sharp size minima remain open. | **Open.** Does every convex polyhedron admit a vertex unfolding of its original polygonal facets? The simplicial theorem applies to convex polyhedra with triangular facets, including Barish's example. |
+| Topologically convex, every original face convex | **New integer obstruction `(7,13,8)`**, with [a short forced-cut-cycle proof](docs/proof/edge/convex-faced-seven-vertices.md). It is embedded and star-shaped, with six triangles and two strictly convex quadrilaterals. **Sharp global minima remain open:** `6 ≤ V_min ≤ 7`, `10 ≤ E_min ≤ 13`, `6 ≤ F_min ≤ 8`. The current lower-bound target has 46 incidence types: 15 proved unfoldable and 31 open. | **Open.** Does every such surface admit a vertex unfolding with its original polygonal faces intact? The published simplicial theorem answers yes when every original face is triangular. |
+| Geometrically convex | **External claim.** Barish's pinned repository reports a triangulated counterexample and local independent-kernel checks. Its README says official Palomar verification has not been performed; this project has not audited that proof. See [provenance](docs/prior-work.md). | **Open.** Does every convex polyhedron admit a vertex unfolding of its original polygonal facets? The simplicial theorem applies to convex polyhedra with triangular facets. |
 
 [Detailed results](docs/results.md) · [Sources and open questions](docs/prior-work.md)
 
@@ -38,6 +38,104 @@ The Palomar package selects these statements about `RigidEdgeUnfoldable`. The sp
 | `family_edgeCounterexample` | There is no nonoverlapping rigid edge-tree net for any real $0<r\le1$. |
 
 [Challenge](Palomar/Challenge.lean) · [Solution](Palomar/Solution.lean) · [Statement correspondence](docs/definitions.md#conventional-unfoldings)
+
+## Convex-faced minimum continuation
+
+The [seven-vertex construction](docs/proof/edge/convex-faced-seven-vertices.md)
+has **7 vertices, 13 edges, and 8 strictly convex original faces**. It is the
+boundary of two convex quadrilateral pyramids glued along one triangular
+facet. Seven exact corner-angle inequalities force cut paths around all
+three sides of that triangle, creating a cut cycle. This proves
+ununfoldability without enumerating nets. A separate exact checker verifies
+all 585 trees and all 8,192 cut subsets.
+
+The new [parameterized pen-and-paper proof](docs/proof/edge/convex-faced-seven-vertex-family.md)
+gives the same counts for every real `t ≥ 32`. A single bound on the
+directions of long edges replaces the individual angle calculations:
+all seven obstructing sectors exceed `2π + π/8`. This proof needs no
+tree enumeration or numerical angle evaluation.
+
+The [symmetric eight-vertex example](docs/proof/edge/convex-faced-eight.md)
+has an even shorter angle calculation and the same forced-path mechanism.
+Both improve on the nine-convex-face construction located in the audited
+Lubiw–Lucier literature. The [current research note](docs/proof/edge/convex-faced-minima.md)
+keeps that comparison distinct from the unresolved sharp global minimum.
+
+The **[sharp minima for unavoidable 1-local overlap](docs/proof/edge/local-overlap-minima.md)
+are exactly `(7,13,8)`**, also in the star-shaped subclass. Every eligible
+surface with at most six vertices or at most seven faces has a cut tree
+whose connected vertex sectors all have angle at most a full turn. The
+proof uses angle accounting and an exact certificate covering 46 incidence
+types, 28,277 cut trees, and 68 integer identities. Such a tree can still
+have overlaps between distant faces; the sharp global minima remain open.
+
+For the lower bounds, [at most five faces unfold](docs/proof/edge/five-face-convex-lower-bound.md),
+and the [bipyramid proof](docs/proof/edge/triangular-bipyramid-unfolding.md)
+finds a net among 27 specified trees for every triangular bipyramid. The
+[one-exception convexity theorem](docs/proof/edge/one-exception-convexity.md)
+also closes sixteen dome families, including flat cases.
+
+The current geometric reductions identify the outstanding global step:
+[CF007 reduces to two opposite convex caps](docs/proof/edge/cf007-global-unfolding.md),
+with its flat-cap cases settled, and an
+[arbitrary convex cube has 54 paired-star candidates](docs/proof/edge/convex-small-families.md)
+with explicit support inequalities. Neither reduction proves that a
+successful net always exists, so the count of globally open families is unchanged.
+An [exact common refinement](docs/proof/edge/stacked-six-vertex-reduction.md)
+also reduces four small types to one eight-triangle template with prescribed
+uncut diagonals, and proves that every CF004 realization is star-shaped.
+
+For the vertex minimum alone, only **CF004, CF006, CF007, CF008, and
+CF009** remain. The [exact real-algebraic reduction](docs/proof/edge/six-vertex-real-algebraic.md)
+accounts for all 1,283 original dual trees; its audited compact encoding
+shares 1,535 potentially overlapping dual paths. This is an exhaustive
+formulation, not a solved feasibility problem.
+
+The latest pen-and-paper results give a
+[complete ten-parameter CF007 domain](docs/proof/edge/cf007-complete-coordinate-domain.md),
+including its weak boundary, and
+[one fixed net for an open nonconvex region](docs/proof/edge/cf007-supported-petal-region.md).
+For CF008, [every centered twist of an arbitrary scalene triangular
+prism unfolds](docs/proof/edge/cf008-scalene-twisted-prism.md), at any
+positive height whenever the surface is embedded. Three parallelogram
+panels and explicit corner-angle inequalities prove global separation.
+The [equilateral strip theorem](docs/proof/edge/cf008-parallelogram-strip.md)
+also permits any prescribed matching of edges to remain uncut.
+These are geometric subcase theorems; all five complete six-vertex
+incidence families remain open, and `6 <= V_min <= 7` is unchanged.
+
+A stronger intrinsic argument closes the **entire nonnegative-curvature
+strata of CF007, CF008, and CF009**, including nonconvex spatial
+realizations. An [original universal vertex](docs/proof/edge/nonnegative-universal-vertex.md)
+gives the prescribed star cuts for CF007/009. For
+[arbitrary CF008](docs/proof/edge/cf008-nonnegative-curvature.md), a
+maximum-curvature vertex provides an empty angular region in a classical
+star unfolding. Moving one triangular piece into that region restores
+the original faces and yields one of 24 original-edge trees. The same
+proof gives explicit curvature regions for CF004/006. Any obstruction in
+CF007/008/009 must therefore have a negative-curvature vertex; those
+remaining cases are not excluded.
+
+The [Lean modules](Ununfoldability/Edge/ConvexFaced.lean) remain **uncompiled
+drafts**. They include the exact original-face incidence and connected-graph
+obstruction for both new examples, all fourteen coordinate-derived corner
+angle bounds and the excessive-sector theorem for the seven-vertex example,
+and actual interior overlap for coherent three- and four-face polar fans,
+alongside the spanning-tree reduction,
+mantle support selection, 27 bipyramid trees, and half-plane gluing.
+Constructing the actual new surfaces and deriving the coherent fan form
+from arbitrary rigid placements remain geometric Lean obligations. No complete
+actual-surface counterexample theorem or sharp global minimum is claimed
+from these partial formal components.
+
+```sh
+python scripts/edge/convex_faced_seven_vertex_certificate.py
+python scripts/edge/convex_faced_eight_certificate.py
+python scripts/edge/local_overlap_minima.py
+python scripts/edge/convex_faced_minima_census.py --check
+```
+
+No Lean, Lake, build, compilation, or kernel audit is part of this continuation.
 
 ## Proof outline
 
@@ -51,7 +149,7 @@ The Palomar package selects these statements about `RigidEdgeUnfoldable`. The sp
 
 Akitaya et al. published edge obstructions with six faces or six vertices and posed the five-face and five-vertex cases as Conjecture 9. Their vertex minimum question refers to the published twenty-vertex, twelve-face example of Abel, Demaine, and Demaine. The present manuscript gives the sharper results in the same topological class. [Akitaya et al.](https://doi.org/10.1016/j.comgeo.2021.101857) · [Abel et al.](https://erikdemaine.org/papers/VertexUnunfoldable_CCCG2011/)
 
-Bern et al. and Grünbaum address convex-faced surfaces. Barish addresses geometric convexity in an independent Palomar entry. Demaine et al.'s vertex-unfolding theorem assumes a simplicial surface. [Prior work and provenance](docs/prior-work.md)
+Bern et al., Grünbaum, and Lubiw–Lucier address convex-faced surfaces. Barish's independent repository addresses geometric convexity. Demaine et al.'s vertex-unfolding theorem assumes a simplicial surface. [Prior work and provenance](docs/prior-work.md)
 
 ## Layout
 
