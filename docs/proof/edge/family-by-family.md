@@ -402,3 +402,7 @@ positive square root in the tree-selection rule.
 This remains a restricted geometric theorem: S is a parallelogram, and
 the stated direction bounds are required. General CF004 remains open,
 and the total is still **15 closed incidence types and 31 open types**.
+
+## 10. Vertex minimum: five exact real-algebraic instances
+
+The [six-vertex reduction](six-vertex-real-algebraic.md) isolates the five cases CF004/006/007/008/009, with 1,283 original cut trees and 1,568 shared dual-path overlap predicates. It gives an exact existential polynomial encoding of a smaller obstruction, including proper spatial intersections and flat corners. All five preliminary Z3 instances returned unknown (timeout); no universal closure is claimed. The vertex minimum remains between six and seven. No Lean changes.
