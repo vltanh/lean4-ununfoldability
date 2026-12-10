@@ -32,9 +32,27 @@ eliminate plausible obstruction families.
   surface with at most nine vertices. Its unrestricted obstruction with
   counts `(10,15,7)` uses concave faces and does not answer the present question.
 
-Thus a convex-faced obstruction must have at least three nontriangular faces,
-including an incident pair, and must satisfy `V >= 10`, `E >= 15`, `F >= 7`.
-These are inherited lower bounds, not new claims of this continuation.
+These starting results give inherited bounds `V >= 10`, `E >= 15`, `F >= 7`.
+
+## New pen-and-paper results
+
+| Result | Proof |
+| --- | --- |
+| Every convex-faced sphere with at most seven faces vertex-unfolds | [Elementary dual classification, contraction transfer, and 32 printed paths](convex-faced-seven-faces.md) |
+| Every convex-faced combinatorial prism vertex-unfolds, for every cap size | [One support chain, with a parity adjustment for even size](convex-faced-prisms.md) |
+| Exactly three nontriangular faces unfold whenever they are not pairwise incident | [Two terminal pieces and a triangulated strip](convex-faced-three-exceptions.md) |
+| Two disjoint edge-adjacent pairs of nontriangles unfold | [The two-terminal-patch extension](convex-faced-three-exceptions.md#3-a-general-two-terminal-patch-version) |
+
+The new face bound is `F >= 8`. Combining it with the inherited vertex
+bound gives `V >= 10`, `E >= 16`, `F >= 8` for any hypothetical convex-faced
+vertex obstruction. At least three nontriangles are necessary; if there
+are exactly three, every pair must meet. No upper bound is asserted,
+because no convex-faced vertex obstruction has been constructed.
+
+The seven-face hand proof does not depend on the earlier computational
+nine-vertex classification. Its optional script checks the printed paths
+and their 2,779 conservative support-model assignments. Flat corners are
+covered directly, without a limiting argument.
 
 ## The edge obstruction vertex-unfolds explicitly
 
@@ -69,13 +87,19 @@ A failed strip path is not a proof of ununfoldability. Strip constructions
 are sufficient certificates only; vertex unfoldings may branch and may retain
 whole original edges.
 
-## Current work
+## The next boundary
 
-The continuation is testing all seven-face convex-faced incidences and
-developing unrestricted family theorems, including polygonal prisms and
-small clusters of nontriangular faces. Discovery computations are used to
-find short certificates; the intended deliverables are explicit mathematical
-proofs that can be read without running those computations.
+The eight-face extension is undergoing an independent finite-certificate
+check. The seven-face theorem above is the completed hand argument.
+Beyond the size bounds, the first unsettled three-exception configuration
+has all three pairs of nontriangular faces incident. Failure of a support
+path would still need a separate argument to rule out every admissible
+branching or retained-edge unfolding.
+
+The earlier [positive family results](../../CONVEX_FACED_POSITIVE.md) and
+[prescribed-hinge obstructions](../../CONVEX_FACED_OBSTRUCTIONS.md) remain
+part of this continuation. The [primary-literature audit](convex-faced-literature.md)
+distinguishes their scope from known simplicial, tight, and grid theorems.
 
 No priority claim is made for elementary support lemmas or for consequences
 of the cited published theorems. Literature scope, especially intact original

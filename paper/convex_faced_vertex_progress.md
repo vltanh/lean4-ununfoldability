@@ -759,8 +759,8 @@ uses only the displayed exact coordinates and inequalities.
 
 4. *Seven faces are necessary and sufficient for vertex-ununfoldability*,
    companion research draft, 9 December 2026,
-   [companion PDF](vertex_strengthening.pdf) and
-   [exact construction](../docs/VERTEX_SEVEN_FACES.md).
+   [companion PDF](../docs/proof/vertex/seven-face-construction.pdf) and
+   [exact construction](../docs/proof/vertex/seven-faces.md).
 
 5. L. Danzer and B. Grünbaum, *Über zwei Probleme bezüglich konvexer
    Körper von P. Erdös und von V. L. Klee*, Mathematische Zeitschrift

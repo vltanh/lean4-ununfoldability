@@ -1,7 +1,10 @@
 # Vertex unfolding with convex faces: research status
 
-Updated 9 December 2026. This is pen-and-paper work. The unrestricted
-convex-faced problem remains open in this work.
+This note records the earlier 9 December 2026 results. The
+[10 December continuation](proof/vertex/convex-faced-frontier.md) adds a
+complete seven-face hand theorem, arbitrary combinatorial prisms, and a
+three-nontriangle incidence restriction. The unrestricted convex-faced
+problem remains open. The PDF linked below contains the earlier results.
 
 ## Global results obtained
 

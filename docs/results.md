@@ -14,6 +14,10 @@ Each statement uses intact original faces. The three convexity assumptions and t
 | Vertex unfoldability of polygonal pyramids | Simple polygonal base and off-plane apex | [Strip proof](proof/vertex/unfolding.md) |
 | Sharp vertex-obstruction minima $V_{\min}=10$, $E_{\min}=15$, $F_{\min}=7$ | Embedded topologically convex surface, concave faces and flat corners permitted | [Complete count-minima proof and exact finite certificates](proof/vertex/count-minima.md) · [Seven-face obstruction](proof/vertex/seven-face-construction.pdf) · [Six-face lower bound](proof/vertex/six-face-lower-bound.pdf) |
 | Exactly $k+1$ vertex unfolding pieces for every integer $k\ge1$ | Explicit embedded topologically convex chain with $6k+2$ maximal planar faces | [Component proof](proof/vertex/components.md) |
+| Every convex-faced surface with at most seven faces vertex-unfolds | Embedded topologically convex sphere; flat marked corners permitted | [Complete hand proof](proof/vertex/convex-faced-seven-faces.md), elementary dual classification, contraction transfer, and 32 printed paths |
+| Every convex-faced combinatorial prism vertex-unfolds | Any number of cap sides; cap planes need not be parallel | [Direct parity-and-support proof](proof/vertex/convex-faced-prisms.md) |
+| Three convex nontriangular faces unfold unless they are pairwise incident | Arbitrarily many remaining triangular faces | [Two terminal pieces and a triangulated strip](proof/vertex/convex-faced-three-exceptions.md) |
+| The entire `(7,13,8)` edge-obstruction family vertex-unfolds | Every eligible convex-faced realization of that incidence, including all `t >= 32` | [Explicit eight-face chain](proof/vertex/convex-faced-edge-family.md) |
 | Explicit exact replay of the known `(8,15,9)` edge obstruction | Convex original faces; nonconvex but star-shaped solid | [Rational coordinates and exact certificate](proof/edge/convex-faced-nine.md); existence is due to Lubiw–Lucier |
 | Integer convex-faced edge obstruction with `(V,E,F)=(7,13,8)` | Embedded, star-shaped sphere; six strictly convex triangles and two strictly convex quadrilaterals; no coplanar adjacent faces | [Seven local constraints force a cut cycle](proof/edge/convex-faced-seven-vertices.md); independent exact replay of all 585 trees |
 | Explicit `(7,13,8)` obstruction family for every real `t ≥ 32` | Same geometric class; all seven obstructing corner sectors have angle greater than `2π + π/8` | [Complete pen-and-paper proof](proof/edge/convex-faced-seven-vertex-family.md), with no tree enumeration or numerical angle evaluation |
@@ -25,7 +29,7 @@ Each statement uses intact original faces. The three convexity assumptions and t
 
 The vertex count-minima proof is computer-assisted and has no remaining source-level cases in its stated class. The assembled Lean draft includes a complete 2,907-cell-map census, the support constructions, all residual geometry, and the actual sharp example. Every seven-face or fifteen-edge vertex obstruction must have ten cubic vertices in that draft. **No successful Lean elaboration or kernel acceptance is claimed:** the complete theorem remains uncompiled. [Exact formalization status](proof/vertex/lean-formalization.md).
 
-The convex-faced global minimum is a separate unfinished classification.
+The convex-faced edge global minimum is a separate unfinished classification.
 The current bounds are **`6 ≤ V_min ≤ 7`, `10 ≤ E_min ≤ 13`, and
 `6 ≤ F_min ≤ 8`**. Its active census has **46 types: 15 proved unfoldable
 and 31 open**. The historical 314-type envelope retains 31 universal
@@ -47,5 +51,11 @@ The Palomar claims concern the rigid edge-tree model for a fixed pyramid and its
 | Topologically convex, all faces convex | Determine the sharp size minima for an edge obstruction. Decide whether a vertex obstruction exists with convex original faces. |
 | Geometrically convex | Determine the sharp size minima for an edge obstruction. Decide whether all geometrically convex polyhedra admit a vertex unfolding preserving their original polygonal facets. |
 
-A convex-faced vertex obstruction cannot have all triangular faces, by the published simplicial theorem. Even a negative answer for the convex-faced class would leave the geometrically convex case open unless the obstruction also bounds a convex solid. [Prior work](prior-work.md)
+A convex-faced vertex obstruction would need at least eight faces by the
+new hand theorem. Together with the separate existing nine-vertex theorem,
+the bounds are `V >= 10`, `E >= 16`, `F >= 8`. It must have at least three
+nontriangular faces; if there are exactly three, every pair must be incident.
+No convex-faced vertex obstruction has been established here. Even a negative
+answer for this class would leave the geometrically convex case open unless
+the obstruction also bounds a convex solid. [Research frontier](proof/vertex/convex-faced-frontier.md)
 

@@ -451,5 +451,5 @@ not a sufficient condition for ununfoldability.
 
 4. *Seven faces are necessary and sufficient for vertex-ununfoldability*,
    companion research draft, 9 December 2026,
-   [paper](../paper/vertex_strengthening.pdf) and
-   [exact construction](VERTEX_SEVEN_FACES.md).
+   [paper](proof/vertex/seven-face-construction.pdf) and
+   [exact construction](proof/vertex/seven-faces.md).

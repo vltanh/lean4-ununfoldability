@@ -397,7 +397,7 @@ blocks all remain available. Absence of one strip path is insufficient.
 The triangular-leaf gadget in Section 2 cannot be promoted merely by filling
 the rest of a sphere with triangles while keeping its one quadrilateral as
 the only nontriangular face. The established
-[two-exceptional-face strip theorem](VERTEX_LOWER_BOUNDS.md) gives an
+[two-exceptional-face strip theorem](proof/vertex/lower-bounds.md) gives an
 unfolding for every such completion. It must choose connections that avoid
 the prescribed obstructed chain. Fully triangulating a proposed surface
 also restores a vertex unfolding by the simplicial-manifold theorem below.
