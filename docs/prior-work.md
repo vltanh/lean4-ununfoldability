@@ -14,7 +14,29 @@
 
 **Published edge obstructions.** Bern et al. construct closed convex-faced edge obstructions using spiked tetrahedra. Grünbaum constructs a star-shaped convex-faced example with thirteen faces and conjectures minimality in that subclass. **Lubiw and Lucier improve the bound to nine convex faces**, and Lucier's 2006 thesis supplies a noncoplanar star-shaped example with counts `(8,15,9)`. The older thirteen-face target is therefore obsolete in the present model. Some later summaries still quote thirteen; the [literature audit](proof/edge/convex-faced-minima.md) records the discrepancy. The exact convex-faced size minima remain unresolved here. [Bern et al. (2003)](https://doi.org/10.1016/S0925-7721(02)00091-3) · [Grünbaum (2002)](https://faculty.washington.edu/moishe/branko/BG244.Nonetpolyhedra.pdf) · [Lubiw–Lucier](https://cs.uwaterloo.ca/~alubiw/papers/localunf.pdf) · [Lucier thesis, §4.4](https://dspacemainprd01.lib.uwaterloo.ca/server/api/core/bitstreams/a6fcf674-1587-4f72-a74f-ca50ece1d230/content)
 
-**This continuation.** An [explicit rational realization](proof/edge/convex-faced-nine.md) independently replays the known nine-face obstruction with exact integer intervals. A [structural lower-bound proof](proof/edge/five-face-convex-lower-bound.md) shows that every eligible convex-faced surface with at most five faces unfolds, including the allowed flat subdivisions. Thus the face minimum lies between six and nine. Neither these facts nor the finite incidence census constitute a complete classification.
+**This continuation.** The new [integer `(7,13,8)` construction](proof/edge/convex-faced-seven-vertices.md)
+improves all three counts of the audited `(8,15,9)` construction. Its seven
+local angle constraints force three internally disjoint cut paths around a
+triangle, and hence a forbidden cut cycle. The [symmetric `(8,14,8)` example](proof/edge/convex-faced-eight.md)
+has a related four-path proof. Both are embedded, star-shaped, and strictly
+convex-faced, with no coplanar adjacent faces. The local-overlap method has
+precedents in the works above; an exhaustive novelty-priority claim is not
+made. The known nine-face obstruction also has an
+[independent exact replay](proof/edge/convex-faced-nine.md).
+
+The continuation also proves the **[sharp minima for unavoidable 1-local
+overlap](proof/edge/local-overlap-minima.md): seven vertices, thirteen edges,
+and eight faces**. The lower bound covers all convex-faced, topologically
+convex spheres; the example is star-shaped, so the same local minima hold
+in that subclass. This answers the local size question only. It does not
+exclude smaller obstructions caused by global overlaps.
+
+The [five-face lower bound](proof/edge/five-face-convex-lower-bound.md) and
+[triangular-bipyramid proof](proof/edge/triangular-bipyramid-unfolding.md)
+give `6 ≤ V_min ≤ 7`, `10 ≤ E_min ≤ 13`, and `6 ≤ F_min ≤ 8`.
+The sharp global minima remain open; the active finite incidence reduction
+has 31 unresolved geometric families. Neither incidence enumeration nor
+the absence of a local angle obstruction proves global unfoldability.
 
 **Published simplicial theorem.** Demaine, Eppstein, Erickson, Hart, and O'Rourke give a vertex unfolding of every connected simplicial 2-manifold. Each triangle is an original face in that theorem. A triangulation of a polygonal face introduces internal edges and may introduce vertices. Those cuts and hinges are outside the intact-face problem. Existence of a convex-faced vertex obstruction is open. [Demaine et al. (2002)](https://erikdemaine.org/papers/VertexUnfolding_SoCG2002/) · [Open Problems Project, Problem 42](https://topp.openproblem.net/p42)
 

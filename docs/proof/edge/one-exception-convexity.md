@@ -180,8 +180,10 @@ This closes sixteen additional whole incidence families:
 
 Together with the prior pyramid/cubic-dome families there are thirty
 closed dome types. The triangular-bipyramid theorem closes one more
-type, for **31 closed types and 283 remaining open types** in the
-314-type census. This does not establish the sharp minimum.
+type, for **31 universally unfoldable types** in the historical
+314-type census. The later [`(7,13,8)` obstruction](convex-faced-seven-vertices.md)
+reduces the active minimum target to 46 types: 15 closed and 31 open.
+This does not establish the sharp global minimum.
 
 ## 6. The degree threshold is sharp for convexity
 

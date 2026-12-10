@@ -286,8 +286,8 @@ For the edge statement, Euler's identity gives `E=V+F-2>=10` from the
 new vertex lower bound and the established face lower bound.
 
 These are lower bounds, not a classification of the sharp convex-faced
-minima. The separate nine-face example supplies the currently recorded
-upper bounds. The present result does not settle any surface with six or
+minima. The later [seven-vertex construction](convex-faced-seven-vertices.md)
+supplies the upper bounds `(7,13,8)`. The present result does not settle any surface with six or
 more vertices and six or more faces merely from its counts.
 
 ## 6. Scope of the Lean draft and further gluing

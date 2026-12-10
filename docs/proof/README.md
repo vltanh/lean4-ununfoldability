@@ -6,7 +6,11 @@
 
 - [The five-face pyramid](edge/pyramid.pdf) proves the obstruction, sharp size bounds, perturbation stability, and longitudinal family. [LaTeX](edge/pyramid.tex)
 - [Lean geometry](../../Ununfoldability/Edge/RigidPlacement) proves the relation between free rigid placements and the canonical development. [Interval and tree proofs](../../Ununfoldability/Edge) and [certificate data](../../Ununfoldability/Edge/Data) give the real parameter obstruction.
-- [Convex-faced minima: current status](edge/convex-faced-minima.md) records the corrected nine-face literature baseline and the unresolved geometric classification.
+- [Seven vertices and eight convex faces suffice](edge/convex-faced-seven-vertices.md) gives an integer `(7,13,8)` star-shaped obstruction and a short forced-cut-cycle proof.
+- [Sharp minima for unavoidable local overlap](edge/local-overlap-minima.md) proves that `(7,13,8)` is minimal for excessive angle at a connected vertex sector, with an exact lower-bound certificate on all 46 smaller incidence types.
+- [Symmetric eight-face obstruction](edge/convex-faced-eight.md) gives the simpler `(8,14,8)` construction and its four forced detours.
+- [Convex-faced minima: current status](edge/convex-faced-minima.md) records the smaller obstructions, the audited literature baseline, and the 31 remaining global families.
+- [The remaining six-vertex gluing obstacle](edge/small-global-obstacles.md) gives an exact failure of common supporting-edge gluing and identifies the missing global separation inequalities.
 - [Known nine-face obstruction, exact replay](edge/convex-faced-nine.md) gives explicit rational coordinates and checks all 1,815 dual trees.
 - [At most five convex faces unfold](edge/five-face-convex-lower-bound.md) gives the structural lower bound, including flat subdivisions.
 - [Every triangular bipyramid unfolds](edge/triangular-bipyramid-unfolding.md) gives a complete two-fan construction among 27 specified cut trees, closing all cases with at most five vertices.

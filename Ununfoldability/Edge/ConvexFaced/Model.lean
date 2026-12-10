@@ -159,6 +159,35 @@ theorem counts_of_vertices_le_seven (S : PolyhedralSurface)
   have he := S.incidence_wellFormed.euler
   omega
 
+/-- The current face-bound target is seven faces, after the eight-face
+obstructions. This arithmetic theorem does not assert unfoldability. -/
+theorem counts_of_faces_le_seven (S : PolyhedralSurface)
+    (hf : S.incidence.faces.length ≤ 7) :
+    S.incidence.vertices ≤ 10 ∧ S.incidence.edges.length ≤ 15 := by
+  have hv := S.counts.vertices_le_twice_faces_sub_four
+  change S.incidence.vertices + 4 ≤ 2 * S.incidence.faces.length at hv
+  have he := S.incidence_wellFormed.euler
+  omega
+
+/-- The current vertex-bound target has at most twelve edges and eight faces. -/
+theorem counts_of_vertices_le_six (S : PolyhedralSurface)
+    (hv : S.incidence.vertices ≤ 6) :
+    S.incidence.edges.length ≤ 12 ∧ S.incidence.faces.length ≤ 8 := by
+  have hs := S.counts.faceExcess_add_three_faces
+  change S.counts.faceExcess + 3 * S.incidence.faces.length =
+    2 * S.incidence.edges.length at hs
+  have he := S.incidence_wellFormed.euler
+  omega
+
+/-- If the lower-bound targets matching the seven-vertex, eight-face
+example are eventually proved, Euler supplies the thirteen-edge bound.
+Both geometric minimum premises remain explicit and unproved here. -/
+theorem thirteen_le_edges_of_vertex_face_bounds (S : PolyhedralSurface)
+    (hv : 7 ≤ S.incidence.vertices) (hf : 8 ≤ S.incidence.faces.length) :
+    13 ≤ S.incidence.edges.length := by
+  have he := S.incidence_wellFormed.euler
+  omega
+
 /-- If both proposed vertex and face lower bounds are established, the
 edge lower bound follows from Euler. Neither premise is proved here. -/
 theorem fifteen_le_edges_of_vertex_face_bounds (S : PolyhedralSurface)

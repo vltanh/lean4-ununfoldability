@@ -25,7 +25,7 @@ Each class is strictly contained in the class below it. A counterexample under a
 | Assumptions | Edge unfolding | Vertex unfolding |
 | --- | --- | --- |
 | Topologically convex, concave faces allowed | **This project.** Sharp minima of five vertices, eight edges, and five faces. One pyramid attains all three. Lean checks its rigid edge-tree obstruction and normalized real family. | **This project.** Sharp minima $V_{\min}=10$, $E_{\min}=15$, $F_{\min}=7$, attained by one example, and a family requiring exactly $k+1$ pieces. The full minimum theorem now has an **uncompiled Lean draft**, including actual surfaces, general vertex unfoldings, complete census coverage, every residual, and the sharp example. [Count-minima proof](docs/proof/vertex/count-minima.md) · [Exact Lean status](docs/proof/vertex/lean-formalization.md). |
-| Topologically convex, every original face convex | **Minimum still open.** Current bounds are **`6 ≤ V_min ≤ 8`, `10 ≤ E_min ≤ 15`, `6 ≤ F_min ≤ 9`**. This continuation gives an [exact replay of Lubiw–Lucier's nine-face example](docs/proof/edge/convex-faced-nine.md), proves [at most five faces unfold](docs/proof/edge/five-face-convex-lower-bound.md), and proves [every triangular bipyramid unfolds](docs/proof/edge/triangular-bipyramid-unfolding.md). The census has 31 closed families and 283 open families. | **Open.** Does every such surface admit a vertex unfolding with its original polygonal faces intact? The published simplicial theorem answers yes when every original face is triangular. |
+| Topologically convex, every original face convex | **New integer obstruction `(7,13,8)`**, with [a short forced-cut-cycle proof](docs/proof/edge/convex-faced-seven-vertices.md). It is embedded and star-shaped, with six triangles and two strictly convex quadrilaterals. **Sharp global minima remain open:** `6 ≤ V_min ≤ 7`, `10 ≤ E_min ≤ 13`, `6 ≤ F_min ≤ 8`. The current lower-bound target has 46 incidence types: 15 proved unfoldable and 31 open. | **Open.** Does every such surface admit a vertex unfolding with its original polygonal faces intact? The published simplicial theorem answers yes when every original face is triangular. |
 | Geometrically convex | **External claim.** Barish's pinned repository reports a triangulated counterexample and local independent-kernel checks. Its README says official Palomar verification has not been performed; this project has not audited that proof. See [provenance](docs/prior-work.md). | **Open.** Does every convex polyhedron admit a vertex unfolding of its original polygonal facets? The simplicial theorem applies to convex polyhedra with triangular facets. |
 
 [Detailed results](docs/results.md) · [Sources and open questions](docs/prior-work.md)
@@ -41,24 +41,51 @@ The Palomar package selects these statements about `RigidEdgeUnfoldable`. The sp
 
 ## Convex-faced minimum continuation
 
-The [current research note](docs/proof/edge/convex-faced-minima.md) separates the
-known upper bound from the unresolved minimum. The exact nine-face checker
-verifies all 1,815 dual spanning trees using integer and rational arithmetic.
-The new [bipyramid proof](docs/proof/edge/triangular-bipyramid-unfolding.md)
-finds a common supporting edge for two triangular fans, guaranteeing a net
-among 27 specified cut trees. The
+The [seven-vertex construction](docs/proof/edge/convex-faced-seven-vertices.md)
+has **7 vertices, 13 edges, and 8 strictly convex original faces**. It is the
+boundary of two convex quadrilateral pyramids glued along one triangular
+facet. Seven exact corner-angle inequalities force cut paths around all
+three sides of that triangle, creating a cut cycle. This proves
+ununfoldability without enumerating nets. A separate exact checker verifies
+all 585 trees and all 8,192 cut subsets.
+
+The [symmetric eight-vertex example](docs/proof/edge/convex-faced-eight.md)
+has an even shorter angle calculation and the same forced-path mechanism.
+Both improve on the nine-convex-face construction located in the audited
+Lubiw–Lucier literature. The [current research note](docs/proof/edge/convex-faced-minima.md)
+keeps that comparison distinct from the unresolved sharp global minimum.
+
+The **[sharp minima for unavoidable 1-local overlap](docs/proof/edge/local-overlap-minima.md)
+are exactly `(7,13,8)`**, also in the star-shaped subclass. Every eligible
+surface with at most six vertices or at most seven faces has a cut tree
+whose connected vertex sectors all have angle at most a full turn. The
+proof uses angle accounting and an exact certificate covering 46 incidence
+types, 28,277 cut trees, and 68 integer identities. Such a tree can still
+have overlaps between distant faces; the sharp global minima remain open.
+
+For the lower bounds, [at most five faces unfold](docs/proof/edge/five-face-convex-lower-bound.md),
+and the [bipyramid proof](docs/proof/edge/triangular-bipyramid-unfolding.md)
+finds a net among 27 specified trees for every triangular bipyramid. The
 [one-exception convexity theorem](docs/proof/edge/one-exception-convexity.md)
-closes sixteen further dome families, including all allowed flat cases.
+also closes sixteen dome families, including flat cases.
 
 The [Lean modules](Ununfoldability/Edge/ConvexFaced.lean) remain **uncompiled
-drafts**. They cover the spanning-tree reduction, complete arithmetic support
-selection, the 27 finite tree certificates, and half-plane gluing. Extracting
-the angle data and constructing the rigid fans for an actual bipyramid still
-require a geometric Lean bridge. No sharp minimum or Lean theorem about the
-nine-face surface is claimed.
+drafts**. They include the exact original-face incidence and connected-graph
+obstruction for both new examples, all fourteen coordinate-derived corner
+angle bounds and the excessive-sector theorem for the seven-vertex example,
+and actual interior overlap for coherent three- and four-face polar fans,
+alongside the spanning-tree reduction,
+mantle support selection, 27 bipyramid trees, and half-plane gluing.
+Constructing the actual new surfaces and deriving the coherent fan form
+from arbitrary rigid placements remain geometric Lean obligations. No complete
+actual-surface counterexample theorem or sharp global minimum is claimed
+from these partial formal components.
 
 ```sh
-python scripts/edge/convex_faced_nine_certificate.py
+python scripts/edge/convex_faced_seven_vertex_certificate.py
+python scripts/edge/convex_faced_eight_certificate.py
+python scripts/edge/local_overlap_minima.py
+python scripts/edge/convex_faced_minima_census.py --check
 ```
 
 No Lean, Lake, build, compilation, or kernel audit is part of this continuation.

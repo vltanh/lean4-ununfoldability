@@ -5,6 +5,12 @@ types with at most seven vertices** in the existing census. It does **not** prov
 that these surfaces admit edge unfoldings: more detailed local sector constraints
 and overlaps between distant faces remain possible.
 
+The later [seven-vertex obstruction](convex-faced-seven-vertices.md) does
+use more detailed local constraints and shows why this restricted statement
+cannot be strengthened to all local patterns at seven vertices. The separate
+[sharp local minimum theorem](local-overlap-minima.md) treats **every**
+connected-sector angle condition in the smaller range `V ≤ 6` or `F ≤ 7`.
+
 The mechanism combines two necessary conditions on a cut tree:
 
 1. A negative-curvature vertex must have cut degree at least two.

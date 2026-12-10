@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Export/check the 314 cellular types with V <= 7 or F <= 8.
+"""Export/check the historical 314 types and the current 46-type minimum search.
 
 Uses only the Python standard library and the repository's finite sphere/link
 checkers.  All 301 maps with at most eight vertices are dualized; the 44 maps
@@ -11,8 +11,11 @@ The source census's coverage theorem and polyhedral duality are mathematical
 premises; this script checks the finite export, not those general theorems.
 Geometric closure labels refer to the separate mathematical proofs for convex
 pyramids, domes with at most one nontrivalent vertex, and triangular bipyramids.
-No geometric coordinates or
-Lean proofs are checked.
+The integer seven-vertex obstruction changes the active target to V <= 6 or
+F <= 7, containing 46 types, of which 15 have universal unfolding proofs.
+The historical envelope retains its identifiers; CF022 and CF084 have explicit
+obstruction witnesses, not universal unfolding closures. Separate exact
+checkers verify their coordinates. No Lean proofs are checked.
 
   python3 scripts/edge/convex_faced_minima_census.py --write
   python3 scripts/edge/convex_faced_minima_census.py --check
@@ -278,6 +281,41 @@ def build():
         record["geometric_status"] = (
             "all_realizations_edge_unfoldable_mathematical_proof_not_Lean"
             if record["closure_witnesses"] else "open")
+        record["in_current_minimum_search"] = record["V"] <= 6 or record["F"] <= 7
+        record["obstruction_witnesses"] = []
+        if record["id"] == "CF022":
+            from convex_faced_seven_vertex_certificate import FACES, VERTICES
+            obstruction_edges = sorted({edge(u, v) for face in FACES
+                                        for u, v in zip(face, face[1:] + face[:1])})
+            require(record["V"] == len(VERTICES)
+                    and record["edges"] == [list(e) for e in obstruction_edges]
+                    and {cyclic_key(f) for f in record["faces"]}
+                        == {cyclic_key(f) for f in FACES},
+                    "The seven-vertex obstruction has changed cellular type")
+            require(not record["closure_witnesses"], "Obstruction contradicts closure label")
+            record["obstruction_witnesses"] = [{
+                "class": "integer_seven_vertex_star_shaped_obstruction",
+                "proof_note": "docs/proof/edge/convex-faced-seven-vertices.md",
+                "certificate": "data/edge/convex_faced_seven_vertex_certificate.json",
+                "checker": "scripts/edge/convex_faced_seven_vertex_certificate.py"}]
+            record["geometric_status"] = (
+                "contains_edge_ununfoldable_realization_mathematical_proof_not_Lean")
+        if record["id"] == "CF084":
+            from convex_faced_eight_certificate import FACES, VERTICES, edges_and_owners
+            obstruction_edges, _ = edges_and_owners(FACES)
+            require(record["V"] == len(VERTICES)
+                    and record["edges"] == [list(e) for e in obstruction_edges]
+                    and {cyclic_key(f) for f in record["faces"]}
+                        == {cyclic_key(f) for f in FACES},
+                    "The eight-face obstruction has changed cellular type")
+            require(not record["closure_witnesses"], "Obstruction contradicts closure label")
+            record["obstruction_witnesses"] = [{
+                "class": "integer_eight_face_star_shaped_obstruction",
+                "proof_note": "docs/proof/edge/convex-faced-eight.md",
+                "certificate": "data/edge/convex_faced_eight_certificate.json",
+                "checker": "scripts/edge/convex_faced_eight_certificate.py"}]
+            record["geometric_status"] = (
+                "contains_edge_ununfoldable_realization_mathematical_proof_not_Lean")
         records.append(record)
     for witness in witnesses:
         witness["representative"] = identifiers[witness["representative"]]
@@ -292,11 +330,33 @@ def build():
     require(all(r["closure_witnesses"] for r in records if r["V"] <= 5),
             "An at-most-five-vertex case lacks its proof witness")
     closed = [r for r in records if r["closure_witnesses"]]
+    obstructed = [r for r in records if r["obstruction_witnesses"]]
+    require([r["id"] for r in obstructed] == ["CF022", "CF084"], "Obstruction types")
+    active = [r for r in records if r["in_current_minimum_search"]]
+    active_closed = [r for r in active if r["closure_witnesses"]]
+    active_v = {r["id"] for r in active if r["V"] <= 6}
+    active_f = {r["id"] for r in active if r["F"] <= 7}
+    require((len(active_v), len(active_f), len(active_v & active_f),
+             len(active), len(active_closed)) == (10, 44, 8, 46, 15),
+            "Current minimum search counts")
+    require(not any(r["obstruction_witnesses"] for r in active),
+            "A smaller obstruction changes the minimum target")
     closed_counts = Counter((r["V"], r["E"], r["F"]) for r in closed)
+    obstructed_counts = Counter((r["V"], r["E"], r["F"]) for r in obstructed)
     classes = Counter(w["class"] for r in closed for w in r["closure_witnesses"])
     return {
         "format": "convex-faced-minima-cellular-census-v1",
         "scope": "Simple three-connected spherical cell maps with V <= 7 or F <= 8.",
+        "current_minimum_search": {
+            "scope": "V <= 6 or F <= 7; sharpness target for the (7,13,8) obstruction",
+            "upper_bound_example": {"V": 7, "E": 13, "F": 8, "type": "CF022"},
+            "vertex_branch_types": 10, "face_branch_types": 44,
+            "branch_intersection": 8, "distinct_types": len(active),
+            "closed_types": len(active_closed),
+            "open_types": len(active) - len(active_closed),
+            "type_ids": [r["id"] for r in active],
+            "open_type_ids": [r["id"] for r in active if not r["closure_witnesses"]],
+            "status": "Sharp minima remain open; each open type has continuous geometry."},
         "source": {"path": str(SOURCE.relative_to(ROOT)), "sha256": SOURCE_SHA256,
                    "format": source["format"],
                    "selected_counts_by_vertices": {str(n): k for n, k in
@@ -312,7 +372,7 @@ def build():
                 "one_exception_dome": "With one nontrivalent vertex, coplanar merging and trihedral sign propagation prove convexity even with flat subdivisions; apply the dome theorem to the indicated base.",
                 "triangular_bipyramid": "Each triangular mantle has supporting fan unfoldings at two of its three base edges; glue two such fans across a common supported edge."},
             "assumptions": "Embedded full-dimensional sphere; distinct vertices; positive-area convex planar faces; faces meet only in common cells; boundary contacts in the unfolding are permitted.",
-            "status_limit": "Closure labels invoke a mathematical proof, not a Lean or coordinate check. Open means not closed by these proof families."},
+            "status_limit": "Closure labels invoke universal mathematical unfolding proofs. An obstruction witness proves existence of an ununfoldable realization, not failure for every realization. Open means neither result is supplied. Lean remains uncompiled."},
         "label_conventions": {
             "faces": "Complete original boundary vertex cycles; rotation and reversal do not change a boundary code.",
             "vertex_rotations": "Complete incident-face cycles, one per vertex, canonical up to reversal.",
@@ -321,11 +381,13 @@ def build():
         "totals": {"source_candidates": len(candidates), "dual_candidates": 301,
                    "original_candidates": 44, "branch_intersection": 31,
                    "distinct_types": len(records), "closed_types": len(closed),
-                   "open_types": len(records) - len(closed),
+                   "obstructed_types": len(obstructed),
+                   "open_types": len(records) - len(closed) - len(obstructed),
                    "closed_class_counts": dict(sorted(classes.items()))},
         "families": [{"V": v, "E": e, "F": f, "types": count,
                       "closed": closed_counts[v, e, f],
-                      "open": count - closed_counts[v, e, f]}
+                      "obstructed": obstructed_counts[v, e, f],
+                      "open": count - closed_counts[v, e, f] - obstructed_counts[v, e, f]}
                      for (v, e, f), count in sorted(family_counts.items())],
         "records": records, "source_witnesses": witnesses,
     }
@@ -355,6 +417,9 @@ def main():
         require(OUTPUT.read_bytes() == expected, "Saved export differs from checked reconstruction")
         print("Verified", OUTPUT.relative_to(ROOT))
     print(json.dumps(data["totals"], sort_keys=True))
+    print("Current minimum search:", json.dumps({k: v for k, v in
+          data["current_minimum_search"].items() if not k.endswith("type_ids")},
+          sort_keys=True))
     print("SHA256", hashlib.sha256(expected).hexdigest())
     print("All source-to-type bijections preserve edges, face cycles, and vertex rotations.")
     print("Geometric closure labels are mathematical-note results; no Lean build was run.")

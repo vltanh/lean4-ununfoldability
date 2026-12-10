@@ -182,7 +182,9 @@ and ten cubic-dome types. Only the tetrahedron occurs in both lists. Thus
 **14 entire geometric families are closed by these two arguments alone**.
 The subsequent [triangular-bipyramid proof](triangular-bipyramid-unfolding.md)
 and [one-exception convexity theorem](one-exception-convexity.md) bring the
-current combined census to **31 closed families and 283 open families**.
+historical envelope to **31 universally unfoldable families**. The later
+[`(7,13,8)` obstruction](convex-faced-seven-vertices.md) changes the active
+minimum target to 46 types, of which 15 are closed and 31 remain open.
 This is a count of incidence types; every allowed realization of a closed
 type is covered by the mathematical argument.
 

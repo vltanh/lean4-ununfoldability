@@ -1,19 +1,24 @@
-# Convex-faced edge-unfolding minima: corrected baseline and finite reduction
+# Convex-faced edge unfolding: smaller obstructions and the remaining minima
 
 Research note, 2026-12-10. No Lean build, compilation, elaboration, or kernel check was performed.
 
 ## Current outcome
 
-**The full sharp minimum is not solved.** This continuation establishes the
-following narrower results and records the remaining proof obligation.
+**A new integer construction has `(V,E,F)=(7,13,8)`. The sharp global
+minimum is not solved.** The construction and its short forced-cut-cycle
+proof improve all three counts of the `(8,15,9)` construction found in the
+audited literature.
 
 | Item | Result | Evidence |
 |---|---|---|
-| Known obstruction | Explicit rational star-shaped example with `(V,E,F)=(8,15,9)` | [All 1,815 trees checked exactly](convex-faced-nine.md); existence is due to Lubiw–Lucier |
+| New obstruction | Integer, star-shaped, strictly convex-faced example with `(V,E,F)=(7,13,8)` | [Seven angle constraints force three cut paths and a cycle](convex-faced-seven-vertices.md); exact replay of all 585 trees |
+| Symmetric illustration | Integer example with `(V,E,F)=(8,14,8)` | [Four triangular detours force a cut cycle](convex-faced-eight.md); exact replay of all 1,176 trees |
+| Prior construction | Rational star-shaped example with `(V,E,F)=(8,15,9)` | [All 1,815 trees checked exactly](convex-faced-nine.md); existence is due to Lubiw–Lucier |
+| Sharp local minima | **`(V_local,E_local,F_local)=(7,13,8)`**, also for star-shaped surfaces | [Universal local lower bound](local-overlap-minima.md), with exact integer certificates for all 46 smaller incidence types; attained by the new construction |
 | Universal face lower bound | Every eligible surface with at most five convex faces unfolds | [Structural proof including flat subdivisions](five-face-convex-lower-bound.md) |
-| Complete count reduction | 314 incidence types cover `V ≤ 7` or `F ≤ 8` | [Cellular census and exact witness checker](../../../scripts/edge/convex_faced_minima_census.py) |
-| Closed geometric families | **31 types**: 30 dome types and the triangular bipyramid | [At most one nontrivalent vertex forces convexity](one-exception-convexity.md), with a complete flat-case argument |
-| Remaining classification | **283 types**, with continuous geometric parameters | Marked open in the census; no geometric completeness claim |
+| Current count reduction | **46 incidence types** cover `V ≤ 6` or `F ≤ 7` | [Cellular census and exact witness checker](../../../scripts/edge/convex_faced_minima_census.py); original 314-type envelope retained |
+| Closed geometric families | **15 of the 46 current types**; 31 across the historical envelope | [At most one nontrivalent vertex forces convexity](one-exception-convexity.md), with a complete flat-case argument, plus the other proved families |
+| Remaining global classification | **31 types**, with continuous geometric parameters | No universal geometric completeness claim |
 | Local obstruction exclusion | The selected negative-curvature and opposite-cut conditions cannot force failure on all 44 types with `V ≤ 7` | [Angle-budget proof and 39 rational certificates](local-angle-obstructions.md) |
 | Triangular bipyramid | Every realization has an edge unfolding among 27 specified cut trees | [Two supported fans on opposite sides of a common edge](triangular-bipyramid-unfolding.md); nonconvex and flat cases included |
 | Limit of the two-fan extension | A four-face cap of a convex quadrangular pyramid need not support two boundary edges | [Exact counterexample](four-face-cap-support-obstruction.md), covering all eight dual trees and sixteen support failures |
@@ -21,22 +26,45 @@ following narrower results and records the remaining proof obligation.
 The currently established count intervals are
 
 \[
-6\le V_{\min}\le8,\qquad
-10\le E_{\min}\le15,\qquad
-6\le F_{\min}\le9.
+6\le V_{\min}\le7,\qquad
+10\le E_{\min}\le13,\qquad
+6\le F_{\min}\le8.
 \]
 
 The lower vertex bound now covers all five-vertex types: tetrahedra,
 quadrangular pyramids, and triangular bipyramids. The lower edge bound
 follows directly from Euler together with `V ≥ 6` and `F ≥ 6`. The upper
-bounds are attained simultaneously by the known example,
+bounds are attained simultaneously by the new seven-vertex example,
 but this does **not** show that the three true minima are attained by it.
 
 The next full mathematical obligation is to prove global edge unfoldability
-for every realization in the 283 remaining incidence families, or to find
+for every realization in the 31 remaining active incidence families, or to find
 a smaller obstruction and revise the target. A successful local angle test,
 a sampled nonoverlapping net, or an abstract incidence count does not discharge
 that obligation.
+
+### The local minimum is resolved
+
+The new [local minimum theorem](local-overlap-minima.md) proves that every
+eligible surface with `V ≤ 6` or `F ≤ 7` has a cut tree with no connected
+vertex sector of angle greater than `2π`. The reduction first shows that
+there can be at most three negative-curvature vertices. It then treats
+all 46 incidence maps: 198 of 214 possible negative-vertex sets have a
+tree whose relevant sectors contain at most two faces; the remaining
+16 cases are excluded by 68 exact integer angle identities covering all
+530 minimal patterns of excessive sectors. All 28,277 cut trees are
+accounted for.
+
+Consequently **seven vertices, thirteen edges, and eight faces are the
+sharp separate minima for unavoidable 1-local overlap**. The new example
+attains all three. This also holds in the star-shaped subclass.
+
+The distinction from the global problem is precise: the local theorem
+does not exclude intersections between different copies of an original
+vertex or between distant faces. Every smaller global obstruction, if
+one exists, must defeat the locally valid trees through such intersections.
+The finite replay establishes the mathematical certificate claim; its
+complete census and angle argument have not been formalized in Lean.
 
 ## 1. Scope and corrected literature baseline
 
@@ -46,37 +74,69 @@ The class under study consists of embedded polyhedral spheres with intact convex
 
 Lubiw and Lucier's workshop paper instead states a star-shaped obstruction with **nine convex faces**, improving thirteen. Lucier's Waterloo thesis gives the detailed construction in Section 4.4: eight vertices, six triangular faces, three convex quadrilateral faces, and hence fifteen edges. Theorem 4.4.6 supplies a nondegenerate star-shaped realization. Section 4.4.4 perturbs the initially coplanar quadrilaterals so adjacent faces are no longer coplanar. Thus excluding coplanar adjacent faces does not restore the proposed bound thirteen. The thesis conclusion asks whether nine is minimal and suggests it may not be. [LL05, L06]
 
-This audit found no retraction, correction, or smaller convex-faced example in the searched sources. That is a search result, not a proof of absence. The nine-face construction was then reconstructed independently and verified at explicit rational coordinates with an exact arithmetic checker. It is prior work and must not be presented as a new existence discovery.
+This audit found no retraction, correction, or smaller convex-faced example
+in the searched sources. That is a search result, not a proof of absence.
+The nine-face construction was reconstructed and verified at explicit
+rational coordinates. It remains prior work and is not presented as a new
+existence discovery. The subsequent constructions in this repository have
+triples `(8,14,8)` and `(7,13,8)` and complete independent mathematical
+proofs. They are smaller than the nine-face construction located in the
+audit; an exhaustive novelty or priority claim is not made.
 
 There is a bibliographic inconsistency: Akitaya et al.'s 2019 extended abstract still cites thirteen as the convex-faced bound. Its smaller six-face and six-vertex examples contain nonconvex faces, so those do not answer the present question. The 2019 abstract also asserts lower bounds that the 2025 Demaine–O'Rourke update describes as still open in the unrestricted-face class. Consequently, the old abstract should not be treated as a reliable current statement of sharp minima. [ADETU19, DO25]
 
 ## 2. What would constitute a complete sharp result
 
-If the known count triple is sharp in our class, the required lower bounds are
+If the new seven-vertex count triple is sharp in our class, the required
+lower bounds are
 
 \[
-  V\ge8,\qquad F\ge9
+  V\ge7,\qquad F\ge8
 \]
 
 for every edge-ununfoldable surface. Euler's formula then gives
 
 \[
-  E=V+F-2\ge15.
+  E=V+F-2\ge13.
 \]
 
-Together with an actual obstruction of counts \((V,E,F)=(8,15,9)\), these would prove all three count minima. **These lower bounds are targets, not established results in this note.** A smaller example would change the target.
+Together with the actual obstruction of counts \((V,E,F)=(7,13,8)\), these
+would prove all three global count minima. **These lower bounds are targets,
+not established results in this note.** A smaller example would change the
+target again.
 
-The two lower-bound tasks are equivalent to proving edge unfoldability for every eligible geometric realization with either \(V\le7\) or \(F\le8\). A census of abstract graphs does not itself prove this geometric assertion.
+The two lower-bound tasks are equivalent to proving edge unfoldability for
+every eligible geometric realization with either \(V\le6\) or \(F\le7\).
+A census of abstract graphs does not itself prove this geometric assertion.
 
 For the face bound, minimum degree three and Euler give
 
 \[
-  3V\le2E=2(V+F-2),\qquad V\le2F-4\le12,\qquad E\le3F-6\le18.
+  3V\le2E=2(V+F-2),\qquad V\le2F-4\le10,\qquad E\le3F-6\le15.
 \]
 
-For the vertex bound, face degree at least three gives \(E\le3V-6\le15\) and \(F\le2V-4\le10\).
+For the vertex bound, face degree at least three gives \(E\le3V-6\le12\)
+and \(F\le2V-4\le8\).
 
-## 3. Exactly 314 combinatorial types occur in this reduction
+## 3. Current 46-type target and the historical 314-type envelope
+
+The new target contains 10 vertex-bounded types (`V ≤ 6`) and 44
+face-bounded types (`F ≤ 7`). Their intersection contains 8 types, so
+
+\[
+10+44-8=46.
+\]
+
+Fifteen have existing universal unfolding proofs; the other 31 remain
+globally open. The exporter records this target explicitly in
+`current_minimum_search`, including every active and open identifier.
+It also labels `CF022` and `CF084` as containing certified obstructions;
+that is an existence statement, not a claim about every realization of
+those incidences.
+
+The original envelope is preserved below so existing identifiers and
+source witnesses remain stable. Its scope was `V ≤ 7` or `F ≤ 8`, the
+target before either smaller obstruction was constructed.
 
 Three-connected planar graph duality exchanges vertices and faces and preserves edges. The published counts for orders four through eight are \(1,2,7,34,257\). Thus the \(F\le8\) task has 301 types, obtained by dualizing the graphs with at most eight vertices. The \(V\le7\) task has 44 types. Their intersection has 31, giving
 
@@ -134,10 +194,12 @@ This is a check of the available combinatorial data and the reduction arithmetic
 The production exporter additionally retains full face cycles and vertex
 rotations and checks every source-to-representative vertex and face bijection.
 There are 345 source witnesses, including the 31 duplicates. The supplied
-data mark 31 families closed by the pyramid, cubic-dome,
+data mark 31 historical families closed by the pyramid, cubic-dome,
 [one-exception dome](one-exception-convexity.md), and
 [triangular-bipyramid](triangular-bipyramid-unfolding.md) arguments. The other
-283 families remain open. The generated labels do not replace those
+281 historical families remain open, and two contain the explicit
+obstructions. Only 31 of those open families are in the current 46-type
+minimum target. The generated labels do not replace those
 mathematical proofs. Every record with `V ≤ 5` or `F ≤ 5` now has a checked
 incidence witness identifying one of the proved families.
 
@@ -173,7 +235,7 @@ The new uncompiled source module
 generic edge predicate on actual surfaces and proves the same-placement tree
 restriction and the equivalence of broad and tree layouts. It also supplies
 the elementary Euler count reductions. The source has not been elaborated or
-kernel-checked. Neither the nine-face surface theorem nor the sharp minimum
+kernel-checked. Neither a complete new counterexample surface theorem nor the sharp minimum
 is a declaration in this new module.
 
 The bipyramid continuation adds three uncompiled modules:
@@ -193,6 +255,21 @@ actual triangular-bipyramid surface. The one-exception convexity theorem
 is also a mathematical proof only. These limitations are separate from
 the still-open sharp-minimum problem; no formal surface theorem is claimed
 merely because its arithmetic or graph components are present.
+
+`EightFaceTrees.lean` and `SevenVertexTrees.lean` add the actual original
+face cycles and exact dual incidence for the two new examples. Each proves
+that any connected retained graph has a specified bad local sector, by a
+two-coloring argument. These statements do not assume a spanning tree or
+an ununfoldability conclusion. `SevenVertexAngles.lean` computes the
+fourteen corner Gram values from the integer coordinates, proves their
+strict arccos comparisons, checks the consecutive-sector incidence, and
+combines these facts with the graph proof. `CornerConeOverlap.lean` turns
+strict determinant tests into an explicit common interior point of two
+actual convex regions. Constructing the actual surfaces, transporting
+angles through arbitrary rigid maps, and deriving coherent polar coordinates
+remain geometric Lean obligations. `PolarFanOverlap.lean` already proves
+actual interior overlap from angular excess for explicitly coherent
+three- and four-face polar fans.
 
 ## 5. Discovery attempts and verification limits
 
@@ -227,7 +304,15 @@ certifies this for every possible tree layout. This is a support-condition
 obstruction; the cap itself has an ordinary unfolding. It leaves the larger
 minimum cases open and prevents treating that gluing shortcut as a proof.
 
-All four production certificate checks use exact
+The [CF007 follow-up](small-global-obstacles.md) makes the failure more
+specific: an embedded integer tetrahedron–pyramid gluing has **no common
+supporting boundary edge at all**. Exact two-angle tests exclude all three
+joining edges, independent of the chosen cap trees. The same note gives
+a universally nonoverlapping four-face cap layout and the necessary local
+inequalities for two promising full layouts. It leaves their remote-face
+separation unproved and does not close the family.
+
+The obstruction and census production certificate checks use exact
 integer/rational arithmetic and run without an optimizer or external graph
 enumerator. No Lean, Lake, build, compilation, comparator, or CI was run.
 

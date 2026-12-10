@@ -16,6 +16,11 @@ import all Ununfoldability.Edge.Combinatorics
 import all Ununfoldability.Edge.ConvexFaced
 import all Ununfoldability.Edge.ConvexFaced.AngleBudget
 import all Ununfoldability.Edge.ConvexFaced.BipyramidTrees
+import all Ununfoldability.Edge.ConvexFaced.EightFaceTrees
+import all Ununfoldability.Edge.ConvexFaced.SevenVertexTrees
+import all Ununfoldability.Edge.ConvexFaced.SevenVertexAngles
+import all Ununfoldability.Edge.ConvexFaced.CornerConeOverlap
+import all Ununfoldability.Edge.ConvexFaced.PolarFanOverlap
 import all Ununfoldability.Edge.ConvexFaced.HalfPlaneGluing
 import all Ununfoldability.Edge.ConvexFaced.MantleSupportChoice
 import all Ununfoldability.Edge.ConvexFaced.Model
