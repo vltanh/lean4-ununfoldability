@@ -8,6 +8,8 @@ A concave quadrangular pyramid has no edge unfolding, yet its original faces unf
 
 *On the left, $C$ is the reflex corner of the pyramid's base. On the right, the colors identify the face groups that cannot share a hinge in a vertex unfolding.*
 
+Open [Ununfoldable convex polyhedra](docs/counterexamples.html) locally in a browser to compare edge and vertex unfoldings. Rotate and flatten the illustrated surfaces, the [joined pyramids](docs/counterexamples.html#convex-faced) and [Shiota and Kamata’s convex solid](docs/counterexamples.html#shiota-kamata). Red hatching marks overlapping interiors. Primes distinguish copies of a vertex separated by cuts.
+
 ## Definitions
 
 An **edge unfolding** connects the planar face copies along retained original edges. A **vertex unfolding** also allows original vertex hinges, with noncrossing connections in the cyclic order at each vertex. Both keep every original face intact and require pairwise disjoint face interiors. Every edge unfolding is a vertex unfolding. The pyramid shows that the converse fails.
