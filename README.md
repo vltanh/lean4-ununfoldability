@@ -1,5 +1,7 @@
 # Edge and vertex ununfoldability of polyhedra
 
+[![Lean Action CI](https://github.com/vltanh/lean4-ununfoldability/actions/workflows/lean_action_ci.yml/badge.svg?branch=main&event=push)](https://github.com/vltanh/lean4-ununfoldability/actions/workflows/lean_action_ci.yml?query=branch%3Amain+event%3Apush)
+
 A concave quadrangular pyramid has no edge unfolding, yet its original faces unfold in one piece when vertex hinges are allowed. It attains the sharp edge-obstruction size bounds for embedded, topologically convex polyhedra. For vertex unfolding, the sharp minima in that class are ten vertices, fifteen edges, and seven faces, and the minimum number of pieces can grow without bound. [Manuscript (PDF)](docs/paper/main.pdf) · [Proofs](docs/proof/README.md)
 
 ![Orthographic views of the counterexamples. The five-face pyramid on the left has a notched ochre base. The seven-face polyhedron on the right shows teal quadrilaterals and ochre pentagons.](docs/figures/counterexamples.png)

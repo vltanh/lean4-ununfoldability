@@ -12,7 +12,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      LEAN_NUM_THREADS: "2"
+      LEAN_NUM_THREADS: "4"
     steps:
       - uses: actions/checkout@v7
       - uses: leanprover/lean-action@v1
