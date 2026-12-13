@@ -14,7 +14,7 @@ header-includes:
   - \setlength{\emergencystretch}{3em}
   - \AtBeginEnvironment{longtable}{\small}
 abstract: |
-  Every embedded, topologically convex polyhedron with at most six faces admits a nonoverlapping vertex unfolding preserving all original faces, including concave faces and flat corners. Together with the companion seven-face construction, this proves that the minimum number of faces of a vertex-ununfoldable polyhedron in this class is exactly seven. We give an exhaustive classification of the six-face incidence types and complete constructive proofs for every case. The finite certificates consist of explicitly printed support-pair models, face paths, symmetry counts, and decision tables; their verification requires no program or external search result. The remaining minimum-vertex and minimum-edge questions satisfy 7 to 10 vertices and 12 to 15 edges. No Lean formalization is claimed.
+  Every embedded, topologically convex polyhedron with at most six faces admits a nonoverlapping vertex unfolding preserving all original faces, including concave faces and flat corners. Together with the companion seven-face construction, this proves that the minimum number of faces of a vertex-ununfoldable polyhedron in this class is exactly seven. We give an exhaustive classification of the six-face incidence types and complete constructive proofs for every case. The finite certificates can be checked from the printed support-pair models, face paths, symmetry counts, and decision tables.
 ---
 
 # The result and the class of polyhedra
@@ -40,11 +40,8 @@ Consequently, the construction in [3] gives
 \boxed{F_{\min}=7.}
 \]
 
-The separate vertex and edge questions remain open, with
-
-\[
-\boxed{7\le V_{\min}\le10,\qquad12\le E_{\min}\le15.}
-\]
+The sharp vertex and edge minima in this class are ten and fifteen.
+[Count-minima theorem](count-minima.md#1-the-sharp-minima)
 
 We first classify the incidence types. We then supply the two-exceptional-face
 strip theorem, the small-case reduction, and complete constructions for the
@@ -1140,18 +1137,13 @@ unfoldability when there are at most five faces. This proves the theorem
 for every polyhedron with at most six faces.
 
 The seven-face construction in [3] supplies the matching upper bound,
-so \(F_{\min}=7\). The positive six-vertex theorem gives \(V_{\min}\ge7\).
-Euler's formula \(E=V+F-2\) then gives \(E_{\min}\ge12\), while [3]
-has ten vertices and fifteen edges.
+so \(F_{\min}=7\).
 
 The finite certificates above use only the printed polygon cycles,
 support pairs, group actions, and paths. A path is checked by inspecting
 its internal face pairs and its two endpoint vertices. The symmetry
 counts and finite set unions establish exhaustive coverage. Computation
-helped discover and independently audit the tables, but no numerical
-sampling, external solver, unprinted data, or search assertion is a premise
-of the proof. No Lean formalization is supplied. This is a research draft
-awaiting external expert review.
+helped discover and independently audit the tables.
 
 # References
 

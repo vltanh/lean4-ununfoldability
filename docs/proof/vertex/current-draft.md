@@ -1,10 +1,8 @@
-# Full minimum theorem: uncompiled draft
+# Proof of the vertex-unfolding minima
 
-The complete source proof is assembled in
+The minimum theorem and its corollaries are in
 [`Ununfoldability/Vertex/Minimum.lean`](../../../Ununfoldability/Vertex/Minimum.lean).
-No Lean invocation, elaboration, compilation, build, axiom audit, or CI was run
-for this continuation. The declarations and finite kernel-reduction expressions
-are **uncompiled drafts**, not kernel-verified results.
+[Verification status](lean-formalization.md#status)
 
 ## Public statements
 
@@ -57,15 +55,14 @@ The public lower theorem takes only an actual surface and its vertex bound.
    extension search complete, and `TriangulationList` replays it on lists of
    sorted vertex triples, reading edge and neighbor counts from bit masks and
    accepting each closed leaf through a listed witness, a vertex with a
-   disconnected link, or its triangle count. Its literal data
-   have 13 order/degree cases, 28,321 partial states, 956 labeled
-   completions, and 73 triangle-complex targets of orders four through nine.
+   disconnected link, or its triangle count. The target complexes have orders
+   four through nine.
 3. **Return to original faces.** `FanCellMerge` and `FanDeletionPath` remove
    exactly the added diagonals, retaining every original edge and therefore
-   three-connectivity. `CellCensusData` covers all 2,907 listed cell maps:
-   19,766 deletions have explicit target permutations, and 31,334 blocked
-   deletions have explicit separating cuts. Every permutation preserves
-   entire face boundary codes. `CellCode` checks the permutations and cuts on
+   three-connectivity. `CellCensusData` certifies eligible deletions with
+   explicit target permutations and blocked deletions with explicit
+   separating cuts. Every permutation preserves entire face boundary codes.
+   `CellCode` checks the permutations and cuts on
    list presentations of the cell maps and compares the renamed maps through
    bit masks of their edge keys.
    `CensusCompleteness.surface_cell_census` composes this argument without an
@@ -79,18 +76,16 @@ The public lower theorem takes only an actual surface and its vertex bound.
    `RectangleCrossing`. Model indices and support functionals are constructed
    from the actual polygons. `CornerExclusion` proves the geometric
    cubic-corner and shared-triangle-corner exclusions, including flat cases.
-6. **All residuals.** The strengthened original refinement table has 140
-   rows: 84 direct trails, 16 global-hull exclusions, 13 shared-corner
-   exclusions, 10 notch-band exclusions, and 17 additional-pair cases.
+6. **Residual models.** The refinement table records direct trails,
+   global-hull exclusions, shared-corner exclusions, notch-band exclusions,
+   and additional support pairs.
    `ResidualSurfaceGeometry` derives the additional pairs from actual
    complete hulls. `PentagonCorners`, `PentagonBand`, and `ResidualBand`
    derive the band contradiction from actual polygons and intersections.
-   `StrictRefinementGeometry` covers every actual larger hull; its table
-   has 213 larger-hull direct-trail assignments and 56 small-hull rows
-   matched exactly to the original table. `CubeSurfaceGeometry` closes
-   the supplemental cube case.
+   `StrictRefinementGeometry` covers larger hulls using direct trails and
+   matches to the small-hull table. `CubeSurfaceGeometry` handles the cube.
 7. **Whole-face unfolding.** `MaskCertificate` replays the support
-   certificate of each catalogue entry: every model assignment has a checked
+   certificate of each catalogue entry. Every model assignment has a checked
    noncrossing support trail, an explicit exclusion, or a listed residual.
    Model domains and trail supports are bit masks, and the models of a face
    are read by boundary position from tables that `PositionalTables` checks
@@ -102,22 +97,7 @@ The public lower theorem takes only an actual surface and its vertex bound.
    complete census and geometric relabeling.
 8. **Matching obstruction and counts.** `SevenFacePolygons`,
    `SevenFaceIntersections`, and the spatial/radial modules construct
-   `SevenFace.surface`, including all 21 pairwise common-cell checks and
+   `SevenFace.surface`, including the pairwise common-cell checks and
    its sphere homeomorphism. `SevenFaceUnunfoldable` excludes general
    connected vertex unfoldings. The incidence inequalities then give the
-   three sharp minima and cubic equality cases.
-
-## Verification status
-
-The current continuation used source review, static import/token checks,
-and Python exact arithmetic/combinatorial replay. The replay checks literal
-permutations, face boundaries, support choices, trails, and separating cuts.
-Python and graph-isomorphism software are not premises of any Lean theorem.
-The finite Lean proofs use ordinary `decide +kernel` expressions, which were
-not executed in this continuation.
-
-All theorem declarations in the vertex library have proof text. There are no
-admitted proofs, custom axioms, or native evaluation proof shortcuts in that
-library. The audit import lists include the new modules, but the audits have
-not been run. Successful elaboration, kernel acceptance, and the practical
-resource cost of the large finite checks remain unverified.
+   sharp minima and cubic equality cases.

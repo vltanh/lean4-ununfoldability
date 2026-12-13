@@ -32,8 +32,9 @@ public GitHub repository and an immutable commit. [Registry policy](https://gith
 | Submission metadata | [Palomar/Vertex/TopologicallyConvex/formalization.yaml](../Palomar/Vertex/TopologicallyConvex/formalization.yaml) |
 | Preflight workflow | [.github/workflows/palomar_preflight_vertex.yml](../.github/workflows/palomar_preflight_vertex.yml) |
 
-The vertex package compares the unfolding theorem for surfaces with at most
-nine vertices, the least obstruction sizes, a surface attaining the bounds,
-and the cubic equality case. The statements use the embedded polyhedral-sphere
-model described in the Challenge. The proof entry point imports the
-[minimum theorem](../Ununfoldability/Vertex/Minimum.lean).
+The Vertex package compares `smallSurfaceVertexUnfolding` for surfaces with
+at most nine vertices, `sharpMinima` for the least obstruction sizes,
+`sharpExample` for a surface attaining the bounds, and `cubicEqualityCase`
+for obstructions attaining the edge or face bound. The statements use the
+embedded polyhedral-sphere model described in the Challenge. The proof entry
+point imports the [minimum theorem](../Ununfoldability/Vertex/Minimum.lean).

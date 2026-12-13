@@ -13,7 +13,7 @@ header-includes:
   - \usepackage{amsmath,amssymb,mathtools,microtype,xurl}
   - \setlength{\emergencystretch}{3em}
 abstract: |
-  The minimum number of faces of a vertex-ununfoldable embedded, topologically convex polyhedron, preserving its original faces, is exactly seven. We give an explicit star-shaped example with ten vertices, fifteen edges, and seven faces; all coordinates are integers of absolute value at most eleven. A complete geometric proof excludes every relative rotation and both orientation choices at every possible connection between two groups of faces. The matching lower bound, with a complete classification and finite certificates, is proved in the companion lower-bound paper. The example belongs to a continuous family with infinitely many integer-coordinate realizations. Separately, for every positive integer k we construct an embedded, topologically convex polyhedron with 12k vertices, 18k edges, and 6k+2 maximal planar faces for which exactly k+1 connected unfolding components are necessary and sufficient. All arguments are pen-and-paper proofs. No Lean formalization is claimed.
+  The minimum number of faces of a vertex-ununfoldable embedded, topologically convex polyhedron, preserving its original faces, is exactly seven. We give an explicit star-shaped example with ten vertices, fifteen edges, and seven faces. All coordinates are integers of absolute value at most eleven. A complete geometric proof excludes every relative rotation and both orientation choices at every possible connection between two groups of faces. The matching lower bound, with a complete classification and finite certificates, is proved in the companion lower-bound paper. The example belongs to a continuous family with infinitely many integer-coordinate realizations. Separately, for every positive integer k we construct an embedded, topologically convex polyhedron with 12k vertices, 18k edges, and 6k+2 maximal planar faces for which exactly k+1 connected unfolding components are necessary and sufficient. All arguments are pen-and-paper proofs.
 ---
 
 # Results and conventions
@@ -52,11 +52,8 @@ contains the complete seven-type classification of six-face incidence
 structures and every finite unfolding certificate. The present paper
 gives the explicit seven-face construction and its full geometric proof.
 
-The remaining minimum-vertex and minimum-edge questions satisfy
-
-\[
-\boxed{7\le V_{\min}\le10,\qquad12\le E_{\min}\le15.}
-\]
+The example also attains the vertex minimum of ten and the edge minimum
+of fifteen in this class. [Count-minima theorem](count-minima.md#1-the-sharp-minima)
 
 The example has three concave quadrilaterals, three concave pentagons, and
 one triangle. The proof below treats all continuous hinge rotations and
@@ -790,18 +787,8 @@ into one piece. Translating the \(k+1\) pieces far apart proves
 
 # Scope, literature, and verification status
 
-The construction and the complete lower-bound proof [4] give
-
-\[
-\boxed{F_{\min}=7,\qquad7\le V_{\min}\le10,\qquad12\le E_{\min}\le15.}
-\]
-
-These statements concern embedded, topologically convex polyhedra with
-intact original faces. The lower-bound companion proves that all seven
-six-face incidence types unfold, using prescribed supporting vertices
-and explicit finite tables. The earlier six-vertex positive theorem
-gives \(V_{\min}\ge7\), and Euler's formula with \(F\ge7\) gives
-\(E_{\min}\ge12\). Exact minimum vertex and edge counts remain open.
+The lower-bound companion [4] proves that the six-face incidence types
+unfold, using prescribed supporting vertices and explicit finite tables.
 
 The component theorem is unrestricted in \(k\) and gives both a lower bound
 and a matching layout. The 2011 paper [1] already shows a two-piece layout
@@ -813,9 +800,7 @@ All stated results use pen-and-paper arguments. Computation was used for
 exploration and optional exact coordinate checks, but no numerical sampling
 or external certificate is a premise of the proofs. The seven-face
 obstruction includes all continuous rotations, interval endpoints, and
-both orientation choices. No Lean code or formal verification is supplied
-for these new results. This remains a research draft awaiting external
-expert review.
+both orientation choices. [Lean verification of the sharp example](lean-formalization.md)
 
 # References
 

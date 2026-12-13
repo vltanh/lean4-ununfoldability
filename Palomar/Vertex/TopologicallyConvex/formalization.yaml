@@ -44,9 +44,23 @@ status:
 automation:
   methods:
     - method: "agent"
-      tool_setup: "Exact certificate generation and proof development in Lean and Mathlib."
-      cost:
-        spend_usd: "not tracked"
+      models: ["GPT-6 Astra Pro"]
+      framework: "ChatGPT"
+      tool_setup: >-
+        User-directed work on the geometric constructions, lower bounds,
+        exact certificate generation, and draft Lean proofs.
+    - method: "agent"
+      framework: "Codex"
+      tool_setup: >-
+        Local integration of the Lean and Mathlib development using the
+        formalize-math-paper skill.
+    - method: "agent"
+      models: ["Claude Opus 5.5"]
+      tool_setup: >-
+        Simplification of the Vertex Lean formalization and reduction of
+        verification resource use to fit the submission's computational limit.
+  spend_usd: "not tracked"
+  notes: "The research, integration, and verification record is in docs/CREDITS.md."
 
 fidelity:
   divergences: >-

@@ -15,4 +15,7 @@ Lean and Mathlib support the rigid-tree proof. Tectonic typesets the manuscript.
 The verification commands and statement scope are documented in
 [Verification](verification.md) and [Statement fidelity](definitions.md).
 
+The Vertex submission used Claude Opus 5.5 to simplify the Lean formalization
+and bring verification within the submission's computational limit.
+
 Spending was not tracked.

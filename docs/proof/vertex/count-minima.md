@@ -1,10 +1,8 @@
 # Vertex and edge count minima for vertex ununfoldability
 
-Research draft, 9 December 2026. This note records the complete proof
-architecture, geometric residual arguments, and exact finite certificates.
-Lean components have since been added for the finite support reductions and
-geometric ingredients. The unconditional minimum theorem remains unformalized;
-see the [exact Lean status](lean-formalization.md).
+Research draft, 9 December 2026. At that date the computer-assisted argument
+and its finite certificate replays were available, and the full minimum theorem
+had not been checked in Lean. [Lean verification status](lean-formalization.md).
 
 ## 1. The sharp minima
 
@@ -27,7 +25,7 @@ and faces of a vertex-ununfoldable polyhedron are
 \boxed{V_{\min}=10,\qquad E_{\min}=15,\qquad F_{\min}=7.}
 \]
 
-All three minima are attained by the same existing example, with
+The same example attains the vertex, edge, and face minima, with
 
 \[
 (V,E,F)=(10,15,7).
@@ -37,14 +35,13 @@ The lower bound is computer-assisted: an exhaustive incidence certificate
 and exact support tables reduce the geometry to 29 explicit residual models,
 all resolved by the pen-and-paper arguments below and in the companion notes.
 Independent standard-library checkers verify the finite coverage and every
-completion table. The geometric arguments have also received a separate
-internal audit. This is a complete research draft, not a Lean-checked proof
-or a claim of external peer review.
+completion table. The geometric arguments have received a separate internal
+audit.
 
-The existing [ten-vertex construction](seven-faces.md) gives the upper
-bounds. The [six-face positive theorem](minimum-faces.md) gives the
-face lower bound. Once the new nine-vertex theorem is proved, the degree bound
-\(2E\ge3V\) gives \(E\ge15\), proving the two new sharp minima.
+The six-face positive theorem gives the face lower bound. The nine-vertex
+theorem gives \(V\ge10\) for an obstruction, and the degree bound
+\(2E\ge3V\) gives \(E\ge15\).
+[Ten-vertex construction](seven-faces.md) · [Six-face positive theorem](minimum-faces.md)
 
 **Corollary.** Every vertex-ununfoldable polyhedron with seven faces or with
 fifteen edges has exactly ten vertices, fifteen edges, and seven faces, and
@@ -396,10 +393,5 @@ graph and optimization packages, but they are not needed to replay the
 certificates. Large JSON certificates may be distributed as deterministic
 gzip files; the verifiers accept these without an extra dependency.
 
-This is a computer-assisted finite classification combined with geometric
-proofs. The full geometric theorem is not yet a Lean-checked result, although
-substantial components are now formalized in
-[the vertex library](lean-formalization.md). The existing ten-vertex obstruction
-and the earlier small-face/exceptional-face theorems remain mathematical
-dependencies. The edge-unfolding manuscript and its formalization are not
-altered by this extension.
+The argument uses the ten-vertex obstruction and the small-face and
+exceptional-face theorems. [Lean statement scope and verification](lean-formalization.md).

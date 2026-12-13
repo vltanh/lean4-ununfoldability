@@ -12,11 +12,8 @@ example therefore gives
 \boxed{F_{\min}=7.}
 \]
 
-The separate vertex and edge questions remain open, with
-
-\[
-\boxed{7\le V_{\min}\le10,\qquad12\le E_{\min}\le15.}
-\]
+The sharp vertex and edge minima in this class are ten and fifteen.
+[Count-minima theorem](count-minima.md#1-the-sharp-minima)
 
 ## Exhaustive six-face classification
 
@@ -98,16 +95,11 @@ which ensures noncrossing cyclic connections. Every face appears exactly once.
 
 This proves vertex unfoldability for all \(F\le6\). The
 [seven-face construction](seven-faces.md) proves the matching upper
-bound. The previously established \(V\ge7\), and Euler's formula
-\(E=V+F-2\), give the stated remaining intervals for vertices and edges.
+bound.
 
 ## Verification scope
 
-The final argument includes the exhaustive reduction and the complete
-finite certificates. Their entries are checked from the displayed polygon
-cycles and supporting vertex pairs. No script, numerical sampling,
-external solver, or unprinted data is a proof premise.
-
-Computation was used to discover paths and independently audit the printed
-tables. No Lean formalization is claimed.
+The finite certificates can be checked from the displayed polygon cycles
+and supporting vertex pairs. Computation was used to discover paths and
+independently audit the printed tables.
 

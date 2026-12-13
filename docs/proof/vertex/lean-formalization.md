@@ -1,27 +1,35 @@
-# Lean formalization of the full vertex-unfolding minimum
+# Lean formalization of the vertex-unfolding minima
 
 ## Status
 
 The minimum theorem and the Palomar entry points are in
 [`Ununfoldability.Vertex.Minimum`](../../../Ununfoldability/Vertex/Minimum.lean) and
 [`Palomar.Vertex.TopologicallyConvex.Solution`](../../../Palomar/Vertex/TopologicallyConvex/Solution.lean).
-The vertex package is pending full kernel verification.
 
-The assembled statements establish, in the explicit embedded spherical
-polyhedral class, that every surface with at most nine original vertices
-admits a vertex unfolding and that the sharp obstruction counts are
+On 13 December 2026, Comparator and `con-ron` accepted
+`smallSurfaceVertexUnfolding`, `sharpMinima`, `sharpExample`, and
+`cubicEqualityCase` at the submitted commit `a8ab3d0`.
+[Palomar preflight report](https://github.com/vltanh/lean4-ununfoldability/actions/runs/49138669207) ·
+[Submitted source](https://github.com/vltanh/lean4-ununfoldability/tree/a8ab3d00e2287912079c85b9efe8dca1bf00ba0a) ·
+[Selected declarations](../../palomar.md#vertex-unfolding-on-topologically-convex-surfaces)
+
+The research draft dated 9 December 2026 describes the computer-assisted
+proof and certificate replays at the stage before the full minimum theorem
+was checked in Lean. [Count-minima draft](count-minima.md)
+
+In the embedded polyhedral-sphere model, every surface with at most nine
+original vertices admits a vertex unfolding and the sharp obstruction counts are
 
 \[
 V_{\min}=10,\qquad E_{\min}=15,\qquad F_{\min}=7.
 \]
 
-One actual surface attains all three bounds. Seven-face and fifteen-edge
-obstructions have counts `(10,15,7)` and all vertices cubic. The declarations
-do not assume membership in a catalogue, support-model realizability,
-geometric rejection soundness, or a specialized class of unfolding witnesses.
+One surface attains the vertex, edge, and face bounds simultaneously. Any
+obstruction with seven faces or fifteen edges attains the same bounds and
+has degree three at every vertex.
 
-The [current draft report](current-draft.md) gives the exact statement list,
-surface and unfolding definitions, proof chain, finite counts, and limitations.
+The [proof report](current-draft.md) gives the statement list, surface and
+unfolding definitions, and the proof chain.
 
 ## Main source map
 
@@ -40,41 +48,13 @@ surface and unfolding definitions, proof chain, finite counts, and limitations.
 | Exhaustive triangle search | `Minima.TriangulationSearch`, `TriangulationList`, `TriangulationDegree`, `TriangulationRename`, `NormalizedStar`, `TriangulationCells` | A complete normalized-star search, replayed on lists of sorted vertex triples with edge and neighbor counts read from bit masks, and actual cell-preserving census membership. |
 | Deletion census | `Minima.CellComplex`, `CellCensusCertificate`, `CellCode`, `CellCensusData`, `FanCellMerge`, `FanDeletionPath`, `CensusCompleteness` | Every eligible original incidence through nine vertices appears up to a permutation preserving all face boundaries; the permutations and cuts are checked on list presentations of the cell maps, compared through bit masks of their edge keys. |
 | Geometric relabeling | `BoundaryReindexing`, `SurfaceReindexing`, `SurfaceReindexingRotations`, `SurfaceReindexingUnfolding` | Actual regions, sphere carrier, corner order, and general unfoldings transport back to the input surface. |
-| Complete catalogue geometry | `Minima.CatalogueGeometry` | All 2,907 catalogue entries admit vertex unfoldings from their actual geometric realizations. |
+| Complete catalogue geometry | `Minima.CatalogueGeometry` | Each catalogue entry admits a vertex unfolding from its geometric realization. |
 | Sharp example | `SevenFacePolygons`, `SevenFaceIntersections`, `SevenFaceRadial`, `SevenFaceSpatial`, `SevenFaceExample`, `SevenFaceUnunfoldable` | An actual ten-vertex, fifteen-edge, seven-face sphere with no general vertex unfolding. |
-| Final theorem | `Minimum` | The unrestricted lower theorem in the stated class, three least-value statements, the sharp example, and cubic equality cases. |
-
-Earlier reduction lemmas remain useful independently. Their explicit premises
-describe their local scope; the final theorem now discharges those premises
-through the modules above.
+| Final theorem | `Minimum` | The lower bounds, sharp minima, attaining example, and cubic equality cases in the stated model. |
 
 ## Finite proof data
 
-The original support census has 1,533 entries. The supplemental census adds
-1,374, giving 2,907 cell maps through nine vertices. The normalized triangle
-search has 73 target types and 956 labeled completions. Deletion closure uses
-19,766 explicit target permutations and 31,334 explicit separating cuts.
-
-The original 29 conservative residuals refine to 140 checked rows:
-84 direct trails, 16 hull exclusions, 13 shared-corner exclusions, 10
-notch-band exclusions, and 17 additional-pair cases. The strict larger-hull
-table has 213 direct-trail assignments and 56 exact reuses of small-hull rows.
-
-All finite proof inputs are committed Lean literals. The generic soundness
-proofs consume the results of `decide +kernel`; there is no trusted Python,
-graph-isomorphism program, external solver, or native-evaluation proof oracle.
-The kernel-reduction expressions themselves remain unexecuted in this draft.
-
-## Review and later verification
-
-Source review checked the mathematical dependency chain, pinned Mathlib API
-names, dependent relabeling interfaces, finite witness consistency, import
-existence and cycles, audit imports, and prohibited proof placeholders.
-Independent reviews covered the census/deletion proof, the actual geometric
-residuals, the general unfolding model, relabeling, and the final endpoints.
-These checks do not establish successful elaboration or kernel acceptance.
-
-The existing edge Palomar comparator configuration is unchanged. The separate
-vertex proof entry points have not undergone comparator or registry review.
-Future build/audit commands are documented in the [verification guide](../../verification.md);
-none was invoked for this continuation.
+The residual tables record direct trails, hull and shared-corner exclusions,
+notch-band exclusions, and additional support pairs. The finite proof inputs
+are committed Lean literals, and the soundness proofs use results checked by
+`decide +kernel`. [Build and audit commands](../../verification.md#vertex-and-edge-count-minima)
