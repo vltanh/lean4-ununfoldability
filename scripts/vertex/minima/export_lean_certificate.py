@@ -449,6 +449,12 @@ end Ununfoldability.Vertex.Minima
             TARGET.parent / "Residuals.lean": bridge}
 
 
+def concat(names):
+    """Right-nested concatenation, so that kernel reduction reaches every
+    element through a single append per enclosing part."""
+    return " ++ (\n  ".join(names) + ")" * (len(names) - 1)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true",
@@ -527,23 +533,23 @@ tests, completeness of the incidence catalogue, support-model realization,
 and resolution of the printed residuals are separate mathematical claims. -/
 
 '''
-    top += "def catalogue : List Entry :=\n  " + " ++\n  ".join(
-        f"{p}.entries" for p in parts) + "\n\n"
+    top += "def catalogue : List Entry :=\n  " + concat(
+        [f"{p}.entries" for p in parts]) + "\n\n"
     top += '''theorem catalogue_checked (e : Entry) (he : e ∈ catalogue) :
     checkTreeEntry e = true := by
   revert e
   unfold catalogue
 '''
-    top += "".join(f"  refine List.forall_mem_append.mpr ⟨?_, {p}.entries_checked⟩\n" for p in reversed(parts[1:]))
-    top += f"  exact {parts[0]}.entries_checked\n"
+    top += "".join(f"  refine List.forall_mem_append.mpr ⟨{p}.entries_checked, ?_⟩\n" for p in parts[:-1])
+    top += f"  exact {parts[-1]}.entries_checked\n"
     top += '''
 theorem catalogue_noncrossing (e : Entry) (he : e ∈ catalogue) :
     ∃ rotations, checkNoncrossingWitnesses e.incidence rotations e.trails = true := by
   revert e
   unfold catalogue
 '''
-    top += "".join(f"  refine List.forall_mem_append.mpr ⟨?_, {p}.entries_noncrossing⟩\n" for p in reversed(parts[1:]))
-    top += f"  exact {parts[0]}.entries_noncrossing\n"
+    top += "".join(f"  refine List.forall_mem_append.mpr ⟨{p}.entries_noncrossing, ?_⟩\n" for p in parts[:-1])
+    top += f"  exact {parts[-1]}.entries_noncrossing\n"
     top += f'''
 theorem catalogue_size : catalogue.length = {len(graphs)} := by decide +kernel
 

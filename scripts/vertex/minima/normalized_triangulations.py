@@ -28,7 +28,9 @@ class SearchNode:
     size: int = 1
 
 
-def normalized_search(n, d, root=None):
+def normalized_search(n, d, root=None, leaves=None):
+    """Search from the star of vertex 0.  When `leaves` is a list, every closed
+    complex reached by the search is appended to it in search order."""
     edge_count, degree, faces = {}, [0] * n, []
     nodes, completions = 0, []
 
@@ -77,6 +79,8 @@ def normalized_search(n, d, root=None):
         nodes += 1
         boundary = [e for e, count in edge_count.items() if count == 1]
         if not boundary:
+            if leaves is not None:
+                leaves.append(list(faces))
             if len(faces) == 2 * n - 4 and valid_vertex_links():
                 completions.append(tuple(sorted(faces)))
             return

@@ -21,8 +21,33 @@ Uncompiled draft.
 
 namespace Ununfoldability.Vertex.Minima
 
+/-- Sublists in which every pair is compatible with each later pair.  The
+enumeration discards an incompatible pair as soon as it is chosen. -/
+def compatibleSublists : List Pair → List (List Pair)
+  | [] => [[]]
+  | e :: rest =>
+    let tails := compatibleSublists rest
+    tails ++ (tails.filter fun es => es.all (cyclicCompatible e)).map (e :: ·)
+
+theorem mem_compatibleSublists {l es : List Pair} (hsub : es.Sublist l)
+    (hcross : ∀ e ∈ es, ∀ q ∈ es, cyclicCompatible e q = true) :
+    es ∈ compatibleSublists l := by
+  induction l generalizing es with
+  | nil =>
+    rw [List.sublist_nil.mp hsub]
+    simp [compatibleSublists]
+  | cons a rest ih =>
+    simp only [compatibleSublists, List.mem_append, List.mem_map, List.mem_filter]
+    cases hsub with
+    | cons _ h => exact Or.inl (ih h hcross)
+    | cons_cons _ h =>
+      refine Or.inr ⟨_, ⟨ih h fun e he q hq =>
+        hcross e (List.mem_cons_of_mem _ he) q (List.mem_cons_of_mem _ hq), ?_⟩, rfl⟩
+      exact List.all_eq_true.mpr fun q hq =>
+        hcross a List.mem_cons_self q (List.mem_cons_of_mem _ hq)
+
 def allCyclicSupportGraphs (n : Nat) : List (List Pair) :=
-  (allPairs (List.range n)).sublists.filter fun es =>
+  (compatibleSublists (allPairs (List.range n))).filter fun es =>
     (List.range n).all (fun v => es.any fun e => e.1 == v || e.2 == v) &&
     es.all (fun e => es.all (cyclicCompatible e))
 
@@ -82,7 +107,7 @@ theorem allCyclicSupportGraphs_mem {n : Nat} {es : List Pair}
     (hcross : ∀ e ∈ es, ∀ q ∈ es, cyclicCompatible e q = true) :
     es ∈ allCyclicSupportGraphs n := by
   apply List.mem_filter.mpr
-  refine ⟨List.mem_sublists.mpr hsub, ?_⟩
+  refine ⟨mem_compatibleSublists hsub hcross, ?_⟩
   simp only [Bool.and_eq_true_iff, List.all_eq_true, List.mem_range,
     List.any_eq_true, Bool.or_eq_true, beq_iff_eq]
   exact ⟨hcover, hcross⟩

@@ -11,10 +11,10 @@ namespace Ununfoldability.Vertex.Minima.TriangulationData.Order9Degree5
 
 open TriangulationSearch
 
-def search_4 : TriangulationSearch.Complex := insert {4, 1, 2} (fan 5)
+def search_4 : List Tri := sort3 4 1 2 :: (fanL 5)
 
 theorem search_4_checked :
-    check 9 5 (fan 5) (accept targets witnesses 9)
+    checkL 9 5 (fanL 5) (acceptL targets witnesses hints 9)
       13 (search_4) = true := by
   decide +kernel
 

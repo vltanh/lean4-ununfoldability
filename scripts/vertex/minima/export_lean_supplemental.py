@@ -97,8 +97,8 @@ set_option maxHeartbeats 0
 namespace Ununfoldability.Vertex.Minima.SupplementalData
 
 '''
-    top += "def catalogue : List Entry :=\n  " + " ++\n  ".join(
-        f"{p}.entries" for p in parts) + "\n\n"
+    top += "def catalogue : List Entry :=\n  " + concat(
+        [f"{p}.entries" for p in parts]) + "\n\n"
     for prop, goal in [
         ("checked", "checkTreeEntry e = true"),
         ("wellFormed", "Incidence.WellFormed e.incidence"),
@@ -109,8 +109,8 @@ namespace Ununfoldability.Vertex.Minima.SupplementalData
   revert e
   unfold catalogue
 '''
-        top += "".join(f"  refine List.forall_mem_append.mpr ⟨?_, {p}.entries_{prop}⟩\n" for p in reversed(parts[1:]))
-        top += f"  exact {parts[0]}.entries_{prop}\n\n"
+        top += "".join(f"  refine List.forall_mem_append.mpr ⟨{p}.entries_{prop}, ?_⟩\n" for p in parts[:-1])
+        top += f"  exact {parts[-1]}.entries_{prop}\n\n"
     top += '''theorem catalogue_size : catalogue.length = 1374 := by decide +kernel
 
 /-- This is the unique explicit residual in the supplemental replay. -/
@@ -141,6 +141,12 @@ end Ununfoldability.Vertex.Minima.SupplementalData
 '''
     files[OUT.parent / "SupplementalData.lean"] = top
     return files, totals
+
+
+def concat(names):
+    """Right-nested concatenation, so that kernel reduction reaches every
+    element through a single append per enclosing part."""
+    return " ++ (\n  ".join(names) + ")" * (len(names) - 1)
 
 
 def main():

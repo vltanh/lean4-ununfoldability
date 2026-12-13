@@ -102,99 +102,113 @@ namespace Ununfoldability.Vertex.Minima.CellCensusData.Maps
 
 open CellComplex
 
-def maps : List CellComplex.Complex :=
-  Part00.maps ++
-  Part01.maps ++
-  Part02.maps ++
-  Part03.maps ++
-  Part04.maps ++
-  Part05.maps ++
-  Part06.maps ++
-  Part07.maps ++
-  Part08.maps ++
-  Part09.maps ++
-  Part10.maps ++
-  Part11.maps ++
-  Part12.maps ++
-  Part13.maps ++
-  Part14.maps ++
-  Part15.maps ++
-  Part16.maps ++
-  Part17.maps ++
-  Part18.maps ++
-  Part19.maps ++
-  Part20.maps ++
-  Part21.maps ++
-  Part22.maps ++
-  Part23.maps ++
-  Part24.maps ++
-  Part25.maps ++
-  Part26.maps ++
-  Part27.maps ++
-  Part28.maps ++
-  Part29.maps ++
-  Part30.maps ++
-  Part31.maps ++
-  Part32.maps ++
-  Part33.maps ++
-  Part34.maps ++
-  Part35.maps ++
-  Part36.maps ++
-  Part37.maps ++
-  Part38.maps ++
-  Part39.maps ++
-  Part40.maps ++
-  Part41.maps ++
-  Part42.maps ++
-  Part43.maps ++
-  Part44.maps ++
-  Part45.maps ++
-  Part46.maps ++
-  Part47.maps ++
-  Part48.maps ++
-  Part49.maps ++
-  Part50.maps ++
-  Part51.maps ++
-  Part52.maps ++
-  Part53.maps ++
-  Part54.maps ++
-  Part55.maps ++
-  Part56.maps ++
-  Part57.maps ++
-  Part58.maps ++
-  Part59.maps ++
-  Part60.maps ++
-  Part61.maps ++
-  Part62.maps ++
-  Part63.maps ++
-  Part64.maps ++
-  Part65.maps ++
-  Part66.maps ++
-  Part67.maps ++
-  Part68.maps ++
-  Part69.maps ++
-  Part70.maps ++
-  Part71.maps ++
-  Part72.maps ++
-  Part73.maps ++
-  Part74.maps ++
-  Part75.maps ++
-  Part76.maps ++
-  Part77.maps ++
-  Part78.maps ++
-  Part79.maps ++
-  Part80.maps ++
-  Part81.maps ++
-  Part82.maps ++
-  Part83.maps ++
-  Part84.maps ++
-  Part85.maps ++
-  Part86.maps ++
-  Part87.maps ++
-  Part88.maps ++
-  Part89.maps ++
-  Part90.maps
+def blocks : List (List CellComplex.Code) :=
+  [Part00.codes,
+   Part01.codes,
+   Part02.codes,
+   Part03.codes,
+   Part04.codes,
+   Part05.codes,
+   Part06.codes,
+   Part07.codes,
+   Part08.codes,
+   Part09.codes,
+   Part10.codes,
+   Part11.codes,
+   Part12.codes,
+   Part13.codes,
+   Part14.codes,
+   Part15.codes,
+   Part16.codes,
+   Part17.codes,
+   Part18.codes,
+   Part19.codes,
+   Part20.codes,
+   Part21.codes,
+   Part22.codes,
+   Part23.codes,
+   Part24.codes,
+   Part25.codes,
+   Part26.codes,
+   Part27.codes,
+   Part28.codes,
+   Part29.codes,
+   Part30.codes,
+   Part31.codes,
+   Part32.codes,
+   Part33.codes,
+   Part34.codes,
+   Part35.codes,
+   Part36.codes,
+   Part37.codes,
+   Part38.codes,
+   Part39.codes,
+   Part40.codes,
+   Part41.codes,
+   Part42.codes,
+   Part43.codes,
+   Part44.codes,
+   Part45.codes,
+   Part46.codes,
+   Part47.codes,
+   Part48.codes,
+   Part49.codes,
+   Part50.codes,
+   Part51.codes,
+   Part52.codes,
+   Part53.codes,
+   Part54.codes,
+   Part55.codes,
+   Part56.codes,
+   Part57.codes,
+   Part58.codes,
+   Part59.codes,
+   Part60.codes,
+   Part61.codes,
+   Part62.codes,
+   Part63.codes,
+   Part64.codes,
+   Part65.codes,
+   Part66.codes,
+   Part67.codes,
+   Part68.codes,
+   Part69.codes,
+   Part70.codes,
+   Part71.codes,
+   Part72.codes,
+   Part73.codes,
+   Part74.codes,
+   Part75.codes,
+   Part76.codes,
+   Part77.codes,
+   Part78.codes,
+   Part79.codes,
+   Part80.codes,
+   Part81.codes,
+   Part82.codes,
+   Part83.codes,
+   Part84.codes,
+   Part85.codes,
+   Part86.codes,
+   Part87.codes,
+   Part88.codes,
+   Part89.codes,
+   Part90.codes]
 
-theorem maps_length : maps.length = 2907 := by decide +kernel
+def codes : List CellComplex.Code := blocks.flatten
+
+def maps : List CellComplex.Complex := codes.map CellComplex.Code.toComplex
+
+/-- Map `i`, read from block `i / 32`. -/
+def get (i : Nat) : CellComplex.Code := CellComplex.blockGet blocks 32 i
+
+theorem blocks_le : ∀ b ∈ blocks, b.length ≤ 32 := by decide +kernel
+
+theorem blocks_full : ∀ b ∈ blocks.dropLast, b.length = 32 := by decide +kernel
+
+theorem get_eq (i : Nat) : get i = codes.getD i default :=
+  CellComplex.blockGet_eq (by decide) blocks_le blocks_full i
+
+theorem codes_length : codes.length = 2907 := by decide +kernel
 
 end Ununfoldability.Vertex.Minima.CellCensusData.Maps

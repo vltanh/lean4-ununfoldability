@@ -83,12 +83,32 @@ def lookup (targets : List CensusTarget) (witnesses : List LeafWitness)
     (n : Nat) (P : Complex) : Bool := witnesses.any fun w =>
   decide (w.vertices = n ∧ w.source = P ∧ ValidWitness targets w)
 
-/-- Closed pseudocomplexes with unused vertices or disconnected links are
-not triangulations of the requested order.  Genuine targets satisfy this
-test; their table membership is therefore checked by `lookup`. -/
+/-- A necessary condition for `ClosedCandidate`: the closed complex has the
+triangle count of the requested order, and at every original vertex one
+neighbor reaches all neighbors through the link. -/
+def ReachableLinks (n : Nat) (P : Complex) : Prop :=
+  P.card = 2 * n - 4 ∧
+    ∀ v ∈ Finset.range n, ∃ a ∈ neighbors n P v, ∀ b ∈ neighbors n P v,
+      b ∈ linkReach n P v a n
+
+instance (n : Nat) (P : Complex) : Decidable (ReachableLinks n P) := by
+  unfold ReachableLinks
+  infer_instance
+
+theorem reachableLinks_of_closedCandidate {n : Nat} {P : Complex}
+    (h : ClosedCandidate n P) : ReachableLinks n P := by
+  refine ⟨h.1, fun v hv => ?_⟩
+  obtain ⟨a, ha⟩ := (h.2 v hv).1
+  exact ⟨a, ha, fun b hb => (h.2 v hv).2.2 a ha b hb⟩
+
+/-- A closed leaf is accepted when the witness table contains it.  Closed
+pseudocomplexes with unused vertices or disconnected links are not
+triangulations of the requested order, and `ReachableLinks` rejects them.
+The table is searched first, so the link test runs only on leaves outside
+the table. -/
 def accept (targets : List CensusTarget) (witnesses : List LeafWitness)
     (n : Nat) (P : Complex) : Bool :=
-  if ClosedCandidate n P then lookup targets witnesses n P else true
+  lookup targets witnesses n P || !decide (ReachableLinks n P)
 
 theorem lookup_sound {targets : List CensusTarget} {witnesses : List LeafWitness}
     {n : Nat} {P : Complex} (h : lookup targets witnesses n P = true) :
@@ -106,8 +126,9 @@ theorem checked_normalized_target
     (hcheck : check n d (fan d) (accept targets witnesses n)
       (2 * n - 4) (fan d) = true) :
     ∃ w ∈ witnesses, w.vertices = n ∧ w.source = T ∧ ValidWitness targets w := by
-  have hc : ClosedCandidate n T := ⟨hsize, hlinks⟩
+  have hr : decide (ReachableLinks n T) = true :=
+    decide_eq_true (reachableLinks_of_closedCandidate ⟨hsize, hlinks⟩)
   have ha := normalized_target_accepted hd hseed hvalid hclosed hdual hsize hcheck
-  exact lookup_sound (by simpa only [accept, hc, ↓reduceIte] using ha)
+  exact lookup_sound (by simpa only [accept, hr, Bool.not_true, Bool.or_false] using ha)
 
 end Ununfoldability.Vertex.Minima.TriangulationSearch

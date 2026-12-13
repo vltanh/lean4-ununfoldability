@@ -18,17 +18,7 @@ are cell codes used by the incidence census. Uncompiled draft.
 
 namespace Ununfoldability.Vertex.Minima
 
-theorem list_toFinset_map {α β : Type*} [DecidableEq α] [DecidableEq β]
-    (f : α → β) (l : List α) : (l.map f).toFinset = l.toFinset.image f := by
-  ext x
-  simp
-
 namespace CellComplex
-
-theorem pair_orderedPair (u v : Nat) : pair (orderedPair u v) = {u, v} := by
-  rcases le_total u v with huv | hvu
-  · simp [pair, orderedPair, min_eq_left huv, max_eq_right huv]
-  · simp [pair, orderedPair, min_eq_right hvu, max_eq_left hvu, Finset.pair_comm]
 
 theorem pair_renameEdge (σ : Equiv.Perm Nat) (e : Pair) :
     pair (Incidence.renameEdge σ e) = renameEdge σ (pair e) := by

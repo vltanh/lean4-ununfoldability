@@ -15,6 +15,14 @@ open CellComplex
 
 def maps : List CellComplex.Complex := TriangulationData.targets.map fun t => ofIncidence t.incidence
 
+def codes : List CellComplex.Code :=
+  TriangulationData.targets.map fun t => Code.ofIncidence t.incidence
+
+theorem maps_eq_codes : maps = codes.map Code.toComplex := by
+  simp only [maps, codes, List.map_map, Function.comp_def, Code.toComplex_ofIncidence]
+
+theorem codes_length : codes.length = 73 := by decide +kernel
+
 def rows0 : List Attachment := [
   (0, 0, [0, 1, 2, 3]),
   (1, 2, [0, 1, 2, 3, 4]),
@@ -26,7 +34,7 @@ def rows0 : List Attachment := [
   (7, 42, [0, 1, 2, 3, 4, 5, 6])
 ]
 
-theorem rows0_checked : ∀ row ∈ rows0, AttachmentValid maps Maps.maps row := by
+theorem rows0_checked : ∀ row ∈ rows0, attachCheck (codes.getD · default) 73 Maps.get 2907 row = true := by
   decide +kernel
 
 def rows1 : List Attachment := [
@@ -40,7 +48,7 @@ def rows1 : List Attachment := [
   (15, 293, [0, 1, 2, 3, 4, 5, 6, 7])
 ]
 
-theorem rows1_checked : ∀ row ∈ rows1, AttachmentValid maps Maps.maps row := by
+theorem rows1_checked : ∀ row ∈ rows1, attachCheck (codes.getD · default) 73 Maps.get 2907 row = true := by
   decide +kernel
 
 def rows2 : List Attachment := [
@@ -54,7 +62,7 @@ def rows2 : List Attachment := [
   (23, 2857, [0, 1, 2, 3, 4, 5, 6, 7, 8])
 ]
 
-theorem rows2_checked : ∀ row ∈ rows2, AttachmentValid maps Maps.maps row := by
+theorem rows2_checked : ∀ row ∈ rows2, attachCheck (codes.getD · default) 73 Maps.get 2907 row = true := by
   decide +kernel
 
 def rows3 : List Attachment := [
@@ -68,7 +76,7 @@ def rows3 : List Attachment := [
   (31, 2865, [0, 1, 2, 3, 4, 5, 6, 7, 8])
 ]
 
-theorem rows3_checked : ∀ row ∈ rows3, AttachmentValid maps Maps.maps row := by
+theorem rows3_checked : ∀ row ∈ rows3, attachCheck (codes.getD · default) 73 Maps.get 2907 row = true := by
   decide +kernel
 
 def rows4 : List Attachment := [
@@ -82,7 +90,7 @@ def rows4 : List Attachment := [
   (39, 2873, [0, 1, 2, 3, 4, 5, 6, 7, 8])
 ]
 
-theorem rows4_checked : ∀ row ∈ rows4, AttachmentValid maps Maps.maps row := by
+theorem rows4_checked : ∀ row ∈ rows4, attachCheck (codes.getD · default) 73 Maps.get 2907 row = true := by
   decide +kernel
 
 def rows5 : List Attachment := [
@@ -96,7 +104,7 @@ def rows5 : List Attachment := [
   (47, 2881, [0, 1, 2, 3, 4, 5, 6, 7, 8])
 ]
 
-theorem rows5_checked : ∀ row ∈ rows5, AttachmentValid maps Maps.maps row := by
+theorem rows5_checked : ∀ row ∈ rows5, attachCheck (codes.getD · default) 73 Maps.get 2907 row = true := by
   decide +kernel
 
 def rows6 : List Attachment := [
@@ -110,7 +118,7 @@ def rows6 : List Attachment := [
   (55, 2889, [0, 1, 2, 3, 4, 5, 6, 7, 8])
 ]
 
-theorem rows6_checked : ∀ row ∈ rows6, AttachmentValid maps Maps.maps row := by
+theorem rows6_checked : ∀ row ∈ rows6, attachCheck (codes.getD · default) 73 Maps.get 2907 row = true := by
   decide +kernel
 
 def rows7 : List Attachment := [
@@ -124,7 +132,7 @@ def rows7 : List Attachment := [
   (63, 2897, [0, 1, 2, 3, 4, 5, 6, 7, 8])
 ]
 
-theorem rows7_checked : ∀ row ∈ rows7, AttachmentValid maps Maps.maps row := by
+theorem rows7_checked : ∀ row ∈ rows7, attachCheck (codes.getD · default) 73 Maps.get 2907 row = true := by
   decide +kernel
 
 def rows8 : List Attachment := [
@@ -138,45 +146,49 @@ def rows8 : List Attachment := [
   (71, 2905, [0, 1, 2, 3, 4, 5, 6, 7, 8])
 ]
 
-theorem rows8_checked : ∀ row ∈ rows8, AttachmentValid maps Maps.maps row := by
+theorem rows8_checked : ∀ row ∈ rows8, attachCheck (codes.getD · default) 73 Maps.get 2907 row = true := by
   decide +kernel
 
 def rows9 : List Attachment := [
   (72, 2906, [0, 1, 2, 3, 4, 5, 6, 7, 8])
 ]
 
-theorem rows9_checked : ∀ row ∈ rows9, AttachmentValid maps Maps.maps row := by
+theorem rows9_checked : ∀ row ∈ rows9, attachCheck (codes.getD · default) 73 Maps.get 2907 row = true := by
   decide +kernel
 
 def rows : List Attachment :=
-  rows0 ++
-  rows1 ++
-  rows2 ++
-  rows3 ++
-  rows4 ++
-  rows5 ++
-  rows6 ++
-  rows7 ++
-  rows8 ++
-  rows9
+  rows0 ++ (
+  rows1 ++ (
+  rows2 ++ (
+  rows3 ++ (
+  rows4 ++ (
+  rows5 ++ (
+  rows6 ++ (
+  rows7 ++ (
+  rows8 ++ (
+  rows9)))))))))
 
-theorem rows_checked : ∀ row ∈ rows, AttachmentValid maps Maps.maps row := by
+theorem rows_checked : ∀ row ∈ rows, attachCheck (codes.getD · default) 73 Maps.get 2907 row = true := by
   unfold rows
-  refine List.forall_mem_append.mpr ⟨?_, rows9_checked⟩
-  refine List.forall_mem_append.mpr ⟨?_, rows8_checked⟩
-  refine List.forall_mem_append.mpr ⟨?_, rows7_checked⟩
-  refine List.forall_mem_append.mpr ⟨?_, rows6_checked⟩
-  refine List.forall_mem_append.mpr ⟨?_, rows5_checked⟩
-  refine List.forall_mem_append.mpr ⟨?_, rows4_checked⟩
-  refine List.forall_mem_append.mpr ⟨?_, rows3_checked⟩
-  refine List.forall_mem_append.mpr ⟨?_, rows2_checked⟩
-  refine List.forall_mem_append.mpr ⟨?_, rows1_checked⟩
-  exact rows0_checked
+  refine List.forall_mem_append.mpr ⟨rows0_checked, ?_⟩
+  refine List.forall_mem_append.mpr ⟨rows1_checked, ?_⟩
+  refine List.forall_mem_append.mpr ⟨rows2_checked, ?_⟩
+  refine List.forall_mem_append.mpr ⟨rows3_checked, ?_⟩
+  refine List.forall_mem_append.mpr ⟨rows4_checked, ?_⟩
+  refine List.forall_mem_append.mpr ⟨rows5_checked, ?_⟩
+  refine List.forall_mem_append.mpr ⟨rows6_checked, ?_⟩
+  refine List.forall_mem_append.mpr ⟨rows7_checked, ?_⟩
+  refine List.forall_mem_append.mpr ⟨rows8_checked, ?_⟩
+  exact rows9_checked
 
 theorem rows_indices : rows.map Prod.fst = List.range maps.length := by
   decide +kernel
 
-theorem represented (C : CellComplex.Complex) (hC : C ∈ maps) : Represented Maps.maps C :=
-  attachment_represented rows_indices rows_checked hC
+theorem represented (C : CellComplex.Complex) (hC : C ∈ maps) : Represented Maps.maps C := by
+  rw [maps_eq_codes] at hC
+  exact attachment_represented (source := codes.map Code.toComplex)
+    (target := Maps.codes.map Code.toComplex) (by rw [← maps_eq_codes]; exact rows_indices)
+    (fun row hr => attachCheck_sound (fun _ => rfl) codes_length Maps.get_eq Maps.codes_length
+      (rows_checked row hr)) hC
 
 end Ununfoldability.Vertex.Minima.CellCensusData.Triangulations

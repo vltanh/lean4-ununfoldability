@@ -329,6 +329,7 @@ import all Ununfoldability.Vertex.Minima.CellCensusData.Support.Part88
 import all Ununfoldability.Vertex.Minima.CellCensusData.Support.Part89
 import all Ununfoldability.Vertex.Minima.CellCensusData.Support.Part90
 import all Ununfoldability.Vertex.Minima.CellCensusData.Triangulations
+import all Ununfoldability.Vertex.Minima.CellCode
 import all Ununfoldability.Vertex.Minima.CellComplex
 import all Ununfoldability.Vertex.Minima.CensusCompleteness
 import all Ununfoldability.Vertex.Minima.Certificate
@@ -1316,6 +1317,7 @@ import all Ununfoldability.Vertex.Minima.TriangulationData.Order9Degree8.Branch8
 import all Ununfoldability.Vertex.Minima.TriangulationData.Order9Degree8.Witnesses
 import all Ununfoldability.Vertex.Minima.TriangulationData.Targets
 import all Ununfoldability.Vertex.Minima.TriangulationDegree
+import all Ununfoldability.Vertex.Minima.TriangulationList
 import all Ununfoldability.Vertex.Minima.TriangulationRename
 import all Ununfoldability.Vertex.Minima.TriangulationSearch
 import all Ununfoldability.Vertex.Minimum

@@ -15,21 +15,25 @@ namespace Ununfoldability.Vertex.Minima.TriangulationData.Order7Degree5
 
 open TriangulationSearch
 
-theorem search_checked :
-    check 7 5 (fan 5) (accept targets witnesses 7)
-      10 (fan 5) = true := by
-  refine check_succ_of_children (edge := (1, 2)) (by decide +kernel) ?_
+theorem search_checkedL :
+    checkL 7 5 (fanL 5) (acceptL targets witnesses hints 7)
+      10 (fanL 5) = true := by
+  refine checkL_succ_of_children (edge := (1, 2)) (by decide +kernel) ?_
   intro w
   fin_cases w
-  · exact fun h => ((by decide +kernel :
-      ¬ admissible 7 5 (fan 5) (fan 5) {0, 1, 2}) h).elim
-  · exact fun h => ((by decide +kernel :
-      ¬ admissible 7 5 (fan 5) (fan 5) {1, 1, 2}) h).elim
-  · exact fun h => ((by decide +kernel :
-      ¬ admissible 7 5 (fan 5) (fan 5) {2, 1, 2}) h).elim
+  · exact fun h => absurd h (by decide +kernel)
+  · exact fun h => absurd h (by decide +kernel)
+  · exact fun h => absurd h (by decide +kernel)
   · exact fun _ => search_3_checked
   · exact fun _ => search_4_checked
   · exact fun _ => search_5_checked
   · exact fun _ => search_6_checked
+
+theorem search_checked :
+    check 7 5 (fan 5) (accept targets witnesses 7) 10 (fan 5) = true := by
+  have h := checkL_sound (accept := accept targets witnesses 7) (by decide +kernel)
+    (fun _ hl h => acceptL_sound hl h) 10 (fanL 5) (by decide +kernel)
+    search_checkedL
+  rwa [decodeC_fanL] at h
 
 end Ununfoldability.Vertex.Minima.TriangulationData.Order7Degree5

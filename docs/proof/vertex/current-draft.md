@@ -54,16 +54,20 @@ The public lower theorem takes only an actual surface and its vertex bound.
    `NormalizedStar` construct a maximal-degree star and its cyclic ordering,
    extend its labels to an actual permutation, and transport all search
    predicates. `TriangulationSearch.check_complete` proves the boundary
-   extension search complete. Its literal data have 13 order/degree cases,
-   28,321 partial states, 956 labeled completions, and 73 triangle-complex
-   targets of orders four through nine.
+   extension search complete, and `TriangulationList` replays it on lists of
+   sorted vertex triples, accepting each closed leaf through a listed witness,
+   a vertex with a disconnected link, or its triangle count. Its literal data
+   have 13 order/degree cases, 28,321 partial states, 956 labeled
+   completions, and 73 triangle-complex targets of orders four through nine.
 3. **Return to original faces.** `FanCellMerge` and `FanDeletionPath` remove
    exactly the added diagonals, retaining every original edge and therefore
    three-connectivity. `CellCensusData` covers all 2,907 listed cell maps:
    19,766 deletions have explicit target permutations, and 31,334 blocked
    deletions have explicit separating cuts. Every permutation preserves
-   entire face boundary codes. `CensusCompleteness.surface_cell_census`
-   composes this argument without an external census-completeness premise.
+   entire face boundary codes. `CellCode` checks the permutations and cuts on
+   list presentations of the cell maps.
+   `CensusCompleteness.surface_cell_census` composes this argument without an
+   external census-completeness premise.
 4. **Actual geometry under relabeling.** `BoundaryReindexing` and
    `SurfaceReindexing` preserve each filled region, chart, original boundary,
    and the spherical carrier. `SurfaceReindexingUnfolding` pulls a general

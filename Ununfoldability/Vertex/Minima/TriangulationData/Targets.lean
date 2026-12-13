@@ -1,6 +1,6 @@
 module
 
-public import Ununfoldability.Vertex.Minima.TriangulationCertificate
+public import Ununfoldability.Vertex.Minima.TriangulationList
 
 @[expose] public section
 

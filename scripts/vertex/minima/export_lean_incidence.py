@@ -85,8 +85,8 @@ theorem catalogue_wellFormed (e : Entry) (he : e ∈ Data.catalogue) :
   revert e
   unfold Data.catalogue
 """
-    top += "".join(f"  refine List.forall_mem_append.mpr ⟨?_, {part}.entries_wellFormed⟩\n" for part, _ in reversed(parts[1:]))
-    top += f"  exact {parts[0][0]}.entries_wellFormed\n"
+    top += "".join(f"  refine List.forall_mem_append.mpr ⟨{part}.entries_wellFormed, ?_⟩\n" for part, _ in parts[:-1])
+    top += f"  exact {parts[-1][0]}.entries_wellFormed\n"
     top += """
 /-- The checked numerical incidence data of an arbitrary catalogue entry. -/
 def catalogueCounts (e : Entry) (he : e ∈ Data.catalogue) : IncidenceCounts :=

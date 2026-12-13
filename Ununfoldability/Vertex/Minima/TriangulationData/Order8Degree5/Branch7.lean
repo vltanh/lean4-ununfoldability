@@ -11,148 +11,127 @@ namespace Ununfoldability.Vertex.Minima.TriangulationData.Order8Degree5
 
 open TriangulationSearch
 
-def search_7 : TriangulationSearch.Complex := insert {7, 1, 2} (fan 5)
+def search_7 : List Tri := sort3 7 1 2 :: (fanL 5)
 
-def search_7_3 : TriangulationSearch.Complex := insert {3, 1, 5} (search_7)
+def search_7_3 : List Tri := sort3 3 1 5 :: search_7
 
 theorem search_7_3_checked :
-    check 8 5 (fan 5) (accept targets witnesses 8)
+    checkL 8 5 (fanL 5) (acceptL targets witnesses hints 8)
       10 (search_7_3) = true := by
   decide +kernel
 
-def search_7_4 : TriangulationSearch.Complex := insert {4, 1, 5} (search_7)
+def search_7_4 : List Tri := sort3 4 1 5 :: search_7
 
 theorem search_7_4_checked :
-    check 8 5 (fan 5) (accept targets witnesses 8)
+    checkL 8 5 (fanL 5) (acceptL targets witnesses hints 8)
       10 (search_7_4) = true := by
   decide +kernel
 
-def search_7_6 : TriangulationSearch.Complex := insert {6, 1, 5} (search_7)
+def search_7_6 : List Tri := sort3 6 1 5 :: search_7
 
-def search_7_6_7 : TriangulationSearch.Complex := insert {7, 1, 6} (search_7_6)
+def search_7_6_7 : List Tri := sort3 7 1 6 :: search_7_6
 
-def search_7_6_7_4 : TriangulationSearch.Complex := insert {4, 2, 3} (search_7_6_7)
+def search_7_6_7_4 : List Tri := sort3 4 2 3 :: search_7_6_7
 
 theorem search_7_6_7_4_checked :
-    check 8 5 (fan 5) (accept targets witnesses 8)
+    checkL 8 5 (fanL 5) (acceptL targets witnesses hints 8)
       8 (search_7_6_7_4) = true := by
   decide +kernel
 
-def search_7_6_7_6 : TriangulationSearch.Complex := insert {6, 2, 3} (search_7_6_7)
+def search_7_6_7_6 : List Tri := sort3 6 2 3 :: search_7_6_7
 
 theorem search_7_6_7_6_checked :
-    check 8 5 (fan 5) (accept targets witnesses 8)
+    checkL 8 5 (fanL 5) (acceptL targets witnesses hints 8)
       8 (search_7_6_7_6) = true := by
   decide +kernel
 
-def search_7_6_7_7 : TriangulationSearch.Complex := insert {7, 2, 3} (search_7_6_7)
+def search_7_6_7_7 : List Tri := sort3 7 2 3 :: search_7_6_7
 
 theorem search_7_6_7_7_checked :
-    check 8 5 (fan 5) (accept targets witnesses 8)
+    checkL 8 5 (fanL 5) (acceptL targets witnesses hints 8)
       8 (search_7_6_7_7) = true := by
   decide +kernel
 
 theorem search_7_6_7_checked :
-    check 8 5 (fan 5) (accept targets witnesses 8)
+    checkL 8 5 (fanL 5) (acceptL targets witnesses hints 8)
       9 (search_7_6_7) = true := by
-  refine check_succ_of_children (edge := (2, 3)) (by decide +kernel) ?_
+  refine checkL_succ_of_children (edge := (2, 3)) (by decide +kernel) ?_
   intro w
   fin_cases w
-  · exact fun h => ((by decide +kernel :
-      ¬ admissible 8 5 (fan 5) (search_7_6_7) {0, 2, 3}) h).elim
-  · exact fun h => ((by decide +kernel :
-      ¬ admissible 8 5 (fan 5) (search_7_6_7) {1, 2, 3}) h).elim
-  · exact fun h => ((by decide +kernel :
-      ¬ admissible 8 5 (fan 5) (search_7_6_7) {2, 2, 3}) h).elim
-  · exact fun h => ((by decide +kernel :
-      ¬ admissible 8 5 (fan 5) (search_7_6_7) {3, 2, 3}) h).elim
+  · exact fun h => absurd h (by decide +kernel)
+  · exact fun h => absurd h (by decide +kernel)
+  · exact fun h => absurd h (by decide +kernel)
+  · exact fun h => absurd h (by decide +kernel)
   · exact fun _ => search_7_6_7_4_checked
-  · exact fun h => ((by decide +kernel :
-      ¬ admissible 8 5 (fan 5) (search_7_6_7) {5, 2, 3}) h).elim
+  · exact fun h => absurd h (by decide +kernel)
   · exact fun _ => search_7_6_7_6_checked
   · exact fun _ => search_7_6_7_7_checked
 
 theorem search_7_6_checked :
-    check 8 5 (fan 5) (accept targets witnesses 8)
+    checkL 8 5 (fanL 5) (acceptL targets witnesses hints 8)
       10 (search_7_6) = true := by
-  refine check_succ_of_children (edge := (1, 6)) (by decide +kernel) ?_
+  refine checkL_succ_of_children (edge := (1, 6)) (by decide +kernel) ?_
   intro w
   fin_cases w
-  · exact fun h => ((by decide +kernel :
-      ¬ admissible 8 5 (fan 5) (search_7_6) {0, 1, 6}) h).elim
-  · exact fun h => ((by decide +kernel :
-      ¬ admissible 8 5 (fan 5) (search_7_6) {1, 1, 6}) h).elim
-  · exact fun h => ((by decide +kernel :
-      ¬ admissible 8 5 (fan 5) (search_7_6) {2, 1, 6}) h).elim
-  · exact fun h => ((by decide +kernel :
-      ¬ admissible 8 5 (fan 5) (search_7_6) {3, 1, 6}) h).elim
-  · exact fun h => ((by decide +kernel :
-      ¬ admissible 8 5 (fan 5) (search_7_6) {4, 1, 6}) h).elim
-  · exact fun h => ((by decide +kernel :
-      ¬ admissible 8 5 (fan 5) (search_7_6) {5, 1, 6}) h).elim
-  · exact fun h => ((by decide +kernel :
-      ¬ admissible 8 5 (fan 5) (search_7_6) {6, 1, 6}) h).elim
+  · exact fun h => absurd h (by decide +kernel)
+  · exact fun h => absurd h (by decide +kernel)
+  · exact fun h => absurd h (by decide +kernel)
+  · exact fun h => absurd h (by decide +kernel)
+  · exact fun h => absurd h (by decide +kernel)
+  · exact fun h => absurd h (by decide +kernel)
+  · exact fun h => absurd h (by decide +kernel)
   · exact fun _ => search_7_6_7_checked
 
-def search_7_7 : TriangulationSearch.Complex := insert {7, 1, 5} (search_7)
+def search_7_7 : List Tri := sort3 7 1 5 :: search_7
 
-def search_7_7_4 : TriangulationSearch.Complex := insert {4, 2, 3} (search_7_7)
+def search_7_7_4 : List Tri := sort3 4 2 3 :: search_7_7
 
 theorem search_7_7_4_checked :
-    check 8 5 (fan 5) (accept targets witnesses 8)
+    checkL 8 5 (fanL 5) (acceptL targets witnesses hints 8)
       9 (search_7_7_4) = true := by
   decide +kernel
 
-def search_7_7_6 : TriangulationSearch.Complex := insert {6, 2, 3} (search_7_7)
+def search_7_7_6 : List Tri := sort3 6 2 3 :: search_7_7
 
 theorem search_7_7_6_checked :
-    check 8 5 (fan 5) (accept targets witnesses 8)
+    checkL 8 5 (fanL 5) (acceptL targets witnesses hints 8)
       9 (search_7_7_6) = true := by
   decide +kernel
 
-def search_7_7_7 : TriangulationSearch.Complex := insert {7, 2, 3} (search_7_7)
+def search_7_7_7 : List Tri := sort3 7 2 3 :: search_7_7
 
 theorem search_7_7_7_checked :
-    check 8 5 (fan 5) (accept targets witnesses 8)
+    checkL 8 5 (fanL 5) (acceptL targets witnesses hints 8)
       9 (search_7_7_7) = true := by
   decide +kernel
 
 theorem search_7_7_checked :
-    check 8 5 (fan 5) (accept targets witnesses 8)
+    checkL 8 5 (fanL 5) (acceptL targets witnesses hints 8)
       10 (search_7_7) = true := by
-  refine check_succ_of_children (edge := (2, 3)) (by decide +kernel) ?_
+  refine checkL_succ_of_children (edge := (2, 3)) (by decide +kernel) ?_
   intro w
   fin_cases w
-  · exact fun h => ((by decide +kernel :
-      ¬ admissible 8 5 (fan 5) (search_7_7) {0, 2, 3}) h).elim
-  · exact fun h => ((by decide +kernel :
-      ¬ admissible 8 5 (fan 5) (search_7_7) {1, 2, 3}) h).elim
-  · exact fun h => ((by decide +kernel :
-      ¬ admissible 8 5 (fan 5) (search_7_7) {2, 2, 3}) h).elim
-  · exact fun h => ((by decide +kernel :
-      ¬ admissible 8 5 (fan 5) (search_7_7) {3, 2, 3}) h).elim
+  · exact fun h => absurd h (by decide +kernel)
+  · exact fun h => absurd h (by decide +kernel)
+  · exact fun h => absurd h (by decide +kernel)
+  · exact fun h => absurd h (by decide +kernel)
   · exact fun _ => search_7_7_4_checked
-  · exact fun h => ((by decide +kernel :
-      ¬ admissible 8 5 (fan 5) (search_7_7) {5, 2, 3}) h).elim
+  · exact fun h => absurd h (by decide +kernel)
   · exact fun _ => search_7_7_6_checked
   · exact fun _ => search_7_7_7_checked
 
 theorem search_7_checked :
-    check 8 5 (fan 5) (accept targets witnesses 8)
+    checkL 8 5 (fanL 5) (acceptL targets witnesses hints 8)
       11 (search_7) = true := by
-  refine check_succ_of_children (edge := (1, 5)) (by decide +kernel) ?_
+  refine checkL_succ_of_children (edge := (1, 5)) (by decide +kernel) ?_
   intro w
   fin_cases w
-  · exact fun h => ((by decide +kernel :
-      ¬ admissible 8 5 (fan 5) (search_7) {0, 1, 5}) h).elim
-  · exact fun h => ((by decide +kernel :
-      ¬ admissible 8 5 (fan 5) (search_7) {1, 1, 5}) h).elim
-  · exact fun h => ((by decide +kernel :
-      ¬ admissible 8 5 (fan 5) (search_7) {2, 1, 5}) h).elim
+  · exact fun h => absurd h (by decide +kernel)
+  · exact fun h => absurd h (by decide +kernel)
+  · exact fun h => absurd h (by decide +kernel)
   · exact fun _ => search_7_3_checked
   · exact fun _ => search_7_4_checked
-  · exact fun h => ((by decide +kernel :
-      ¬ admissible 8 5 (fan 5) (search_7) {5, 1, 5}) h).elim
+  · exact fun h => absurd h (by decide +kernel)
   · exact fun _ => search_7_6_checked
   · exact fun _ => search_7_7_checked
 

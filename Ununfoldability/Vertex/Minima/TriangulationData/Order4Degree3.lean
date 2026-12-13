@@ -15,12 +15,20 @@ def witnesses : List LeafWitness := [
   ⟨4, 3, {{0, 1, 2}, {0, 1, 3}, {0, 2, 3}, {1, 2, 3}}, 0, [0, 1, 2, 3]⟩
 ]
 
-theorem witnesses_valid : ∀ w ∈ witnesses, ValidWitness targets w := by
+def hints : List (List Tri × LeafHint) := [
+  ([(1, 2, 3), (0, 1, 2), (0, 2, 3), (0, 1, 3)], .witness 0)
+]
+
+theorem search_checkedL :
+    checkL 4 3 (fanL 3) (acceptL targets witnesses hints 4)
+      4 (fanL 3) = true := by
   decide +kernel
 
 theorem search_checked :
-    check 4 3 (fan 3) (accept targets witnesses 4)
-      4 (fan 3) = true := by
-  decide +kernel
+    check 4 3 (fan 3) (accept targets witnesses 4) 4 (fan 3) = true := by
+  have h := checkL_sound (accept := accept targets witnesses 4) (by decide +kernel)
+    (fun _ hl h => acceptL_sound hl h) 4 (fanL 3) (by decide +kernel)
+    search_checkedL
+  rwa [decodeC_fanL] at h
 
 end Ununfoldability.Vertex.Minima.TriangulationData.Order4Degree3

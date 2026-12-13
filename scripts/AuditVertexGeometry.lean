@@ -16,6 +16,7 @@ import all Ununfoldability.Vertex.Minima.AffineHeight
 import all Ununfoldability.Vertex.Minima.Boundary
 import all Ununfoldability.Vertex.Minima.BoxLookup
 import all Ununfoldability.Vertex.Minima.CellCensusCertificate
+import all Ununfoldability.Vertex.Minima.CellCode
 import all Ununfoldability.Vertex.Minima.CellComplex
 import all Ununfoldability.Vertex.Minima.Certificate
 import all Ununfoldability.Vertex.Minima.CevianGeometry
@@ -48,6 +49,7 @@ import all Ununfoldability.Vertex.Minima.TetrahedralSupport
 import all Ununfoldability.Vertex.Minima.TriangleBarycentric
 import all Ununfoldability.Vertex.Minima.TriangulationCertificate
 import all Ununfoldability.Vertex.Minima.TriangulationDegree
+import all Ununfoldability.Vertex.Minima.TriangulationList
 import all Ununfoldability.Vertex.Minima.TriangulationRename
 import all Ununfoldability.Vertex.Minima.TriangulationSearch
 import all Ununfoldability.Vertex.Noncrossing
@@ -115,6 +117,7 @@ elab "#audit_vertex_geometry" : command => do
     `Ununfoldability.Vertex.Minima.Boundary,
     `Ununfoldability.Vertex.Minima.BoxLookup,
     `Ununfoldability.Vertex.Minima.CellCensusCertificate,
+    `Ununfoldability.Vertex.Minima.CellCode,
     `Ununfoldability.Vertex.Minima.CellComplex,
     `Ununfoldability.Vertex.Minima.Certificate,
     `Ununfoldability.Vertex.Minima.CevianGeometry,
@@ -147,6 +150,7 @@ elab "#audit_vertex_geometry" : command => do
     `Ununfoldability.Vertex.Minima.TriangleBarycentric,
     `Ununfoldability.Vertex.Minima.TriangulationCertificate,
     `Ununfoldability.Vertex.Minima.TriangulationDegree,
+    `Ununfoldability.Vertex.Minima.TriangulationList,
     `Ununfoldability.Vertex.Minima.TriangulationRename,
     `Ununfoldability.Vertex.Minima.TriangulationSearch,
     `Ununfoldability.Vertex.Noncrossing,

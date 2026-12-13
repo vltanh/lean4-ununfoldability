@@ -15,6 +15,7 @@ def fs(xs):
  xs=list(xs)
  return '{'+', '.join(map(str,xs))+'}' if xs else '∅'
 def pair(e):return fs(e)
+def tp(e):return '('+', '.join(map(str,e))+')'
 def face(c):return frozenset(tuple(sorted((a,c[(i+1)%len(c)]))) for i,a in enumerate(c))
 def code(r):return set(range(r['V'])),set(map(tuple,r['edges'])),set(map(face,r['faces']))
 def renamed(C,p):
@@ -38,6 +39,12 @@ def validate(data):
     assert len(removed)<=2 and left and left<=V-removed and right
     assert all(tuple(sorted((u,v))) not in D[1] for u in left for v in right)
 
+def concat(names):
+    """Right-nested concatenation, so that kernel reduction reaches every
+    element through a single append per enclosing part."""
+    return " ++ (\n  ".join(names) + ")" * (len(names) - 1)
+
+
 def header(namespace,imports):
  return 'module\n\n'+''.join('public import '+m+'\n' for m in imports)+'\n@[expose] public section\n\n/-! Literal uncompiled cell-census witnesses. -/\nset_option maxRecDepth 1000000\nset_option maxHeartbeats 0\n\nnamespace '+namespace+'\n\nopen CellComplex\n\n'
 
@@ -50,11 +57,11 @@ def checked_rows(rows, row_type, proposition, batch_size):
         source += f"def {name} : List {row_type} := [\n"
         source += ",\n".join(rows[start:start + batch_size]) + "\n]\n\n"
         source += f"theorem {name}_checked : ∀ row ∈ {name}, {proposition} := by\n  decide +kernel\n\n"
-    source += f"def rows : List {row_type} :=\n  " + " ++\n  ".join(names) + "\n\n"
+    source += f"def rows : List {row_type} :=\n  " + concat(names) + "\n\n"
     source += f"theorem rows_checked : ∀ row ∈ rows, {proposition} := by\n  unfold rows\n"
-    for name in reversed(names[1:]):
-        source += f"  refine List.forall_mem_append.mpr ⟨?_, {name}_checked⟩\n"
-    return source + f"  exact {names[0]}_checked\n\n"
+    for name in names[:-1]:
+        source += f"  refine List.forall_mem_append.mpr ⟨{name}_checked, ?_⟩\n"
+    return source + f"  exact {names[-1]}_checked\n\n"
 
 
 def main():
@@ -64,19 +71,25 @@ def main():
  for start in range(0,len(records),BATCH):
   name=f'Part{start//BATCH:02d}';parts.append(name)
   ns='Ununfoldability.Vertex.Minima.CellCensusData.Maps.'+name
-  s=header(ns,['Ununfoldability.Vertex.Minima.CellCensusCertificate'])
+  s=header(ns,['Ununfoldability.Vertex.Minima.CellCode'])
   rows=[]
   for r in records[start:start+BATCH]:
    V,E,F=code(r)
-   edges=fs(pair(e) for e in sorted(E))
-   faces=fs(fs(pair(e) for e in sorted(f)) for f in sorted(F,key=lambda f:sorted(f)))
-   rows.append(f'  ⟨Finset.range {r["V"]}, {edges}, {faces}⟩')
-  s+='def maps : List CellComplex.Complex := [\n'+',\n'.join(rows)+'\n]\n\nend '+ns+'\n'
+   edges=ls(tp(e) for e in sorted(E))
+   faces=ls(ls(tp(e) for e in sorted(f)) for f in sorted(F,key=lambda f:sorted(f)))
+   rows.append(f'  ⟨{r["V"]}, {edges}, {faces}⟩')
+  s+='def codes : List CellComplex.Code := [\n'+',\n'.join(rows)+'\n]\n\nend '+ns+'\n'
   (DEST/'Maps'/f'{name}.lean').write_text(s)
  ns='Ununfoldability.Vertex.Minima.CellCensusData.Maps'
  s=header(ns,['Ununfoldability.Vertex.Minima.CellCensusData.Maps.'+p for p in parts])
- s+='def maps : List CellComplex.Complex :=\n  '+' ++\n  '.join(p+'.maps' for p in parts)+'\n\n'
- s+='theorem maps_length : maps.length = 2907 := by decide +kernel\n\nend '+ns+'\n'
+ s+='def blocks : List (List CellComplex.Code) :=\n  ['+',\n   '.join(p+'.codes' for p in parts)+']\n\n'
+ s+='def codes : List CellComplex.Code := blocks.flatten\n\n'
+ s+='def maps : List CellComplex.Complex := codes.map CellComplex.Code.toComplex\n\n'
+ s+=f'/-- Map `i`, read from block `i / {BATCH}`. -/\ndef get (i : Nat) : CellComplex.Code := CellComplex.blockGet blocks {BATCH} i\n\n'
+ s+=f'theorem blocks_le : ∀ b ∈ blocks, b.length ≤ {BATCH} := by decide +kernel\n\n'
+ s+=f'theorem blocks_full : ∀ b ∈ blocks.dropLast, b.length = {BATCH} := by decide +kernel\n\n'
+ s+='theorem get_eq (i : Nat) : get i = codes.getD i default :=\n  CellComplex.blockGet_eq (by decide) blocks_le blocks_full i\n\n'
+ s+=f'theorem codes_length : codes.length = {len(records)} := by decide +kernel\n\nend '+ns+'\n'
  (DEST/'Maps.lean').write_text(s)
  for start in range(0,len(records),BATCH):
   name=f'Part{start//BATCH:02d}'
@@ -86,23 +99,24 @@ def main():
   for i,r in enumerate(records[start:start+BATCH],start):
    moves=[]
    for row in r['moves']:
-    e=pair(row[:2])
+    e=tp(row[:2])
     if row[2]==0:w=f'.target {row[3]} {ls(row[4])}'
-    else:w=f'.blocked {fs(row[3:5])} {fs(row[5])}'
+    else:w=f'.blocked {ls(row[3:5])} {ls(row[5])}'
     moves.append(f'({e}, {w})')
    rows.append(f'  ({i}, '+ls(moves)+')')
-  s+=checked_rows(rows, '(Nat × List Move)',
-                  'MovesComplete Maps.maps (Maps.maps.getD row.1 default) row.2', MOVE_CHECK_BATCH)
+  s+=checked_rows(rows, '(Nat × List CodeMove)',
+                  f'movesCheck Maps.get {len(records)} (Maps.get row.1) row.2 = true',
+                  MOVE_CHECK_BATCH)
   s+='end '+ns+'\n'
   (DEST/'Moves'/f'{name}.lean').write_text(s)
  ns='Ununfoldability.Vertex.Minima.CellCensusData'
  s=header(ns,['Ununfoldability.Vertex.Minima.CellCensusData.Moves.'+p for p in parts])
- s+='def rows : List (Nat × List Move) :=\n  '+' ++\n  '.join('Moves.'+p+'.rows' for p in parts)+'\n\n'
- s+='theorem rows_checked (row : Nat × List Move) (hr : row ∈ rows) :\n    MovesComplete Maps.maps (Maps.maps.getD row.1 default) row.2 := by\n  revert row\n  unfold rows\n'
- for p in reversed(parts[1:]):s+=f'  refine List.forall_mem_append.mpr ⟨?_, Moves.{p}.rows_checked⟩\n'
- s+=f'  exact Moves.{parts[0]}.rows_checked\n'
+ s+='def rows : List (Nat × List CodeMove) :=\n  '+concat(['Moves.'+p+'.rows' for p in parts])+'\n\n'
+ s+=f'theorem rows_checked (row : Nat × List CodeMove) (hr : row ∈ rows) :\n    movesCheck Maps.get {len(records)} (Maps.get row.1) row.2 = true := by\n  revert row\n  unfold rows\n'
+ for p in parts[:-1]:s+=f'  refine List.forall_mem_append.mpr ⟨Moves.{p}.rows_checked, ?_⟩\n'
+ s+=f'  exact Moves.{parts[-1]}.rows_checked\n'
  s+='\ntheorem rows_indices : rows.map Prod.fst = List.range Maps.maps.length := by\n  decide +kernel\n\n'
- s+='theorem deletion_closed : ClosedUnderDeletion Maps.maps := by\n  intro C hC D hD\n  obtain ⟨i, hi⟩ := List.mem_iff_get.mp hC\n  have hget : Maps.maps.getD i.val default = C :=\n    (List.getD_eq_get Maps.maps default i).trans hi\n  have himem : i.val ∈ rows.map Prod.fst := by\n    rw [rows_indices]\n    exact List.mem_range.mpr i.isLt\n  obtain ⟨row, hr, heq⟩ := List.mem_map.mp himem\n  have hc := rows_checked row hr\n  rw [heq, hget] at hc\n  exact hc.closed hD\n\n'
+ s+='theorem deletion_closed : ClosedUnderDeletion Maps.maps := by\n  intro C hC D hD\n  obtain ⟨i, hi⟩ := List.mem_iff_get.mp hC\n  have hget : Maps.maps.getD i.val default = C :=\n    (List.getD_eq_get Maps.maps default i).trans hi\n  have himem : i.val ∈ rows.map Prod.fst := by\n    rw [rows_indices]\n    exact List.mem_range.mpr i.isLt\n  obtain ⟨row, hr, heq⟩ := List.mem_map.mp himem\n  have hc := movesCheck_sound Maps.get_eq Maps.codes_length (rows_checked row hr)\n  rw [Maps.get_eq, ← Code.getD_map, heq] at hc\n  change MovesComplete Maps.maps (Maps.maps.getD i.val default) _ at hc\n  rw [hget] at hc\n  exact hc.closed hD\n\n'
  s+='end '+ns+'\n'
  (DEST.parent/'CellCensusData.lean').write_text(s)
  export_attachments(data,parts)
@@ -124,30 +138,36 @@ def export_attachments(data,parts):
    kind,j,p=r['support'];j+=len(old) if kind else 0
    assert renamed(code(r),p)==code(targets[j])
    rows.append(f'  ({i}, {j}, {ls(p)})')
-  s+=checked_rows(rows, 'Attachment', 'AttachmentValid Maps.maps SupportCatalogue.maps row',
+  s+=checked_rows(rows, 'Attachment',
+                  f'attachCheck Maps.get {len(records)} (SupportCatalogue.codes.getD · default) {len(targets)} row = true',
                   ATTACHMENT_CHECK_BATCH)
   s+='end '+ns+'\n'
   (DEST/'Support'/f'{name}.lean').write_text(s)
  ns='Ununfoldability.Vertex.Minima.CellCensusData.Support'
  s=header(ns,['Ununfoldability.Vertex.Minima.CellCensusData.Support.'+p for p in parts])
- s+='def rows : List Attachment :=\n  '+' ++\n  '.join(p+'.rows' for p in parts)+'\n\n'
- s+='theorem rows_checked (row : Attachment) (hr : row ∈ rows) :\n    AttachmentValid Maps.maps SupportCatalogue.maps row := by\n  revert row\n  unfold rows\n'
- for p in reversed(parts[1:]):s+=f'  refine List.forall_mem_append.mpr ⟨?_, {p}.rows_checked⟩\n'
- s+=f'  exact {parts[0]}.rows_checked\n'
+ s+='def rows : List Attachment :=\n  '+concat([p+'.rows' for p in parts])+'\n\n'
+ s+=f'theorem rows_checked (row : Attachment) (hr : row ∈ rows) :\n    attachCheck Maps.get {len(records)} (SupportCatalogue.codes.getD · default) {len(targets)} row = true := by\n  revert row\n  unfold rows\n'
+ for p in parts[:-1]:s+=f'  refine List.forall_mem_append.mpr ⟨{p}.rows_checked, ?_⟩\n'
+ s+=f'  exact {parts[-1]}.rows_checked\n'
  s+='\ntheorem rows_indices : rows.map Prod.fst = List.range Maps.maps.length := by\n  decide +kernel\n\n'
- s+='theorem represented (C : CellComplex.Complex) (hC : C ∈ Maps.maps) :\n    Represented SupportCatalogue.maps C :=\n  attachment_represented rows_indices rows_checked hC\n\nend '+ns+'\n'
+ s+='theorem represented (C : CellComplex.Complex) (hC : C ∈ Maps.maps) :\n    Represented SupportCatalogue.maps C := by\n  rw [SupportCatalogue.maps_eq_codes]\n  exact attachment_represented (source := Maps.codes.map Code.toComplex) rows_indices\n    (fun row hr => attachCheck_sound Maps.get_eq Maps.codes_length (fun _ => rfl)\n      SupportCatalogue.codes_length (rows_checked row hr)) hC\n\nend '+ns+'\n'
  (DEST/'Support.lean').write_text(s)
  ns='Ununfoldability.Vertex.Minima.CellCensusData.Triangulations'
  s=header(ns,['Ununfoldability.Vertex.Minima.CellCensusData.Maps','Ununfoldability.Vertex.Minima.TriangulationData.Targets'])
  s+='def maps : List CellComplex.Complex := TriangulationData.targets.map fun t => ofIncidence t.incidence\n\n'
+ s+='def codes : List CellComplex.Code :=\n  TriangulationData.targets.map fun t => Code.ofIncidence t.incidence\n\n'
+ s+='theorem maps_eq_codes : maps = codes.map Code.toComplex := by\n  simp only [maps, codes, List.map_map, Function.comp_def, Code.toComplex_ofIncidence]\n\n'
  norm=load('minima_normalized_triangulations.json')
+ s+=f'theorem codes_length : codes.length = {len(norm["targets"])} := by decide +kernel\n\n'
  rows=[]
  for i,(t,j) in enumerate(zip(norm['targets'],data['triangulation_targets'])):
   assert code(t)==code(records[j])
   rows.append(f'  ({i}, {j}, {ls(range(t["V"]))})')
- s+=checked_rows(rows, 'Attachment', 'AttachmentValid maps Maps.maps row', ATTACHMENT_CHECK_BATCH)
+ s+=checked_rows(rows, 'Attachment',
+                 f'attachCheck (codes.getD · default) {len(norm["targets"])} Maps.get {len(records)} row = true',
+                 ATTACHMENT_CHECK_BATCH)
  s+='theorem rows_indices : rows.map Prod.fst = List.range maps.length := by\n  decide +kernel\n\n'
- s+='theorem represented (C : CellComplex.Complex) (hC : C ∈ maps) : Represented Maps.maps C :=\n  attachment_represented rows_indices rows_checked hC\n\nend '+ns+'\n'
+ s+='theorem represented (C : CellComplex.Complex) (hC : C ∈ maps) : Represented Maps.maps C := by\n  rw [maps_eq_codes] at hC\n  exact attachment_represented (source := codes.map Code.toComplex)\n    (target := Maps.codes.map Code.toComplex) (by rw [← maps_eq_codes]; exact rows_indices)\n    (fun row hr => attachCheck_sound (fun _ => rfl) codes_length Maps.get_eq Maps.codes_length\n      (rows_checked row hr)) hC\n\nend '+ns+'\n'
  (DEST/'Triangulations.lean').write_text(s)
 
 if __name__=='__main__':main()

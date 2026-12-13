@@ -23,19 +23,19 @@ namespace Ununfoldability.Vertex.Minima.TriangulationData
 open TriangulationSearch
 
 def witnesses : List LeafWitness :=
-  Order4Degree3.witnesses ++
-  Order5Degree4.witnesses ++
-  Order6Degree4.witnesses ++
-  Order6Degree5.witnesses ++
-  Order7Degree5.witnesses ++
-  Order7Degree6.witnesses ++
-  Order8Degree5.witnesses ++
-  Order8Degree6.witnesses ++
-  Order8Degree7.witnesses ++
-  Order9Degree5.witnesses ++
-  Order9Degree6.witnesses ++
-  Order9Degree7.witnesses ++
-  Order9Degree8.witnesses
+  Order4Degree3.witnesses ++ (
+  Order5Degree4.witnesses ++ (
+  Order6Degree4.witnesses ++ (
+  Order6Degree5.witnesses ++ (
+  Order7Degree5.witnesses ++ (
+  Order7Degree6.witnesses ++ (
+  Order8Degree5.witnesses ++ (
+  Order8Degree6.witnesses ++ (
+  Order8Degree7.witnesses ++ (
+  Order9Degree5.witnesses ++ (
+  Order9Degree6.witnesses ++ (
+  Order9Degree7.witnesses ++ (
+  Order9Degree8.witnesses))))))))))))
 
 private def censusOrder (n d : Nat) : Prop :=
     (n = 4 ∧ d = 3) ∨
@@ -77,156 +77,156 @@ theorem normalized_census {n d : Nat} {T : TriangulationSearch.Complex}
       (by decide : 0 < 3) hseed hvalid hclosed hdual hsize hlinks Order4Degree3.search_checked
     refine ⟨w, ?_, hn, hs, hv⟩
     unfold witnesses
-    apply List.mem_append_left _
-    apply List.mem_append_left _
-    apply List.mem_append_left _
-    apply List.mem_append_left _
-    apply List.mem_append_left _
-    apply List.mem_append_left _
-    apply List.mem_append_left _
-    apply List.mem_append_left _
-    apply List.mem_append_left _
-    apply List.mem_append_left _
-    apply List.mem_append_left _
-    apply List.mem_append_left _
-    exact hw
+    exact List.mem_append_left _ hw
   · rcases h with ⟨rfl, rfl⟩
     obtain ⟨w, hw, hn, hs, hv⟩ := checked_normalized_target
       (by decide : 0 < 4) hseed hvalid hclosed hdual hsize hlinks Order5Degree4.search_checked
     refine ⟨w, ?_, hn, hs, hv⟩
     unfold witnesses
-    apply List.mem_append_left _
-    apply List.mem_append_left _
-    apply List.mem_append_left _
-    apply List.mem_append_left _
-    apply List.mem_append_left _
-    apply List.mem_append_left _
-    apply List.mem_append_left _
-    apply List.mem_append_left _
-    apply List.mem_append_left _
-    apply List.mem_append_left _
-    apply List.mem_append_left _
-    exact List.mem_append_right _ hw
+    apply List.mem_append_right _
+    exact List.mem_append_left _ hw
   · rcases h with ⟨rfl, rfl⟩
     obtain ⟨w, hw, hn, hs, hv⟩ := checked_normalized_target
       (by decide : 0 < 4) hseed hvalid hclosed hdual hsize hlinks Order6Degree4.search_checked
     refine ⟨w, ?_, hn, hs, hv⟩
     unfold witnesses
-    apply List.mem_append_left _
-    apply List.mem_append_left _
-    apply List.mem_append_left _
-    apply List.mem_append_left _
-    apply List.mem_append_left _
-    apply List.mem_append_left _
-    apply List.mem_append_left _
-    apply List.mem_append_left _
-    apply List.mem_append_left _
-    apply List.mem_append_left _
-    exact List.mem_append_right _ hw
+    apply List.mem_append_right _
+    apply List.mem_append_right _
+    exact List.mem_append_left _ hw
   · rcases h with ⟨rfl, rfl⟩
     obtain ⟨w, hw, hn, hs, hv⟩ := checked_normalized_target
       (by decide : 0 < 5) hseed hvalid hclosed hdual hsize hlinks Order6Degree5.search_checked
     refine ⟨w, ?_, hn, hs, hv⟩
     unfold witnesses
-    apply List.mem_append_left _
-    apply List.mem_append_left _
-    apply List.mem_append_left _
-    apply List.mem_append_left _
-    apply List.mem_append_left _
-    apply List.mem_append_left _
-    apply List.mem_append_left _
-    apply List.mem_append_left _
-    apply List.mem_append_left _
-    exact List.mem_append_right _ hw
+    apply List.mem_append_right _
+    apply List.mem_append_right _
+    apply List.mem_append_right _
+    exact List.mem_append_left _ hw
   · rcases h with ⟨rfl, rfl⟩
     obtain ⟨w, hw, hn, hs, hv⟩ := checked_normalized_target
       (by decide : 0 < 5) hseed hvalid hclosed hdual hsize hlinks Order7Degree5.search_checked
     refine ⟨w, ?_, hn, hs, hv⟩
     unfold witnesses
-    apply List.mem_append_left _
-    apply List.mem_append_left _
-    apply List.mem_append_left _
-    apply List.mem_append_left _
-    apply List.mem_append_left _
-    apply List.mem_append_left _
-    apply List.mem_append_left _
-    apply List.mem_append_left _
-    exact List.mem_append_right _ hw
+    apply List.mem_append_right _
+    apply List.mem_append_right _
+    apply List.mem_append_right _
+    apply List.mem_append_right _
+    exact List.mem_append_left _ hw
   · rcases h with ⟨rfl, rfl⟩
     obtain ⟨w, hw, hn, hs, hv⟩ := checked_normalized_target
       (by decide : 0 < 6) hseed hvalid hclosed hdual hsize hlinks Order7Degree6.search_checked
     refine ⟨w, ?_, hn, hs, hv⟩
     unfold witnesses
-    apply List.mem_append_left _
-    apply List.mem_append_left _
-    apply List.mem_append_left _
-    apply List.mem_append_left _
-    apply List.mem_append_left _
-    apply List.mem_append_left _
-    apply List.mem_append_left _
-    exact List.mem_append_right _ hw
+    apply List.mem_append_right _
+    apply List.mem_append_right _
+    apply List.mem_append_right _
+    apply List.mem_append_right _
+    apply List.mem_append_right _
+    exact List.mem_append_left _ hw
   · rcases h with ⟨rfl, rfl⟩
     obtain ⟨w, hw, hn, hs, hv⟩ := checked_normalized_target
       (by decide : 0 < 5) hseed hvalid hclosed hdual hsize hlinks Order8Degree5.search_checked
     refine ⟨w, ?_, hn, hs, hv⟩
     unfold witnesses
-    apply List.mem_append_left _
-    apply List.mem_append_left _
-    apply List.mem_append_left _
-    apply List.mem_append_left _
-    apply List.mem_append_left _
-    apply List.mem_append_left _
-    exact List.mem_append_right _ hw
+    apply List.mem_append_right _
+    apply List.mem_append_right _
+    apply List.mem_append_right _
+    apply List.mem_append_right _
+    apply List.mem_append_right _
+    apply List.mem_append_right _
+    exact List.mem_append_left _ hw
   · rcases h with ⟨rfl, rfl⟩
     obtain ⟨w, hw, hn, hs, hv⟩ := checked_normalized_target
       (by decide : 0 < 6) hseed hvalid hclosed hdual hsize hlinks Order8Degree6.search_checked
     refine ⟨w, ?_, hn, hs, hv⟩
     unfold witnesses
-    apply List.mem_append_left _
-    apply List.mem_append_left _
-    apply List.mem_append_left _
-    apply List.mem_append_left _
-    apply List.mem_append_left _
-    exact List.mem_append_right _ hw
+    apply List.mem_append_right _
+    apply List.mem_append_right _
+    apply List.mem_append_right _
+    apply List.mem_append_right _
+    apply List.mem_append_right _
+    apply List.mem_append_right _
+    apply List.mem_append_right _
+    exact List.mem_append_left _ hw
   · rcases h with ⟨rfl, rfl⟩
     obtain ⟨w, hw, hn, hs, hv⟩ := checked_normalized_target
       (by decide : 0 < 7) hseed hvalid hclosed hdual hsize hlinks Order8Degree7.search_checked
     refine ⟨w, ?_, hn, hs, hv⟩
     unfold witnesses
-    apply List.mem_append_left _
-    apply List.mem_append_left _
-    apply List.mem_append_left _
-    apply List.mem_append_left _
-    exact List.mem_append_right _ hw
+    apply List.mem_append_right _
+    apply List.mem_append_right _
+    apply List.mem_append_right _
+    apply List.mem_append_right _
+    apply List.mem_append_right _
+    apply List.mem_append_right _
+    apply List.mem_append_right _
+    apply List.mem_append_right _
+    exact List.mem_append_left _ hw
   · rcases h with ⟨rfl, rfl⟩
     obtain ⟨w, hw, hn, hs, hv⟩ := checked_normalized_target
       (by decide : 0 < 5) hseed hvalid hclosed hdual hsize hlinks Order9Degree5.search_checked
     refine ⟨w, ?_, hn, hs, hv⟩
     unfold witnesses
-    apply List.mem_append_left _
-    apply List.mem_append_left _
-    apply List.mem_append_left _
-    exact List.mem_append_right _ hw
+    apply List.mem_append_right _
+    apply List.mem_append_right _
+    apply List.mem_append_right _
+    apply List.mem_append_right _
+    apply List.mem_append_right _
+    apply List.mem_append_right _
+    apply List.mem_append_right _
+    apply List.mem_append_right _
+    apply List.mem_append_right _
+    exact List.mem_append_left _ hw
   · rcases h with ⟨rfl, rfl⟩
     obtain ⟨w, hw, hn, hs, hv⟩ := checked_normalized_target
       (by decide : 0 < 6) hseed hvalid hclosed hdual hsize hlinks Order9Degree6.search_checked
     refine ⟨w, ?_, hn, hs, hv⟩
     unfold witnesses
-    apply List.mem_append_left _
-    apply List.mem_append_left _
-    exact List.mem_append_right _ hw
+    apply List.mem_append_right _
+    apply List.mem_append_right _
+    apply List.mem_append_right _
+    apply List.mem_append_right _
+    apply List.mem_append_right _
+    apply List.mem_append_right _
+    apply List.mem_append_right _
+    apply List.mem_append_right _
+    apply List.mem_append_right _
+    apply List.mem_append_right _
+    exact List.mem_append_left _ hw
   · rcases h with ⟨rfl, rfl⟩
     obtain ⟨w, hw, hn, hs, hv⟩ := checked_normalized_target
       (by decide : 0 < 7) hseed hvalid hclosed hdual hsize hlinks Order9Degree7.search_checked
     refine ⟨w, ?_, hn, hs, hv⟩
     unfold witnesses
-    apply List.mem_append_left _
-    exact List.mem_append_right _ hw
+    apply List.mem_append_right _
+    apply List.mem_append_right _
+    apply List.mem_append_right _
+    apply List.mem_append_right _
+    apply List.mem_append_right _
+    apply List.mem_append_right _
+    apply List.mem_append_right _
+    apply List.mem_append_right _
+    apply List.mem_append_right _
+    apply List.mem_append_right _
+    apply List.mem_append_right _
+    exact List.mem_append_left _ hw
   · rcases h with ⟨rfl, rfl⟩
     obtain ⟨w, hw, hn, hs, hv⟩ := checked_normalized_target
       (by decide : 0 < 8) hseed hvalid hclosed hdual hsize hlinks Order9Degree8.search_checked
     refine ⟨w, ?_, hn, hs, hv⟩
     unfold witnesses
-    exact List.mem_append_right _ hw
+    apply List.mem_append_right _
+    apply List.mem_append_right _
+    apply List.mem_append_right _
+    apply List.mem_append_right _
+    apply List.mem_append_right _
+    apply List.mem_append_right _
+    apply List.mem_append_right _
+    apply List.mem_append_right _
+    apply List.mem_append_right _
+    apply List.mem_append_right _
+    apply List.mem_append_right _
+    apply List.mem_append_right _
+    exact hw
 
 end Ununfoldability.Vertex.Minima.TriangulationData

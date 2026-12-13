@@ -25,40 +25,95 @@ def complex_source(faces):
     return "{" + ", ".join("{" + ", ".join(map(str, t)) + "}" for t in faces) + "}"
 
 
+def concat(names):
+    """Right-nested concatenation, so that kernel reduction reaches every
+    element through a single append per enclosing part."""
+    return " ++ (\n  ".join(names) + ")" * (len(names) - 1)
+
+
 def replay_shape(n, d, node, name, state):
     """Emit a search step and list the children requiring separate proofs."""
     if node.size <= KERNEL_BATCH_SIZE or node.boundary_edge is None:
         return ["  decide +kernel"], []
     u, v = node.boundary_edge
-    tactics = [f"  refine check_succ_of_children (edge := ({u}, {v})) (by decide +kernel) ?_",
+    tactics = [f"  refine checkL_succ_of_children (edge := ({u}, {v})) (by decide +kernel) ?_",
                "  intro w", "  fin_cases w"]
     children = []
     for w in range(n):
-        triangle = f"{{{w}, {u}, {v}}}"
         if w in node.children:
             child = f"{name}_{w}"
-            children.append((node.children[w], child, triangle))
+            children.append((node.children[w], child, (w, u, v)))
             tactics.append(f"  · exact fun _ => {child}_checked")
         else:
-            tactics.append(
-                "  · exact fun h => ((by decide +kernel :\n"
-                f"      ¬ admissible {n} {d} (fan {d}) ({state}) {triangle}) h).elim"
-            )
+            tactics.append("  · exact fun h => absurd h (by decide +kernel)")
     return tactics, children
 
 
-def replay_theorem(n, d, name, fuel, state, tactics):
-    return (f"theorem {name}_checked :\n"
-            f"    check {n} {d} (fan {d}) (accept targets witnesses {n})\n"
+def replay_theorem(n, d, theorem, fuel, state, tactics):
+    return (f"theorem {theorem} :\n"
+            f"    checkL {n} {d} (fanL {d}) (acceptL targets witnesses hints {n})\n"
             f"      {fuel} ({state}) = true := by\n" + "\n".join(tactics) + "\n\n")
 
 
 def subtree_source(n, d, node, name, fuel, parent, triangle):
     tactics, children = replay_shape(n, d, node, name, name)
-    source = f"def {name} : TriangulationSearch.Complex := insert {triangle} ({parent})\n\n"
+    w, u, v = triangle
+    source = f"def {name} : List Tri := sort3 {w} {u} {v} :: {parent}\n\n"
     for child, child_name, child_triangle in children:
         source += subtree_source(n, d, child, child_name, fuel - 1, name, child_triangle)
-    return source + replay_theorem(n, d, name, fuel, name, tactics)
+    return source + replay_theorem(n, d, f"{name}_checked", fuel, name, tactics)
+
+
+def root_theorem(n, d, fuel):
+    """The finite-set search, obtained from the list replay of the root."""
+    return (f"theorem search_checked :\n"
+            f"    check {n} {d} (fan {d}) (accept targets witnesses {n}) {fuel} (fan {d}) = true := by\n"
+            f"  have h := checkL_sound (accept := accept targets witnesses {n}) (by decide +kernel)\n"
+            f"    (fun _ hl h => acceptL_sound hl h) {fuel} (fanL {d}) (by decide +kernel)\n"
+            f"    search_checkedL\n"
+            f"  rwa [decodeC_fanL] at h\n\n")
+
+
+def link_failure(n, faces):
+    """The first vertex whose link is empty or disconnected."""
+    for v in range(n):
+        link = defaultdict(set)
+        for t in faces:
+            if v in t:
+                a, b = (x for x in t if x != v)
+                link[a].add(b)
+                link[b].add(a)
+        if not link:
+            return v
+        start = min(link)
+        reached, todo = {start}, [start]
+        while todo:
+            u = todo.pop()
+            for w in link[u] - reached:
+                reached.add(w)
+                todo.append(w)
+        if reached != set(link):
+            return v
+    raise ValueError("closed leaf with connected links outside the witness table")
+
+
+def leaf_hints(n, d, rows):
+    """The hint of every closed leaf, keyed by its list in replay order."""
+    leaves = []
+    normalized_search(n, d, SearchNode(), leaves)
+    index = {frozenset(map(tuple, w["faces"])): i for i, w in enumerate(rows)}
+    hints = []
+    for faces in leaves:
+        key = "[" + ", ".join(f"({a}, {b}, {c})" for a, b, c in
+                              list(reversed(faces[d:])) + faces[:d]) + "]"
+        if len(faces) != 2 * n - 4:
+            hint = ".short"
+        elif frozenset(faces) in index:
+            hint = f".witness {index[frozenset(faces)]}"
+        else:
+            hint = f".rejected {link_failure(n, faces)}"
+        hints.append(f"  ({key}, {hint})")
+    return "def hints : List (List Tri × LeafHint) := [\n" + ",\n".join(hints) + "\n]\n\n"
 
 
 def order_module(name, imports, body):
@@ -73,7 +128,7 @@ def main():
     data = json.loads(gzip.decompress(SOURCE.read_bytes()))
     DEST.mkdir(parents=True, exist_ok=True)
     targets = {row["id"]: i for i, row in enumerate(data["targets"])}
-    header = "module\n\npublic import Ununfoldability.Vertex.Minima.TriangulationCertificate\n\n@[expose] public section\n\nnamespace Ununfoldability.Vertex.Minima.TriangulationData\n\nopen TriangulationSearch\n\n"
+    header = "module\n\npublic import Ununfoldability.Vertex.Minima.TriangulationList\n\n@[expose] public section\n\nnamespace Ununfoldability.Vertex.Minima.TriangulationData\n\nopen TriangulationSearch\n\n"
     rows = []
     for row in data["targets"]:
         edges = "[" + ", ".join(f"({u}, {v})" for u, v in row["edges"]) + "]"
@@ -91,10 +146,10 @@ def main():
         for w in rows:
             witnesses.append(f"  ⟨{n}, {d}, {complex_source(w['faces'])}, {targets[w['target']]}, {ls(w['permutation'])}⟩")
         body = "def witnesses : List LeafWitness := [\n" + ",\n".join(witnesses) + "\n]\n\n"
-        body += "theorem witnesses_valid : ∀ w ∈ witnesses, ValidWitness targets w := by\n  decide +kernel\n\n"
+        body += leaf_hints(n, d, rows)
         root = SearchNode()
         normalized_search(n, d, root)
-        state, fuel = f"fan {d}", 2 * n - 4
+        state, fuel = f"fanL {d}", 2 * n - 4
         tactics, children = replay_shape(n, d, root, "search", state)
         imports = ["Targets"]
         if children:
@@ -106,13 +161,14 @@ def main():
             for child, child_name, triangle in children:
                 branch = f"Branch{child_name.rsplit('_', 1)[1]}"
                 imports.append(f"{name}.{branch}")
-                branch_body = subtree_source(n, d, child, child_name, fuel - 1, state, triangle)
+                branch_body = subtree_source(n, d, child, child_name, fuel - 1, f"({state})", triangle)
                 (directory / f"{branch}.lean").write_text(order_module(name, [witness_module], branch_body))
-        body += replay_theorem(n, d, "search", fuel, state, tactics)
+        body += replay_theorem(n, d, "search_checkedL", fuel, state, tactics)
+        body += root_theorem(n, d, fuel)
         (DEST / f"{name}.lean").write_text(order_module(name, imports, body))
     out = "module\n\n" + "".join(f"public import Ununfoldability.Vertex.Minima.TriangulationData.{name}\n" for _, _, name in parts)
     out += "\n@[expose] public section\n\n/-! Exhaustive normalized triangulations of orders four through nine. -/\n\nnamespace Ununfoldability.Vertex.Minima.TriangulationData\n\nopen TriangulationSearch\n\n"
-    out += "def witnesses : List LeafWitness :=\n  " + " ++\n  ".join(name + ".witnesses" for _, _, name in parts) + "\n\n"
+    out += "def witnesses : List LeafWitness :=\n  " + concat([name + ".witnesses" for _, _, name in parts]) + "\n\n"
     out += "private def censusOrder (n d : Nat) : Prop :=\n    "
     out += " ∨\n    ".join(f"(n = {n} ∧ d = {d})" for n, d, _ in parts)
     out += "\n\nprivate instance (n d : Nat) : Decidable (censusOrder n d) := by\n  unfold censusOrder\n  infer_instance\n\n"
@@ -124,9 +180,9 @@ def main():
     for index, (_, d, name) in enumerate(parts):
         out += f"  · rcases h with ⟨rfl, rfl⟩\n    obtain ⟨w, hw, hn, hs, hv⟩ := checked_normalized_target\n      (by decide : 0 < {d}) hseed hvalid hclosed hdual hsize hlinks {name}.search_checked\n"
         out += "    refine ⟨w, ?_, hn, hs, hv⟩\n    unfold witnesses\n"
-        out += "    apply List.mem_append_left _\n" * (len(parts) - index - 1)
-        if index:
-            out += "    exact List.mem_append_right _ hw\n"
+        out += "    apply List.mem_append_right _\n" * index
+        if index < len(parts) - 1:
+            out += "    exact List.mem_append_left _ hw\n"
         else:
             out += "    exact hw\n"
     out += "\nend Ununfoldability.Vertex.Minima.TriangulationData\n"
