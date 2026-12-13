@@ -31,11 +31,9 @@ open Minima
 theorem unfolds_of_vertices_le_nine (S : PolyhedralSurface)
     (h9 : S.incidence.vertices ≤ 9) : HasVertexUnfolding S := by
   obtain ⟨e, he, hiso⟩ := surface_cell_census S h9
-  obtain ⟨rotations, hrotations⟩ := SupportCatalogue.entries_noncrossing e he
-  have hr : IsRotationSystem e.incidence rotations :=
-    ((checkNoncrossingWitnesses_iff e.incidence rotations e.trails).mp hrotations).1
   obtain ⟨T, hT, ⟨hreindex⟩⟩ := exists_surface_reindexing S e.incidence
-    (SupportCatalogue.entries_wellFormed e he) rotations hr hiso
+    (SupportCatalogue.entries_wellFormed e he) e.rotations
+    (SupportCatalogue.entries_covered e he).1 hiso
   exact hreindex.hasVertexUnfolding (catalogue_surface_hasVertexUnfolding e he T hT)
 
 theorem ten_le_vertices (S : PolyhedralSurface) (h : ¬ HasVertexUnfolding S) :

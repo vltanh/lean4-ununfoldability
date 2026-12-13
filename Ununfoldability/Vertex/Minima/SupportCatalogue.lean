@@ -1,6 +1,6 @@
 module
 
-public import Ununfoldability.Vertex.Minima.IncidenceData
+public import Ununfoldability.Vertex.Minima.Data
 public import Ununfoldability.Vertex.Minima.SupplementalData
 public import Ununfoldability.Vertex.Minima.CellComplex
 public import Ununfoldability.Vertex.Minima.CellCensusCertificate
@@ -29,19 +29,13 @@ theorem codes_length : codes.length = 2907 := by
 
 theorem entries_wellFormed (e : Entry) (he : e ∈ entries) : e.incidence.WellFormed := by
   rcases List.mem_append.mp he with h | h
-  · exact IncidenceData.catalogue_wellFormed e h
+  · exact Data.catalogue_wellFormed e h
   · exact SupplementalData.catalogue_wellFormed e h
 
-theorem entries_checked (e : Entry) (he : e ∈ entries) : checkTreeEntry e = true := by
+theorem entries_covered (e : Entry) (he : e ∈ entries) : e.Covered := by
   rcases List.mem_append.mp he with h | h
-  · exact Data.catalogue_checked e h
-  · exact SupplementalData.catalogue_checked e h
-
-theorem entries_noncrossing (e : Entry) (he : e ∈ entries) :
-    ∃ rotations, checkNoncrossingWitnesses e.incidence rotations e.trails = true := by
-  rcases List.mem_append.mp he with h | h
-  · exact Data.catalogue_noncrossing e h
-  · exact SupplementalData.catalogue_noncrossing e h
+  · exact Data.catalogue_covered e h
+  · exact SupplementalData.catalogue_covered e h
 
 theorem represented_entry {C : CellComplex.Complex}
     (h : CellComplex.Represented maps C) :

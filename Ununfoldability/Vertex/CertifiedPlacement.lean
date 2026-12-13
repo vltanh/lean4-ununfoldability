@@ -2,6 +2,7 @@ module
 
 public import Ununfoldability.Vertex.TrailPlacement
 public import Ununfoldability.Vertex.Noncrossing
+public import Ununfoldability.Vertex.Minima.MaskCertificate
 
 @[expose] public section
 
@@ -152,13 +153,11 @@ theorem rigid_connected_placement_of_noncrossing_covered
   · exact False.elim (hcorner hcorner')
   · exact False.elim (hresidual hr)
 
-/-- Direct end-to-end conditional construction from the two actual finite
-checker equalities. The remaining hull, corner, and residual branches are
-explicitly ruled out, rather than assumed sound through a record field. -/
+/-- Direct end-to-end conditional construction from a checked catalogue
+entry. The remaining hull, corner, and residual branches are explicitly
+ruled out. -/
 theorem checked_entry_connected_rigid_placement
-    (e : Entry) (rotations : VertexRotations)
-    (hcheck : checkTreeEntry e = true)
-    (hnc : checkNoncrossingWitnesses e.incidence rotations e.trails = true)
+    (e : Entry) (hcover : e.Covered)
     (a : Assignment) (ha : a ∈ assignments e.incidence)
     (geom : FaceGeometry e.incidence)
     (hm : ModelsGeometricallySupported geom (modelTable e.incidence) a)
@@ -168,11 +167,10 @@ theorem checked_entry_connected_rigid_placement
     (hresidual : a ∉ e.residuals) :
     ∃ (t : Trail) (ht : IsSupportTrail e.incidence (modelTable e.incidence) a t)
       (place : Fin t.length → Plane → Plane),
-      IsRotationSystem e.incidence rotations ∧ NoninterlacingTrail rotations t ∧
+      IsRotationSystem e.incidence e.rotations ∧ NoninterlacingTrail e.rotations t ∧
       IsRigidTrailPlacement ht geom place ∧
       IsConnected (⋃ i, place i '' geom.region (trailFace ht i)) :=
-  rigid_connected_placement_of_noncrossing_covered
-    (checkTreeEntry_noncrossing_sound e rotations hcheck hnc a ha)
+  rigid_connected_placement_of_noncrossing_covered (hcover.2 a ha)
     geom hm hn hc hhull hcorner hresidual
 
 end Minima

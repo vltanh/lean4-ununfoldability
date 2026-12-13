@@ -17,21 +17,23 @@ namespace Ununfoldability.Vertex.Minima.TriangulationData.Order9Degree7
 
 open TriangulationSearch
 
-theorem search_checkedL :
-    checkL 9 7 (fanL 7) (acceptL targets witnesses hints 9)
+theorem search_checkedLF :
+    checkLF 9 7 (fanL 7) (acceptL targets witnessesL hints 9)
       14 (fanL 7) = true := by
-  refine checkL_succ_of_children (edge := (1, 2)) (by decide +kernel) ?_
-  intro w
-  fin_cases w
-  · exact fun h => absurd h (by decide +kernel)
-  · exact fun h => absurd h (by decide +kernel)
-  · exact fun h => absurd h (by decide +kernel)
-  · exact fun _ => search_3_checked
-  · exact fun _ => search_4_checked
-  · exact fun _ => search_5_checked
-  · exact fun _ => search_6_checked
-  · exact fun _ => search_7_checked
-  · exact fun _ => search_8_checked
+  exact checkLF_succ_of_kids (edge := (1, 2)) [3, 4, 5, 6, 7, 8] (by decide +kernel)
+    (List.forall_mem_cons.mpr ⟨search_3_checked,
+      List.forall_mem_cons.mpr ⟨search_4_checked,
+      List.forall_mem_cons.mpr ⟨search_5_checked,
+      List.forall_mem_cons.mpr ⟨search_6_checked,
+      List.forall_mem_cons.mpr ⟨search_7_checked,
+      List.forall_mem_cons.mpr ⟨search_8_checked,
+      List.forall_mem_nil _⟩⟩⟩⟩⟩⟩)
+
+theorem search_checkedL :
+    checkL 9 7 (fanL 7) (acceptL targets witnessesL hints 9)
+      14 (fanL 7) = true := by
+  rw [← checkLF_eq (by decide)]
+  exact search_checkedLF
 
 theorem search_checked :
     check 9 7 (fan 7) (accept targets witnesses 9) 14 (fan 7) = true := by

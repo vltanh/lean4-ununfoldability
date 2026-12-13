@@ -186,99 +186,97 @@ def catalogue : List Entry :=
   Part84.entries ++ (
   Part85.entries)))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
 
-theorem catalogue_checked (e : Entry) (he : e ∈ catalogue) :
-    checkTreeEntry e = true := by
+theorem catalogue_covered (e : Entry) (he : e ∈ catalogue) : e.Covered := by
   revert e
   unfold catalogue
-  refine List.forall_mem_append.mpr ⟨Part00.entries_checked, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part01.entries_checked, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part02.entries_checked, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part03.entries_checked, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part04.entries_checked, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part05.entries_checked, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part06.entries_checked, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part07.entries_checked, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part08.entries_checked, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part09.entries_checked, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part10.entries_checked, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part11.entries_checked, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part12.entries_checked, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part13.entries_checked, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part14.entries_checked, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part15.entries_checked, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part16.entries_checked, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part17.entries_checked, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part18.entries_checked, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part19.entries_checked, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part20.entries_checked, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part21.entries_checked, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part22.entries_checked, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part23.entries_checked, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part24.entries_checked, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part25.entries_checked, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part26.entries_checked, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part27.entries_checked, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part28.entries_checked, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part29.entries_checked, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part30.entries_checked, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part31.entries_checked, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part32.entries_checked, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part33.entries_checked, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part34.entries_checked, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part35.entries_checked, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part36.entries_checked, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part37.entries_checked, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part38.entries_checked, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part39.entries_checked, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part40.entries_checked, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part41.entries_checked, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part42.entries_checked, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part43.entries_checked, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part44.entries_checked, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part45.entries_checked, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part46.entries_checked, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part47.entries_checked, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part48.entries_checked, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part49.entries_checked, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part50.entries_checked, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part51.entries_checked, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part52.entries_checked, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part53.entries_checked, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part54.entries_checked, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part55.entries_checked, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part56.entries_checked, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part57.entries_checked, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part58.entries_checked, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part59.entries_checked, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part60.entries_checked, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part61.entries_checked, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part62.entries_checked, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part63.entries_checked, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part64.entries_checked, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part65.entries_checked, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part66.entries_checked, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part67.entries_checked, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part68.entries_checked, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part69.entries_checked, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part70.entries_checked, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part71.entries_checked, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part72.entries_checked, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part73.entries_checked, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part74.entries_checked, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part75.entries_checked, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part76.entries_checked, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part77.entries_checked, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part78.entries_checked, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part79.entries_checked, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part80.entries_checked, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part81.entries_checked, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part82.entries_checked, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part83.entries_checked, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part84.entries_checked, ?_⟩
-  exact Part85.entries_checked
+  refine List.forall_mem_append.mpr ⟨Part00.entries_covered, ?_⟩
+  refine List.forall_mem_append.mpr ⟨Part01.entries_covered, ?_⟩
+  refine List.forall_mem_append.mpr ⟨Part02.entries_covered, ?_⟩
+  refine List.forall_mem_append.mpr ⟨Part03.entries_covered, ?_⟩
+  refine List.forall_mem_append.mpr ⟨Part04.entries_covered, ?_⟩
+  refine List.forall_mem_append.mpr ⟨Part05.entries_covered, ?_⟩
+  refine List.forall_mem_append.mpr ⟨Part06.entries_covered, ?_⟩
+  refine List.forall_mem_append.mpr ⟨Part07.entries_covered, ?_⟩
+  refine List.forall_mem_append.mpr ⟨Part08.entries_covered, ?_⟩
+  refine List.forall_mem_append.mpr ⟨Part09.entries_covered, ?_⟩
+  refine List.forall_mem_append.mpr ⟨Part10.entries_covered, ?_⟩
+  refine List.forall_mem_append.mpr ⟨Part11.entries_covered, ?_⟩
+  refine List.forall_mem_append.mpr ⟨Part12.entries_covered, ?_⟩
+  refine List.forall_mem_append.mpr ⟨Part13.entries_covered, ?_⟩
+  refine List.forall_mem_append.mpr ⟨Part14.entries_covered, ?_⟩
+  refine List.forall_mem_append.mpr ⟨Part15.entries_covered, ?_⟩
+  refine List.forall_mem_append.mpr ⟨Part16.entries_covered, ?_⟩
+  refine List.forall_mem_append.mpr ⟨Part17.entries_covered, ?_⟩
+  refine List.forall_mem_append.mpr ⟨Part18.entries_covered, ?_⟩
+  refine List.forall_mem_append.mpr ⟨Part19.entries_covered, ?_⟩
+  refine List.forall_mem_append.mpr ⟨Part20.entries_covered, ?_⟩
+  refine List.forall_mem_append.mpr ⟨Part21.entries_covered, ?_⟩
+  refine List.forall_mem_append.mpr ⟨Part22.entries_covered, ?_⟩
+  refine List.forall_mem_append.mpr ⟨Part23.entries_covered, ?_⟩
+  refine List.forall_mem_append.mpr ⟨Part24.entries_covered, ?_⟩
+  refine List.forall_mem_append.mpr ⟨Part25.entries_covered, ?_⟩
+  refine List.forall_mem_append.mpr ⟨Part26.entries_covered, ?_⟩
+  refine List.forall_mem_append.mpr ⟨Part27.entries_covered, ?_⟩
+  refine List.forall_mem_append.mpr ⟨Part28.entries_covered, ?_⟩
+  refine List.forall_mem_append.mpr ⟨Part29.entries_covered, ?_⟩
+  refine List.forall_mem_append.mpr ⟨Part30.entries_covered, ?_⟩
+  refine List.forall_mem_append.mpr ⟨Part31.entries_covered, ?_⟩
+  refine List.forall_mem_append.mpr ⟨Part32.entries_covered, ?_⟩
+  refine List.forall_mem_append.mpr ⟨Part33.entries_covered, ?_⟩
+  refine List.forall_mem_append.mpr ⟨Part34.entries_covered, ?_⟩
+  refine List.forall_mem_append.mpr ⟨Part35.entries_covered, ?_⟩
+  refine List.forall_mem_append.mpr ⟨Part36.entries_covered, ?_⟩
+  refine List.forall_mem_append.mpr ⟨Part37.entries_covered, ?_⟩
+  refine List.forall_mem_append.mpr ⟨Part38.entries_covered, ?_⟩
+  refine List.forall_mem_append.mpr ⟨Part39.entries_covered, ?_⟩
+  refine List.forall_mem_append.mpr ⟨Part40.entries_covered, ?_⟩
+  refine List.forall_mem_append.mpr ⟨Part41.entries_covered, ?_⟩
+  refine List.forall_mem_append.mpr ⟨Part42.entries_covered, ?_⟩
+  refine List.forall_mem_append.mpr ⟨Part43.entries_covered, ?_⟩
+  refine List.forall_mem_append.mpr ⟨Part44.entries_covered, ?_⟩
+  refine List.forall_mem_append.mpr ⟨Part45.entries_covered, ?_⟩
+  refine List.forall_mem_append.mpr ⟨Part46.entries_covered, ?_⟩
+  refine List.forall_mem_append.mpr ⟨Part47.entries_covered, ?_⟩
+  refine List.forall_mem_append.mpr ⟨Part48.entries_covered, ?_⟩
+  refine List.forall_mem_append.mpr ⟨Part49.entries_covered, ?_⟩
+  refine List.forall_mem_append.mpr ⟨Part50.entries_covered, ?_⟩
+  refine List.forall_mem_append.mpr ⟨Part51.entries_covered, ?_⟩
+  refine List.forall_mem_append.mpr ⟨Part52.entries_covered, ?_⟩
+  refine List.forall_mem_append.mpr ⟨Part53.entries_covered, ?_⟩
+  refine List.forall_mem_append.mpr ⟨Part54.entries_covered, ?_⟩
+  refine List.forall_mem_append.mpr ⟨Part55.entries_covered, ?_⟩
+  refine List.forall_mem_append.mpr ⟨Part56.entries_covered, ?_⟩
+  refine List.forall_mem_append.mpr ⟨Part57.entries_covered, ?_⟩
+  refine List.forall_mem_append.mpr ⟨Part58.entries_covered, ?_⟩
+  refine List.forall_mem_append.mpr ⟨Part59.entries_covered, ?_⟩
+  refine List.forall_mem_append.mpr ⟨Part60.entries_covered, ?_⟩
+  refine List.forall_mem_append.mpr ⟨Part61.entries_covered, ?_⟩
+  refine List.forall_mem_append.mpr ⟨Part62.entries_covered, ?_⟩
+  refine List.forall_mem_append.mpr ⟨Part63.entries_covered, ?_⟩
+  refine List.forall_mem_append.mpr ⟨Part64.entries_covered, ?_⟩
+  refine List.forall_mem_append.mpr ⟨Part65.entries_covered, ?_⟩
+  refine List.forall_mem_append.mpr ⟨Part66.entries_covered, ?_⟩
+  refine List.forall_mem_append.mpr ⟨Part67.entries_covered, ?_⟩
+  refine List.forall_mem_append.mpr ⟨Part68.entries_covered, ?_⟩
+  refine List.forall_mem_append.mpr ⟨Part69.entries_covered, ?_⟩
+  refine List.forall_mem_append.mpr ⟨Part70.entries_covered, ?_⟩
+  refine List.forall_mem_append.mpr ⟨Part71.entries_covered, ?_⟩
+  refine List.forall_mem_append.mpr ⟨Part72.entries_covered, ?_⟩
+  refine List.forall_mem_append.mpr ⟨Part73.entries_covered, ?_⟩
+  refine List.forall_mem_append.mpr ⟨Part74.entries_covered, ?_⟩
+  refine List.forall_mem_append.mpr ⟨Part75.entries_covered, ?_⟩
+  refine List.forall_mem_append.mpr ⟨Part76.entries_covered, ?_⟩
+  refine List.forall_mem_append.mpr ⟨Part77.entries_covered, ?_⟩
+  refine List.forall_mem_append.mpr ⟨Part78.entries_covered, ?_⟩
+  refine List.forall_mem_append.mpr ⟨Part79.entries_covered, ?_⟩
+  refine List.forall_mem_append.mpr ⟨Part80.entries_covered, ?_⟩
+  refine List.forall_mem_append.mpr ⟨Part81.entries_covered, ?_⟩
+  refine List.forall_mem_append.mpr ⟨Part82.entries_covered, ?_⟩
+  refine List.forall_mem_append.mpr ⟨Part83.entries_covered, ?_⟩
+  refine List.forall_mem_append.mpr ⟨Part84.entries_covered, ?_⟩
+  exact Part85.entries_covered
 
-theorem catalogue_wellFormed (e : Entry) (he : e ∈ catalogue) :
-    Incidence.WellFormed e.incidence := by
+theorem catalogue_wellFormed (e : Entry) (he : e ∈ catalogue) : e.incidence.WellFormed := by
   revert e
   unfold catalogue
   refine List.forall_mem_append.mpr ⟨Part00.entries_wellFormed, ?_⟩
@@ -368,97 +366,6 @@ theorem catalogue_wellFormed (e : Entry) (he : e ∈ catalogue) :
   refine List.forall_mem_append.mpr ⟨Part84.entries_wellFormed, ?_⟩
   exact Part85.entries_wellFormed
 
-theorem catalogue_noncrossing (e : Entry) (he : e ∈ catalogue) :
-    ∃ rotations, checkNoncrossingWitnesses e.incidence rotations e.trails = true := by
-  revert e
-  unfold catalogue
-  refine List.forall_mem_append.mpr ⟨Part00.entries_noncrossing, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part01.entries_noncrossing, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part02.entries_noncrossing, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part03.entries_noncrossing, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part04.entries_noncrossing, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part05.entries_noncrossing, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part06.entries_noncrossing, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part07.entries_noncrossing, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part08.entries_noncrossing, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part09.entries_noncrossing, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part10.entries_noncrossing, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part11.entries_noncrossing, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part12.entries_noncrossing, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part13.entries_noncrossing, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part14.entries_noncrossing, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part15.entries_noncrossing, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part16.entries_noncrossing, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part17.entries_noncrossing, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part18.entries_noncrossing, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part19.entries_noncrossing, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part20.entries_noncrossing, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part21.entries_noncrossing, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part22.entries_noncrossing, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part23.entries_noncrossing, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part24.entries_noncrossing, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part25.entries_noncrossing, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part26.entries_noncrossing, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part27.entries_noncrossing, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part28.entries_noncrossing, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part29.entries_noncrossing, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part30.entries_noncrossing, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part31.entries_noncrossing, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part32.entries_noncrossing, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part33.entries_noncrossing, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part34.entries_noncrossing, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part35.entries_noncrossing, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part36.entries_noncrossing, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part37.entries_noncrossing, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part38.entries_noncrossing, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part39.entries_noncrossing, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part40.entries_noncrossing, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part41.entries_noncrossing, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part42.entries_noncrossing, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part43.entries_noncrossing, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part44.entries_noncrossing, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part45.entries_noncrossing, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part46.entries_noncrossing, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part47.entries_noncrossing, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part48.entries_noncrossing, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part49.entries_noncrossing, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part50.entries_noncrossing, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part51.entries_noncrossing, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part52.entries_noncrossing, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part53.entries_noncrossing, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part54.entries_noncrossing, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part55.entries_noncrossing, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part56.entries_noncrossing, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part57.entries_noncrossing, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part58.entries_noncrossing, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part59.entries_noncrossing, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part60.entries_noncrossing, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part61.entries_noncrossing, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part62.entries_noncrossing, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part63.entries_noncrossing, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part64.entries_noncrossing, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part65.entries_noncrossing, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part66.entries_noncrossing, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part67.entries_noncrossing, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part68.entries_noncrossing, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part69.entries_noncrossing, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part70.entries_noncrossing, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part71.entries_noncrossing, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part72.entries_noncrossing, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part73.entries_noncrossing, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part74.entries_noncrossing, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part75.entries_noncrossing, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part76.entries_noncrossing, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part77.entries_noncrossing, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part78.entries_noncrossing, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part79.entries_noncrossing, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part80.entries_noncrossing, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part81.entries_noncrossing, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part82.entries_noncrossing, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part83.entries_noncrossing, ?_⟩
-  refine List.forall_mem_append.mpr ⟨Part84.entries_noncrossing, ?_⟩
-  exact Part85.entries_noncrossing
-
 theorem catalogue_size : catalogue.length = 1374 := by decide +kernel
 
 /-- This is the unique explicit residual in the supplemental replay. -/
@@ -468,21 +375,9 @@ theorem cube_residuals : cube.residuals = [[4, 4, 4, 4, 4, 4]] := by decide +ker
 
 theorem only_cube_residual (e : Entry) (he : e ∈ catalogue)
     (a : Assignment) (ha : a ∈ e.residuals) :
-    e = cube ∧ a = [4, 4, 4, 4, 4, 4] := by
+    e.incidence = cube.incidence ∧ a = [4, 4, 4, 4, 4, 4] := by
   have h : ∀ e ∈ catalogue, ∀ a ∈ e.residuals,
-      e = cube ∧ a = [4, 4, 4, 4, 4, 4] := by decide +kernel
+      e.incidence = cube.incidence ∧ a = [4, 4, 4, 4, 4, 4] := by decide +kernel
   exact h e he a ha
-
-theorem catalogue_covered (e : Entry) (he : e ∈ catalogue)
-    (a : Assignment) (ha : a ∈ assignments e.incidence) :
-    Covered e.incidence e.residuals a :=
-  checkTreeEntry_sound e (catalogue_checked e he) a ha
-
-theorem catalogue_noncrossing_covered (e : Entry) (he : e ∈ catalogue)
-    (a : Assignment) (ha : a ∈ assignments e.incidence) :
-    ∃ rotations, NoncrossingCovered e.incidence rotations e.residuals a := by
-  obtain ⟨rotations, hnc⟩ := catalogue_noncrossing e he
-  exact ⟨rotations, checkTreeEntry_noncrossing_sound e rotations
-    (catalogue_checked e he) hnc a ha⟩
 
 end Ununfoldability.Vertex.Minima.SupplementalData

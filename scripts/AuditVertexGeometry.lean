@@ -14,7 +14,6 @@ import all Ununfoldability.Vertex.ExposedVertices
 import all Ununfoldability.Vertex.HullSideSupport
 import all Ununfoldability.Vertex.Minima.AffineHeight
 import all Ununfoldability.Vertex.Minima.Boundary
-import all Ununfoldability.Vertex.Minima.BoxLookup
 import all Ununfoldability.Vertex.Minima.CellCensusCertificate
 import all Ununfoldability.Vertex.Minima.CellCode
 import all Ununfoldability.Vertex.Minima.CellComplex
@@ -22,20 +21,23 @@ import all Ununfoldability.Vertex.Minima.Certificate
 import all Ununfoldability.Vertex.Minima.CevianGeometry
 import all Ununfoldability.Vertex.Minima.CornerExclusion
 import all Ununfoldability.Vertex.Minima.Counts
-import all Ununfoldability.Vertex.Minima.DecisionCertificate
-import all Ununfoldability.Vertex.Minima.DecisionDomain
 import all Ununfoldability.Vertex.Minima.FanConnectivity
 import all Ununfoldability.Vertex.Minima.FanEdgeIncidence
 import all Ununfoldability.Vertex.Minima.FanLinks
+import all Ununfoldability.Vertex.Minima.FastIncidence
 import all Ununfoldability.Vertex.Minima.GeometricModel
 import all Ununfoldability.Vertex.Minima.GeometricPlacement
 import all Ununfoldability.Vertex.Minima.HullCardinality
 import all Ununfoldability.Vertex.Minima.HullExclusion
 import all Ununfoldability.Vertex.Minima.HullGeometry
 import all Ununfoldability.Vertex.Minima.Incidence
+import all Ununfoldability.Vertex.Minima.KeyMask
 import all Ununfoldability.Vertex.Minima.IncidenceFan
+import all Ununfoldability.Vertex.Minima.MaskCertificate
 import all Ununfoldability.Vertex.Minima.ModelCompleteness
 import all Ununfoldability.Vertex.Minima.PentagonBand
+import all Ununfoldability.Vertex.Minima.PositionalModels
+import all Ununfoldability.Vertex.Minima.PositionalTables
 import all Ununfoldability.Vertex.Minima.QuadrilateralCoplanarity
 import all Ununfoldability.Vertex.Minima.QuadrilateralRefinement
 import all Ununfoldability.Vertex.Minima.RealizedHulls
@@ -97,7 +99,7 @@ namespace, so private declarations and generated auxiliaries are included.
 
 Only Lean's standard `propext`, `Classical.choice`, and `Quot.sound` axioms are
 allowed. This rejects admitted proofs and custom axioms. The audit deliberately
-excludes the generated support, incidence, and residual data, as well as the
+excludes the generated support and residual data, as well as the
 `Residuals` wrapper that imports them; their replay is audited separately.
 -/
 
@@ -115,7 +117,6 @@ elab "#audit_vertex_geometry" : command => do
     `Ununfoldability.Vertex.HullSideSupport,
     `Ununfoldability.Vertex.Minima.AffineHeight,
     `Ununfoldability.Vertex.Minima.Boundary,
-    `Ununfoldability.Vertex.Minima.BoxLookup,
     `Ununfoldability.Vertex.Minima.CellCensusCertificate,
     `Ununfoldability.Vertex.Minima.CellCode,
     `Ununfoldability.Vertex.Minima.CellComplex,
@@ -123,20 +124,23 @@ elab "#audit_vertex_geometry" : command => do
     `Ununfoldability.Vertex.Minima.CevianGeometry,
     `Ununfoldability.Vertex.Minima.CornerExclusion,
     `Ununfoldability.Vertex.Minima.Counts,
-    `Ununfoldability.Vertex.Minima.DecisionCertificate,
-    `Ununfoldability.Vertex.Minima.DecisionDomain,
     `Ununfoldability.Vertex.Minima.FanConnectivity,
     `Ununfoldability.Vertex.Minima.FanEdgeIncidence,
     `Ununfoldability.Vertex.Minima.FanLinks,
+    `Ununfoldability.Vertex.Minima.FastIncidence,
     `Ununfoldability.Vertex.Minima.GeometricModel,
     `Ununfoldability.Vertex.Minima.GeometricPlacement,
     `Ununfoldability.Vertex.Minima.HullCardinality,
     `Ununfoldability.Vertex.Minima.HullExclusion,
     `Ununfoldability.Vertex.Minima.HullGeometry,
     `Ununfoldability.Vertex.Minima.Incidence,
+    `Ununfoldability.Vertex.Minima.KeyMask,
     `Ununfoldability.Vertex.Minima.IncidenceFan,
+    `Ununfoldability.Vertex.Minima.MaskCertificate,
     `Ununfoldability.Vertex.Minima.ModelCompleteness,
     `Ununfoldability.Vertex.Minima.PentagonBand,
+    `Ununfoldability.Vertex.Minima.PositionalModels,
+    `Ununfoldability.Vertex.Minima.PositionalTables,
     `Ununfoldability.Vertex.Minima.QuadrilateralCoplanarity,
     `Ununfoldability.Vertex.Minima.QuadrilateralRefinement,
     `Ununfoldability.Vertex.Minima.RealizedHulls,

@@ -14,7 +14,7 @@ open TriangulationSearch
 def search_4 : List Tri := sort3 4 1 2 :: (fanL 5)
 
 theorem search_4_checked :
-    checkL 9 5 (fanL 5) (acceptL targets witnesses hints 9)
+    checkLF 9 5 (fanL 5) (acceptL targets witnessesL hints 9)
       13 (search_4) = true := by
   decide +kernel
 

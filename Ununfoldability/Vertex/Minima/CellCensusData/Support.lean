@@ -196,7 +196,7 @@ def rows : List Attachment :=
   Part90.rows))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
 
 theorem rows_checked (row : Attachment) (hr : row ∈ rows) :
-    attachCheck Maps.get 2907 (SupportCatalogue.codes.getD · default) 2907 row = true := by
+    attachCheck Maps.get 2907 Catalogue.get 2907 row = true := by
   revert row
   unfold rows
   refine List.forall_mem_append.mpr ⟨Part00.rows_checked, ?_⟩
@@ -298,7 +298,7 @@ theorem represented (C : CellComplex.Complex) (hC : C ∈ Maps.maps) :
     Represented SupportCatalogue.maps C := by
   rw [SupportCatalogue.maps_eq_codes]
   exact attachment_represented (source := Maps.codes.map Code.toComplex) rows_indices
-    (fun row hr => attachCheck_sound Maps.get_eq Maps.codes_length (fun _ => rfl)
+    (fun row hr => attachCheck_sound Maps.get_eq Maps.codes_length Catalogue.get_eq
       SupportCatalogue.codes_length (rows_checked row hr)) hC
 
 end Ununfoldability.Vertex.Minima.CellCensusData.Support

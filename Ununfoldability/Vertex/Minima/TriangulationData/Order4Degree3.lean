@@ -11,18 +11,26 @@ namespace Ununfoldability.Vertex.Minima.TriangulationData.Order4Degree3
 
 open TriangulationSearch
 
-def witnesses : List LeafWitness := [
-  ⟨4, 3, {{0, 1, 2}, {0, 1, 3}, {0, 2, 3}, {1, 2, 3}}, 0, [0, 1, 2, 3]⟩
+def witnessesL : List LeafWitnessL := [
+  ⟨4, 3, [(0, 1, 2), (0, 1, 3), (0, 2, 3), (1, 2, 3)], 0, [0, 1, 2, 3]⟩
 ]
+
+def witnesses : List LeafWitness := witnessesL.map LeafWitnessL.toWitness
 
 def hints : List (List Tri × LeafHint) := [
   ([(1, 2, 3), (0, 1, 2), (0, 2, 3), (0, 1, 3)], .witness 0)
 ]
 
-theorem search_checkedL :
-    checkL 4 3 (fanL 3) (acceptL targets witnesses hints 4)
+theorem search_checkedLF :
+    checkLF 4 3 (fanL 3) (acceptL targets witnessesL hints 4)
       4 (fanL 3) = true := by
   decide +kernel
+
+theorem search_checkedL :
+    checkL 4 3 (fanL 3) (acceptL targets witnessesL hints 4)
+      4 (fanL 3) = true := by
+  rw [← checkLF_eq (by decide)]
+  exact search_checkedLF
 
 theorem search_checked :
     check 4 3 (fan 3) (accept targets witnesses 4) 4 (fan 3) = true := by

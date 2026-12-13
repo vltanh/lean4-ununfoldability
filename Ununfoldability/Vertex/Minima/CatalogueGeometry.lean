@@ -97,7 +97,7 @@ theorem conservative_residual_supported (i : Fin 29) (S : PolyhedralSurface)
       have heq := hsame f'
       exact heq ▸ (hbm f).2
 
-/-- An actual surface with any of the 2,907 listed incidence structures
+/-- An actual surface with any of the listed incidence structures
 has a supported noncrossing trail. All model choices and all residual
 geometric alternatives are constructed inside the theorem. -/
 theorem catalogue_surface_supported (e : Entry) (he : e ∈ SupportCatalogue.entries)
@@ -106,13 +106,10 @@ theorem catalogue_surface_supported (e : Entry) (he : e ∈ SupportCatalogue.ent
   obtain ⟨a, ha, hmodels⟩ := exists_realized_strict_assignment_of_simple_boundaries
     S.geometry (fun f => (S.polygon f).simple_boundary) (surface_face_hull S)
   have hae : a ∈ assignments e.incidence := by simpa only [hinc] using ha
-  obtain ⟨rotations, hnc⟩ := SupportCatalogue.entries_noncrossing e he
-  have hcover := checkTreeEntry_noncrossing_sound e rotations
-    (SupportCatalogue.entries_checked e he) hnc a hae
-  rcases hcover with htrail | hhull | hcorner | hresidual
+  rcases (SupportCatalogue.entries_covered e he).2 a hae with htrail | hhull | hcorner | hresidual
   · obtain ⟨t, ht⟩ := htrail
     have htable : modelTable S.incidence = modelTable e.incidence := by rw [hinc]
-    refine ⟨modelTable e.incidence, a, rotations, t, ?_, ?_⟩
+    refine ⟨modelTable e.incidence, a, e.rotations, t, ?_, ?_⟩
     · rw [hinc]
       exact ht
     · simpa only [htable] using
@@ -136,8 +133,7 @@ theorem catalogue_surface_supported (e : Entry) (he : e ∈ SupportCatalogue.ent
       · simpa only [hoa] using ha
       · simpa only [hoa] using hmodels
     · obtain ⟨hecube, haoriginal⟩ := SupplementalData.only_cube_residual e hsupplemental a hresidual
-      have hg : S.incidence = CubeCompletion.entry.incidence :=
-        hinc.trans (congrArg Entry.incidence hecube)
+      have hg : S.incidence = CubeCompletion.entry.incidence := hinc.trans hecube
       have haoriginal' : a = CubeCompletion.original := haoriginal
       have htable : modelTable S.incidence = modelTable CubeCompletion.entry.incidence := by
         rw [hg]

@@ -3,6 +3,7 @@
 
 import gzip
 import json
+import re
 from collections import defaultdict
 from pathlib import Path
 
@@ -14,7 +15,7 @@ SOURCE = ROOT / "data/vertex/minima/minima_normalized_triangulations.json.gz"
 DEST = ROOT / "Ununfoldability/Vertex/Minima/TriangulationData"
 MODULE_ROOT = "Ununfoldability.Vertex.Minima.TriangulationData"
 # Limit kernel reduction to subtrees small enough to replay independently.
-KERNEL_BATCH_SIZE = 12
+KERNEL_BATCH_SIZE = 200
 
 
 def ls(items):
@@ -36,22 +37,19 @@ def replay_shape(n, d, node, name, state):
     if node.size <= KERNEL_BATCH_SIZE or node.boundary_edge is None:
         return ["  decide +kernel"], []
     u, v = node.boundary_edge
-    tactics = [f"  refine checkL_succ_of_children (edge := ({u}, {v})) (by decide +kernel) ?_",
-               "  intro w", "  fin_cases w"]
-    children = []
-    for w in range(n):
-        if w in node.children:
-            child = f"{name}_{w}"
-            children.append((node.children[w], child, (w, u, v)))
-            tactics.append(f"  · exact fun _ => {child}_checked")
-        else:
-            tactics.append("  · exact fun h => absurd h (by decide +kernel)")
+    kids = [w for w in range(n) if w in node.children]
+    children = [(node.children[w], f"{name}_{w}", (w, u, v)) for w in kids]
+    proof = "List.forall_mem_nil _"
+    for _, child, _ in reversed(children):
+        proof = f"List.forall_mem_cons.mpr ⟨{child}_checked,\n      {proof}⟩"
+    tactics = [f"  exact checkLF_succ_of_kids (edge := ({u}, {v})) {ls(kids)} (by decide +kernel)",
+               f"    ({proof})"]
     return tactics, children
 
 
 def replay_theorem(n, d, theorem, fuel, state, tactics):
     return (f"theorem {theorem} :\n"
-            f"    checkL {n} {d} (fanL {d}) (acceptL targets witnesses hints {n})\n"
+            f"    checkLF {n} {d} (fanL {d}) (acceptL targets witnessesL hints {n})\n"
             f"      {fuel} ({state}) = true := by\n" + "\n".join(tactics) + "\n\n")
 
 
@@ -75,7 +73,8 @@ def root_theorem(n, d, fuel):
 
 
 def link_failure(n, faces):
-    """The first vertex whose link is empty or disconnected."""
+    """The first vertex whose link is empty or disconnected, with the
+    neighbors reached from its least neighbor as a bit mask."""
     for v in range(n):
         link = defaultdict(set)
         for t in faces:
@@ -84,7 +83,7 @@ def link_failure(n, faces):
                 link[a].add(b)
                 link[b].add(a)
         if not link:
-            return v
+            return v, 0
         start = min(link)
         reached, todo = {start}, [start]
         while todo:
@@ -93,7 +92,7 @@ def link_failure(n, faces):
                 reached.add(w)
                 todo.append(w)
         if reached != set(link):
-            return v
+            return v, sum(1 << w for w in reached)
     raise ValueError("closed leaf with connected links outside the witness table")
 
 
@@ -111,7 +110,7 @@ def leaf_hints(n, d, rows):
         elif frozenset(faces) in index:
             hint = f".witness {index[frozenset(faces)]}"
         else:
-            hint = f".rejected {link_failure(n, faces)}"
+            hint = ".rejected {} {}".format(*link_failure(n, faces))
         hints.append(f"  ({key}, {hint})")
     return "def hints : List (List Tri × LeafHint) := [\n" + ",\n".join(hints) + "\n]\n\n"
 
@@ -139,13 +138,16 @@ def main():
     for w in data["witnesses"]:
         groups[w["n"], w["d"]].append(w)
     parts = []
+    written = set()
     for (n, d), rows in sorted(groups.items()):
         name = f"Order{n}Degree{d}"
         parts.append((n, d, name))
         witnesses = []
         for w in rows:
-            witnesses.append(f"  ⟨{n}, {d}, {complex_source(w['faces'])}, {targets[w['target']]}, {ls(w['permutation'])}⟩")
-        body = "def witnesses : List LeafWitness := [\n" + ",\n".join(witnesses) + "\n]\n\n"
+            source = ", ".join("({}, {}, {})".format(*sorted(t)) for t in w["faces"])
+            witnesses.append(f"  ⟨{n}, {d}, [{source}], {targets[w['target']]}, {ls(w['permutation'])}⟩")
+        body = "def witnessesL : List LeafWitnessL := [\n" + ",\n".join(witnesses) + "\n]\n\n"
+        body += "def witnesses : List LeafWitness := witnessesL.map LeafWitnessL.toWitness\n\n"
         body += leaf_hints(n, d, rows)
         root = SearchNode()
         normalized_search(n, d, root)
@@ -157,15 +159,30 @@ def main():
             directory.mkdir(exist_ok=True)
             witness_module = f"{name}.Witnesses"
             (directory / "Witnesses.lean").write_text(order_module(name, imports, body))
+            written.add(directory / "Witnesses.lean")
             imports, body = [witness_module], ""
             for child, child_name, triangle in children:
                 branch = f"Branch{child_name.rsplit('_', 1)[1]}"
                 imports.append(f"{name}.{branch}")
                 branch_body = subtree_source(n, d, child, child_name, fuel - 1, f"({state})", triangle)
                 (directory / f"{branch}.lean").write_text(order_module(name, [witness_module], branch_body))
-        body += replay_theorem(n, d, "search_checkedL", fuel, state, tactics)
+                written.add(directory / f"{branch}.lean")
+        body += replay_theorem(n, d, "search_checkedLF", fuel, state, tactics)
+        body += (f"theorem search_checkedL :\n"
+                 f"    checkL {n} {d} (fanL {d}) (acceptL targets witnessesL hints {n})\n"
+                 f"      {fuel} ({state}) = true := by\n"
+                 f"  rw [← checkLF_eq (by decide)]\n"
+                 f"  exact search_checkedLF\n\n")
         body += root_theorem(n, d, fuel)
         (DEST / f"{name}.lean").write_text(order_module(name, imports, body))
+    # Generated branch files that the current replay no longer uses are removed.
+    for path in DEST.glob("*/*.lean"):
+        if path not in written:
+            assert re.fullmatch(r"(?:Branch\d+|Witnesses)\.lean", path.name), path
+            path.unlink()
+    for directory in DEST.iterdir():
+        if directory.is_dir() and not any(directory.iterdir()):
+            directory.rmdir()
     out = "module\n\n" + "".join(f"public import Ununfoldability.Vertex.Minima.TriangulationData.{name}\n" for _, _, name in parts)
     out += "\n@[expose] public section\n\n/-! Exhaustive normalized triangulations of orders four through nine. -/\n\nnamespace Ununfoldability.Vertex.Minima.TriangulationData\n\nopen TriangulationSearch\n\n"
     out += "def witnesses : List LeafWitness :=\n  " + concat([name + ".witnesses" for _, _, name in parts]) + "\n\n"

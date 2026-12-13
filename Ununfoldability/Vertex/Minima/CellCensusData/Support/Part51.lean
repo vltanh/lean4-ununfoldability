@@ -1,7 +1,7 @@
 module
 
 public import Ununfoldability.Vertex.Minima.CellCensusData.Maps
-public import Ununfoldability.Vertex.Minima.SupportCatalogue
+public import Ununfoldability.Vertex.Minima.CellCensusData.Catalogue
 
 @[expose] public section
 
@@ -24,7 +24,7 @@ def rows0 : List Attachment := [
   (1639, 1947, [0, 1, 2, 3, 4, 5, 6, 7, 8])
 ]
 
-theorem rows0_checked : ∀ row ∈ rows0, attachCheck Maps.get 2907 (SupportCatalogue.codes.getD · default) 2907 row = true := by
+theorem rows0_checked : ∀ row ∈ rows0, attachCheck Maps.get 2907 Catalogue.get 2907 row = true := by
   decide +kernel
 
 def rows1 : List Attachment := [
@@ -38,7 +38,7 @@ def rows1 : List Attachment := [
   (1647, 1189, [0, 1, 2, 3, 4, 5, 6, 7, 8])
 ]
 
-theorem rows1_checked : ∀ row ∈ rows1, attachCheck Maps.get 2907 (SupportCatalogue.codes.getD · default) 2907 row = true := by
+theorem rows1_checked : ∀ row ∈ rows1, attachCheck Maps.get 2907 Catalogue.get 2907 row = true := by
   decide +kernel
 
 def rows2 : List Attachment := [
@@ -52,7 +52,7 @@ def rows2 : List Attachment := [
   (1655, 1166, [0, 1, 2, 3, 4, 5, 6, 7, 8])
 ]
 
-theorem rows2_checked : ∀ row ∈ rows2, attachCheck Maps.get 2907 (SupportCatalogue.codes.getD · default) 2907 row = true := by
+theorem rows2_checked : ∀ row ∈ rows2, attachCheck Maps.get 2907 Catalogue.get 2907 row = true := by
   decide +kernel
 
 def rows3 : List Attachment := [
@@ -66,7 +66,7 @@ def rows3 : List Attachment := [
   (1663, 1952, [0, 1, 2, 3, 4, 5, 6, 7, 8])
 ]
 
-theorem rows3_checked : ∀ row ∈ rows3, attachCheck Maps.get 2907 (SupportCatalogue.codes.getD · default) 2907 row = true := by
+theorem rows3_checked : ∀ row ∈ rows3, attachCheck Maps.get 2907 Catalogue.get 2907 row = true := by
   decide +kernel
 
 def rows : List Attachment :=
@@ -75,7 +75,7 @@ def rows : List Attachment :=
   rows2 ++ (
   rows3)))
 
-theorem rows_checked : ∀ row ∈ rows, attachCheck Maps.get 2907 (SupportCatalogue.codes.getD · default) 2907 row = true := by
+theorem rows_checked : ∀ row ∈ rows, attachCheck Maps.get 2907 Catalogue.get 2907 row = true := by
   unfold rows
   refine List.forall_mem_append.mpr ⟨rows0_checked, ?_⟩
   refine List.forall_mem_append.mpr ⟨rows1_checked, ?_⟩

@@ -55,8 +55,9 @@ The public lower theorem takes only an actual surface and its vertex bound.
    extend its labels to an actual permutation, and transport all search
    predicates. `TriangulationSearch.check_complete` proves the boundary
    extension search complete, and `TriangulationList` replays it on lists of
-   sorted vertex triples, accepting each closed leaf through a listed witness,
-   a vertex with a disconnected link, or its triangle count. Its literal data
+   sorted vertex triples, reading edge and neighbor counts from bit masks and
+   accepting each closed leaf through a listed witness, a vertex with a
+   disconnected link, or its triangle count. Its literal data
    have 13 order/degree cases, 28,321 partial states, 956 labeled
    completions, and 73 triangle-complex targets of orders four through nine.
 3. **Return to original faces.** `FanCellMerge` and `FanDeletionPath` remove
@@ -65,7 +66,8 @@ The public lower theorem takes only an actual surface and its vertex bound.
    19,766 deletions have explicit target permutations, and 31,334 blocked
    deletions have explicit separating cuts. Every permutation preserves
    entire face boundary codes. `CellCode` checks the permutations and cuts on
-   list presentations of the cell maps.
+   list presentations of the cell maps and compares the renamed maps through
+   bit masks of their edge keys.
    `CensusCompleteness.surface_cell_census` composes this argument without an
    external census-completeness premise.
 4. **Actual geometry under relabeling.** `BoundaryReindexing` and
@@ -87,7 +89,12 @@ The public lower theorem takes only an actual surface and its vertex bound.
    has 213 larger-hull direct-trail assignments and 56 small-hull rows
    matched exactly to the original table. `CubeSurfaceGeometry` closes
    the supplemental cube case.
-7. **Whole-face unfolding.** `WholeFaceGluing`, `VertexUnfolding`, and
+7. **Whole-face unfolding.** `MaskCertificate` replays the support
+   certificate of each catalogue entry: every model assignment has a checked
+   noncrossing support trail, an explicit exclusion, or a listed residual.
+   Model domains and trail supports are bit masks, and the models of a face
+   are read by boundary position from tables that `PositionalTables` checks
+   once. `WholeFaceGluing`, `VertexUnfolding`, and
    `TrailVertexUnfolding` turn each supported noncrossing trail into a
    connected quotient and rigid placements of the intact faces.
    `CatalogueGeometry.catalogue_surface_hasVertexUnfolding` closes every

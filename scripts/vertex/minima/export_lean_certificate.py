@@ -19,7 +19,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[3]
 DATA = ROOT / "data/vertex/minima"
 TARGET = ROOT / "Ununfoldability/Vertex/Minima/Data"
-BATCH = 4
+BATCH = 8
 
 
 def read(name):
@@ -105,200 +105,6 @@ def list_lit(items):
 
 def nat_lists(items):
     return list_lit(map(list_lit, items))
-
-
-def decision_tree(graph, record, outcomes):
-    """Compress coverage by an exhaustively checked binary domain split.
-
-    Search choices are untrusted: Lean checks each branch's singleton/erasure
-    domains and every covering leaf independently.
-    """
-    dimensions = record["dimensions"]
-    radices = [len(models_for(graph["faces"][f])) for f in dimensions]
-    initial = tuple((1 << r) - 1 for r in radices)
-    masks = [tuple(sum(1 << j for j in allowed) for allowed in c["box"])
-             for c in record["certificates"]]
-    used = set()
-    nodes = 0
-
-    def visit(domain, candidates):
-        nonlocal nodes
-        nodes += 1
-        best = None
-        best_volume = -1
-        for c in candidates:
-            overlap = tuple(d & b for d, b in zip(domain, masks[c]))
-            if overlap == domain:
-                used.add(c)
-                return ("trail", c)
-            volume = 1
-            for m in overlap:
-                volume *= m.bit_count()
-            if volume > best_volume:
-                best_volume = volume
-                best = c
-        if all(d.bit_count() == 1 for d in domain):
-            index = 0
-            for d, radix in zip(domain, radices):
-                index = index * radix + d.bit_length() - 1
-            code = outcomes[index]
-            if code >= 3:
-                used.add(code - 3)
-                return ("trail", code - 3)
-            return (("hull", "corner", "residual")[code],)
-        if best is None:
-            axis = max(range(len(domain)), key=lambda k: domain[k].bit_count())
-            chosen = domain[axis] & -domain[axis]
-        else:
-            # Separate all allowed values of a promising covering box at once.
-            options = []
-            for k, (d, b) in enumerate(zip(domain, masks[best])):
-                yes_mask = d & b
-                no_mask = d & ~b
-                if not yes_mask or not no_mask:
-                    continue
-                yes_count = sum(bool(masks[c][k] & yes_mask) for c in candidates)
-                no_count = sum(bool(masks[c][k] & no_mask) for c in candidates)
-                options.append((max(yes_count, no_count),
-                                -min(yes_mask.bit_count(), no_mask.bit_count()), k, yes_mask))
-            _, _, axis, chosen = min(options)
-        yes_domain = list(domain)
-        no_domain = list(domain)
-        yes_domain[axis] = chosen
-        no_domain[axis] &= ~chosen
-        assert no_domain[axis]
-        yes_candidates = [c for c in candidates if masks[c][axis] & chosen]
-        no_candidates = [c for c in candidates if masks[c][axis] & no_domain[axis]]
-        yes = visit(tuple(yes_domain), yes_candidates)
-        no = visit(tuple(no_domain), no_candidates)
-        return ("split", dimensions[axis], chosen, yes, no)
-
-    tree = visit(initial, list(range(len(masks))))
-    used = sorted(used)
-    return tree, used, nodes
-
-
-def decision_blocks(name, graph, record, tree, used, block_limit=96):
-    """Small reduction lemmas composed by an ordinary proved implication."""
-    renumber = {old: new for new, old in enumerate(used)}
-    sizes = {}
-
-    def size(t):
-        result = 1 if t[0] != "split" else 1 + size(t[3]) + size(t[4])
-        sizes[id(t)] = result
-        return result
-
-    size(tree)
-
-    def values(mask):
-        return [j for j in range(mask.bit_length()) if mask & (1 << j)]
-
-    def lean(t):
-        if t[0] == "trail":
-            return f"(.trail {renumber[t[1]]})"
-        if t[0] == "split":
-            return f"(.split {t[1]} {list_lit(values(t[2]))} {lean(t[3])} {lean(t[4])})"
-        return f".{t[0]}"
-
-    definitions = []
-    proofs = []
-    serial = 0
-    initial = [list(range(len(models_for(c)))) for c in graph["faces"]]
-
-    def build(t, domain):
-        nonlocal serial
-        if sizes[id(t)] <= block_limit:
-            tree_name = f"{name}_tree{serial:03d}"
-            serial += 1
-            definitions.append(f"def {tree_name} : Decision := {lean(t)}\n")
-            proofs.append(f'''theorem {tree_name}_checked :
-    checkDecision {name} {nat_lists(domain)} {tree_name} = true := by decide +kernel
-''')
-            return tree_name
-        _, f, chosen, yes, no = t
-        choices = values(chosen)
-        yes_domain = [list(xs) for xs in domain]
-        no_domain = [list(xs) for xs in domain]
-        yes_domain[f] = [j for j in domain[f] if j in choices]
-        no_domain[f] = [j for j in domain[f] if j not in choices]
-        yes_name = build(yes, yes_domain)
-        no_name = build(no, no_domain)
-        tree_name = f"{name}_tree{serial:03d}"
-        serial += 1
-        definitions.append(f"def {tree_name} : Decision := .split {f} {list_lit(choices)} {yes_name} {no_name}\n")
-        proofs.append(f'''theorem {tree_name}_checked :
-    checkDecision {name} {nat_lists(domain)} {tree_name} = true := by
-  exact checkDecision_split_of_checks {name} {nat_lists(domain)}
-    {f} {list_lit(choices)} {yes_name} {no_name} (by decide +kernel)
-    {yes_name}_checked {no_name}_checked
-''')
-        return tree_name
-
-    root = build(tree, initial)
-    return "\n".join(definitions), "\n".join(proofs), root
-
-
-def entry_source(i, graph, record):
-    from noncrossing_trails import vertex_rotations, noncrossing_trail
-    outcomes, residuals = outcomes_for(graph, record)
-    tree, used, tree_nodes = decision_tree(graph, record, outcomes)
-    certificates = [record["certificates"][j] for j in used]
-    rotations = vertex_rotations(graph["V"], graph["faces"])
-    converted = [noncrossing_trail(graph["V"], graph["faces"], c["trail"], rotations)
-                 for c in certificates]
-    edges = list_lit(f"({a}, {b})" for a, b in graph["edges"])
-    trails = ",\n    ".join(
-        list_lit(f"⟨{f}, {a}, {b}⟩" for f, a, b in trail)
-        for trail in converted)
-    boxes = []
-    for certificate in certificates:
-        full_box = [[0] for _ in graph["faces"]]
-        for f, allowed in zip(record["dimensions"], certificate["box"]):
-            full_box[f] = allowed
-        boxes.append(nat_lists(full_box))
-    boxes_lit = ",\n    ".join(boxes)
-    def lookup_lit(lo, hi):
-        if lo == hi:
-            return ".empty"
-        mid = (lo + hi) // 2
-        return f"(.node {mid} {boxes[mid]} {lookup_lit(lo, mid)} {lookup_lit(mid + 1, hi)})"
-    lookup = lookup_lit(0, len(boxes))
-    name = f"entry{i:04d}"
-    tree_defs, tree_proofs, tree_root = decision_blocks(name, graph, record, tree, used)
-    source = tree_defs + f'''\n/-- {graph["id"]}: {len(outcomes)} exhaustive model assignments. -/
-def {name} : Entry := {{
-  incidence := ⟨{graph["V"]}, {nat_lists(graph["faces"])}, {edges}⟩
-  trails := ⟨[
-    {trails}]⟩
-  boxes := ⟨[
-    {boxes_lit}]⟩
-  boxLookup := {lookup}
-  residuals := {nat_lists(residuals)}
-  outcomes := []
-  tree := {tree_root} }}
-
-def {name}_rotations : VertexRotations := {nat_lists(rotations)}
-
-theorem {name}_noncrossing :
-    checkNoncrossingWitnesses {name}.incidence {name}_rotations {name}.trails = true := by
-  decide +kernel
-
-theorem {name}_witnesses_checked :
-    checkWitnesses {name}.incidence (modelTable {name}.incidence)
-      {name}.trails {name}.boxes = true := by decide +kernel
-
-theorem {name}_lookup_checked :
-    LookupTree.checkAgreement {name}.boxLookup {name}.boxes {name}.trails.size [] = true := by
-  decide +kernel
-
-{tree_proofs}
-
-theorem {name}_checked : checkTreeEntry {name} = true :=
-  Bool.and_eq_true_iff.mpr ⟨{name}_witnesses_checked,
-    Bool.and_eq_true_iff.mpr ⟨{name}_lookup_checked, {tree_root}_checked⟩⟩
-
-'''
-    return source, len(outcomes), len(residuals), len(used), tree_nodes
 
 
 def residual_sources(graphs, by_id):
@@ -455,7 +261,37 @@ def concat(names):
     return " ++ (\n  ".join(names) + ")" * (len(names) - 1)
 
 
+def entries_source(names):
+    """The entry list of one part and its two collected theorems."""
+    source = f"def entries : List Entry := {list_lit(names)}\n\n"
+    for prop, goal, proof in [
+        ("covered", "e.Covered", "{}_covered"),
+        ("wellFormed", "e.incidence.WellFormed",
+         "Entry.wellFormed_of_checkLayout _ {}_layout"),
+    ]:
+        source += (f"theorem entries_{prop} (e : Entry) (he : e ∈ entries) : {goal} := by\n"
+                   "  simp only [entries, List.mem_cons, List.not_mem_nil, or_false] at he\n"
+                   "  rcases he with " + " | ".join("rfl" for _ in names) + "\n")
+        source += "".join(f"  · exact {proof.format(name)}\n" for name in names)
+        source += "\n"
+    return source
+
+
+def catalogue_source(parts, size):
+    """The catalogue of all parts with its collected theorems."""
+    source = "def catalogue : List Entry :=\n  " + concat([f"{p}.entries" for p in parts]) + "\n\n"
+    for prop, goal in [("covered", "e.Covered"), ("wellFormed", "e.incidence.WellFormed")]:
+        source += (f"theorem catalogue_{prop} (e : Entry) (he : e ∈ catalogue) : {goal} := by\n"
+                   "  revert e\n  unfold catalogue\n")
+        source += "".join(f"  refine List.forall_mem_append.mpr ⟨{p}.entries_{prop}, ?_⟩\n"
+                          for p in parts[:-1])
+        source += f"  exact {parts[-1]}.entries_{prop}\n\n"
+    source += f"theorem catalogue_size : catalogue.length = {size} := by decide +kernel\n\n"
+    return source
+
+
 def main():
+    from mask_certificate import entry_source
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true",
                         help="check reproducibility without changing files")
@@ -468,19 +304,31 @@ def main():
     TARGET.mkdir(parents=True, exist_ok=True)
     files = {}
     total = residual_count = trail_count = checked_trails = node_count = 0
+    bodies = []
+    for i, graph in enumerate(graphs):
+        record = by_id[graph["id"]]
+        assert record["faces"] == graph["faces"]
+        body, count, residuals, kept, nodes = entry_source(i, graph, record)
+        bodies.append(body)
+        total += count
+        residual_count += residuals
+        trail_count += len(record["certificates"])
+        checked_trails += kept
+        node_count += nodes
+    batches = [list(range(i, min(i + BATCH, len(bodies)))) for i in range(0, len(bodies), BATCH)]
     parts = []
-    for start in range(0, len(graphs), BATCH):
-        part = f"Part{start // BATCH:02d}"
+    for number, batch in enumerate(batches):
+        part = f"Part{number:02d}"
         parts.append(part)
         source = f'''module
 
-public import Ununfoldability.Vertex.Noncrossing
+public import Ununfoldability.Vertex.Minima.MaskCertificate
 
 @[expose] public section
 
 /-! Generated by scripts/vertex/minima/export_lean_certificate.py.
-The data are untrusted witnesses. Every result below uses kernel reduction.
-The exclusions and residuals remain explicit in `checkEntry_sound`. -/
+The data are untrusted witnesses checked by kernel reduction. The exclusions
+and residuals remain explicit in `Entry.Covered`. -/
 
 set_option maxRecDepth 1000000
 set_option maxHeartbeats 0
@@ -489,32 +337,10 @@ namespace Ununfoldability.Vertex.Minima.Data.{part}
 
 '''
         names = []
-        for i in range(start, min(start + BATCH, len(graphs))):
-            graph = graphs[i]
-            record = by_id[graph["id"]]
-            assert record["faces"] == graph["faces"]
-            body, count, residuals, kept, nodes = entry_source(i, graph, record)
-            source += body
+        for i in batch:
+            source += bodies[i]
             names.append(f"entry{i:04d}")
-            total += count
-            residual_count += residuals
-            trail_count += len(record["certificates"])
-            checked_trails += kept
-            node_count += nodes
-        source += f"def entries : List Entry := {list_lit(names)}\n\n"
-        source += '''theorem entries_checked (e : Entry) (he : e ∈ entries) :
-    checkTreeEntry e = true := by
-  simp only [entries, List.mem_cons, List.not_mem_nil, or_false] at he
-'''
-        source += "  rcases he with " + " | ".join("rfl" for _ in names) + "\n"
-        source += "".join(f"  · exact {name}_checked\n" for name in names)
-        source += '''
-theorem entries_noncrossing (e : Entry) (he : e ∈ entries) :
-    ∃ rotations, checkNoncrossingWitnesses e.incidence rotations e.trails = true := by
-  simp only [entries, List.mem_cons, List.not_mem_nil, or_false] at he
-'''
-        source += "  rcases he with " + " | ".join("rfl" for _ in names) + "\n"
-        source += "".join(f"  · exact ⟨{name}_rotations, {name}_noncrossing⟩\n" for name in names)
+        source += entries_source(names)
         source += f"\nend Ununfoldability.Vertex.Minima.Data.{part}\n"
         files[TARGET / f"{part}.lean"] = source
 
@@ -533,41 +359,8 @@ tests, completeness of the incidence catalogue, support-model realization,
 and resolution of the printed residuals are separate mathematical claims. -/
 
 '''
-    top += "def catalogue : List Entry :=\n  " + concat(
-        [f"{p}.entries" for p in parts]) + "\n\n"
-    top += '''theorem catalogue_checked (e : Entry) (he : e ∈ catalogue) :
-    checkTreeEntry e = true := by
-  revert e
-  unfold catalogue
-'''
-    top += "".join(f"  refine List.forall_mem_append.mpr ⟨{p}.entries_checked, ?_⟩\n" for p in parts[:-1])
-    top += f"  exact {parts[-1]}.entries_checked\n"
-    top += '''
-theorem catalogue_noncrossing (e : Entry) (he : e ∈ catalogue) :
-    ∃ rotations, checkNoncrossingWitnesses e.incidence rotations e.trails = true := by
-  revert e
-  unfold catalogue
-'''
-    top += "".join(f"  refine List.forall_mem_append.mpr ⟨{p}.entries_noncrossing, ?_⟩\n" for p in parts[:-1])
-    top += f"  exact {parts[-1]}.entries_noncrossing\n"
-    top += f'''
-theorem catalogue_size : catalogue.length = {len(graphs)} := by decide +kernel
-
-/-- Every conservative assignment of every listed incidence type has an
-explicit support trail or an explicitly named remaining obligation. -/
-theorem catalogue_covered (e : Entry) (he : e ∈ catalogue)
-    (a : Assignment) (ha : a ∈ assignments e.incidence) :
-    Covered e.incidence e.residuals a :=
-  checkTreeEntry_sound e (catalogue_checked e he) a ha
-
-theorem catalogue_noncrossing_covered (e : Entry) (he : e ∈ catalogue)
-    (a : Assignment) (ha : a ∈ assignments e.incidence) :
-    ∃ rotations, NoncrossingCovered e.incidence rotations e.residuals a := by
-  obtain ⟨rotations, hnc⟩ := catalogue_noncrossing e he
-  exact ⟨rotations, checkTreeEntry_noncrossing_sound e rotations
-    (catalogue_checked e he) hnc a ha⟩
-
-end Ununfoldability.Vertex.Minima.Data
+    top += catalogue_source(parts, len(graphs))
+    top += '''end Ununfoldability.Vertex.Minima.Data
 '''
     files[TARGET.parent / "Data.lean"] = top
     files.update(residual_sources(graphs, by_id))

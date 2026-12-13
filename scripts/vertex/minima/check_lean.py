@@ -58,14 +58,11 @@ def select_modules(modules: list[str], phase: str, pattern: str | None) -> list[
         short = name.removeprefix(PREFIX + ".")
         if phase == "support":
             keep = short == "Minima.Data" or short.startswith("Minima.Data.")
-        elif phase == "incidence":
-            keep = short == "Minima.IncidenceData" or short.startswith("Minima.IncidenceData.")
         elif phase == "residual":
             keep = short in {"Minima.Residuals", "Minima.ResidualData"}
         elif phase == "geometry":
             keep = name != PREFIX and not (
                 short == "Minima.Data" or short.startswith("Minima.Data.") or
-                short == "Minima.IncidenceData" or short.startswith("Minima.IncidenceData.") or
                 short in {"Minima.ResidualData", "Minima.Residuals"})
         else:
             keep = True
@@ -116,7 +113,7 @@ def save_record(record: dict) -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--phase", choices=["all", "geometry", "support", "incidence", "residual"],
+    parser.add_argument("--phase", choices=["all", "geometry", "support", "residual"],
                         default="all")
     parser.add_argument("--only", help="Regular expression selecting root module names; dependencies are included")
     parser.add_argument("--list", action="store_true", help="Print the dependency order without compiling")

@@ -1,9 +1,6 @@
 module
 
-public import Ununfoldability.Vertex.Minima.TriangulationData.Order6Degree5.Witnesses
-public import Ununfoldability.Vertex.Minima.TriangulationData.Order6Degree5.Branch3
-public import Ununfoldability.Vertex.Minima.TriangulationData.Order6Degree5.Branch4
-public import Ununfoldability.Vertex.Minima.TriangulationData.Order6Degree5.Branch5
+public import Ununfoldability.Vertex.Minima.TriangulationData.Targets
 
 @[expose] public section
 
@@ -14,18 +11,34 @@ namespace Ununfoldability.Vertex.Minima.TriangulationData.Order6Degree5
 
 open TriangulationSearch
 
-theorem search_checkedL :
-    checkL 6 5 (fanL 5) (acceptL targets witnesses hints 6)
+def witnessesL : List LeafWitnessL := [
+  ⟨6, 5, [(0, 1, 2), (0, 1, 5), (0, 2, 3), (0, 3, 4), (0, 4, 5), (1, 2, 3), (1, 3, 4), (1, 4, 5)], 2, [4, 5, 1, 0, 2, 3]⟩,
+  ⟨6, 5, [(0, 1, 2), (0, 1, 5), (0, 2, 3), (0, 3, 4), (0, 4, 5), (1, 2, 3), (1, 3, 5), (3, 4, 5)], 2, [4, 0, 1, 5, 3, 2]⟩,
+  ⟨6, 5, [(0, 1, 2), (0, 1, 5), (0, 2, 3), (0, 3, 4), (0, 4, 5), (1, 2, 4), (1, 4, 5), (2, 3, 4)], 2, [4, 0, 2, 3, 5, 1]⟩,
+  ⟨6, 5, [(0, 1, 2), (0, 1, 5), (0, 2, 3), (0, 3, 4), (0, 4, 5), (1, 2, 5), (2, 3, 4), (2, 4, 5)], 2, [4, 3, 5, 1, 0, 2]⟩,
+  ⟨6, 5, [(0, 1, 2), (0, 1, 5), (0, 2, 3), (0, 3, 4), (0, 4, 5), (1, 2, 5), (2, 3, 5), (3, 4, 5)], 2, [4, 1, 0, 2, 3, 5]⟩
+]
+
+def witnesses : List LeafWitness := witnessesL.map LeafWitnessL.toWitness
+
+def hints : List (List Tri × LeafHint) := [
+  ([(1, 4, 5), (1, 3, 4), (1, 2, 3), (0, 1, 2), (0, 2, 3), (0, 3, 4), (0, 4, 5), (0, 1, 5)], .witness 0),
+  ([(3, 4, 5), (1, 3, 5), (1, 2, 3), (0, 1, 2), (0, 2, 3), (0, 3, 4), (0, 4, 5), (0, 1, 5)], .witness 1),
+  ([(2, 3, 4), (1, 4, 5), (1, 2, 4), (0, 1, 2), (0, 2, 3), (0, 3, 4), (0, 4, 5), (0, 1, 5)], .witness 2),
+  ([(2, 4, 5), (2, 3, 4), (1, 2, 5), (0, 1, 2), (0, 2, 3), (0, 3, 4), (0, 4, 5), (0, 1, 5)], .witness 3),
+  ([(3, 4, 5), (2, 3, 5), (1, 2, 5), (0, 1, 2), (0, 2, 3), (0, 3, 4), (0, 4, 5), (0, 1, 5)], .witness 4)
+]
+
+theorem search_checkedLF :
+    checkLF 6 5 (fanL 5) (acceptL targets witnessesL hints 6)
       8 (fanL 5) = true := by
-  refine checkL_succ_of_children (edge := (1, 2)) (by decide +kernel) ?_
-  intro w
-  fin_cases w
-  · exact fun h => absurd h (by decide +kernel)
-  · exact fun h => absurd h (by decide +kernel)
-  · exact fun h => absurd h (by decide +kernel)
-  · exact fun _ => search_3_checked
-  · exact fun _ => search_4_checked
-  · exact fun _ => search_5_checked
+  decide +kernel
+
+theorem search_checkedL :
+    checkL 6 5 (fanL 5) (acceptL targets witnessesL hints 6)
+      8 (fanL 5) = true := by
+  rw [← checkLF_eq (by decide)]
+  exact search_checkedLF
 
 theorem search_checked :
     check 6 5 (fan 5) (accept targets witnesses 6) 8 (fan 5) = true := by

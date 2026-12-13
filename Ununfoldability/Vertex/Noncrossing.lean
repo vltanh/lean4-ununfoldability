@@ -1,7 +1,6 @@
 module
 
 public import Ununfoldability.Vertex.Minima.Boundary
-public import Ununfoldability.Vertex.Minima.DecisionCertificate
 
 @[expose] public section
 
@@ -19,7 +18,7 @@ These are finite, explicit local conditions. This module does not assert the
 existence of a noncrossing Euler trail for an arbitrary embedded graph, nor does
 it identify these conditions with a topological cut of an embedded surface.
 For the catalogue, independently checked transformed trails supply the local
-condition directly, and the decision-tree soundness theorem retains it.
+condition directly.
 -/
 
 namespace Ununfoldability.Vertex.Minima
@@ -201,131 +200,18 @@ theorem IsNoncrossingSupportTrail.no_alternation
     simpa only [List.mem_range, h.2.1.1] using hv
   exact (h.2.2 v hv').2.2 p hp q hq
 
-/-- The per-face unordered pair is exactly what is preserved when a portion
-of a support trail is reversed during a finite uncrossing search. -/
-def facePairs (t : Trail) : List (Nat × Pair) :=
-  t.map fun s => (s.face, orderedPair s.entry s.exit)
-
-def SameFacePairs (first second : Trail) : Prop :=
-  (facePairs first).Perm (facePairs second)
-
-theorem supportTrail_of_sameFacePairs {g : Incidence} {table : List (List Model)}
-    {a : Assignment} {first second : Trail} (h : IsSupportTrail g table a first)
-    (hshape : TrailShape g second) (hpairs : SameFacePairs first second) :
-    IsSupportTrail g table a second := by
-  refine ⟨hshape.1, hshape.2.1, ?_, hshape.2.2.2⟩
-  intro s hs
-  have hmem : (s.face, orderedPair s.entry s.exit) ∈ facePairs first :=
-    hpairs.mem_iff.mpr (List.mem_map.mpr ⟨s, hs, rfl⟩)
-  obtain ⟨q, hq, heq⟩ := List.mem_map.mp hmem
-  obtain ⟨hface, hpair⟩ := Prod.mk.inj heq
-  have hchosen := (h.2.2.1 q hq).2.2.2.2
-  rw [hface, hpair] at hchosen
-  exact ⟨(hshape.2.2.1 s hs).1, (hshape.2.2.1 s hs).2.1,
-    (hshape.2.2.1 s hs).2.2.1, (hshape.2.2.1 s hs).2.2.2, hchosen⟩
-
-theorem boxTrailValid_of_sameFacePairs {g : Incidence} {table : List (List Model)}
-    {box : Box} {first second : Trail} (h : BoxTrailValid g table first box)
-    (hshape : TrailShape g second) (hpairs : SameFacePairs first second) :
-    BoxTrailValid g table second box := by
-  refine ⟨hshape, h.2.1, h.2.2.1, ?_⟩
-  intro s hs j hj
-  have hmem : (s.face, orderedPair s.entry s.exit) ∈ facePairs first :=
-    hpairs.mem_iff.mpr (List.mem_map.mpr ⟨s, hs, rfl⟩)
-  obtain ⟨q, hq, heq⟩ := List.mem_map.mp hmem
-  obtain ⟨hface, hpair⟩ := Prod.mk.inj heq
-  have hchosen := h.2.2.2 q hq
-  rw [hface, hpair] at hchosen
-  exact hchosen j hj
-
-/-- The original coverage disjunction, retaining a property of the particular
-stored trail selected by the replay instead of discarding that witness. -/
+/-- The coverage disjunction, retaining a property of the particular stored
+trail selected by the replay. -/
 def CoveredWith (g : Incidence) (residuals : List Assignment)
     (a : Assignment) (P : Trail → Prop) : Prop :=
   (∃ t, IsSupportTrail g (modelTable g) a t ∧ P t) ∨
     HullExcluded g (modelTable g) a ∨ CubicCornerExcluded g (modelTable g) a ∨
     a ∈ residuals
 
-theorem checkDecision_sound_with (e : Entry)
-    (hw : checkWitnesses e.incidence (modelTable e.incidence) e.trails e.boxes = true)
-    (hl : LookupTree.checkAgreement e.boxLookup e.boxes e.trails.size [] = true)
-    (P : Trail → Prop) (hp : ∀ j < e.trails.size, P (e.trails.getD j []))
-    (tree : Decision) (domain : Box) (a : Assignment)
-    (hlen : domain.length = e.incidence.faces.length)
-    (ha : Fits a domain) (h : checkDecision e domain tree = true) :
-    CoveredWith e.incidence e.residuals a P := by
-  induction tree generalizing domain a with
-  | empty => exact False.elim (fits_no_empty ha (of_decide_eq_true h))
-  | trail j =>
-    have hh := Bool.and_eq_true_iff.mp h
-    have hj : j < e.trails.size := of_decide_eq_true hh.1
-    have hget := LookupTree.checkAgreement_sound e.boxLookup e.boxes e.trails.size [] hl j hj
-    have hsub : checkDomainSubset domain (e.boxes.getD j []) = true := by
-      simpa only [hget] using hh.2
-    exact Or.inl ⟨e.trails.getD j [],
-      supportTrail_of_box e.incidence (modelTable e.incidence) a
-        (e.trails.getD j []) (e.boxes.getD j [])
-        (checkWitnesses_sound e.incidence (modelTable e.incidence) e.trails e.boxes hw j hj)
-        (fits_subset ha hlen ((checkDomainSubset_iff domain (e.boxes.getD j [])).mp hsub)),
-      hp j hj⟩
-  | hull =>
-    have hh := Bool.and_eq_true_iff.mp h
-    have heq := fits_unique_of_singletons ha ((checkSingletons_iff domain).mp hh.1)
-    rw [heq]
-    exact Or.inr (Or.inl (of_decide_eq_true hh.2))
-  | corner =>
-    have hh := Bool.and_eq_true_iff.mp h
-    have heq := fits_unique_of_singletons ha ((checkSingletons_iff domain).mp hh.1)
-    rw [heq]
-    exact Or.inr (Or.inr (Or.inl (of_decide_eq_true hh.2)))
-  | residual =>
-    have hh := Bool.and_eq_true_iff.mp h
-    have heq := fits_unique_of_singletons ha ((checkSingletons_iff domain).mp hh.1)
-    rw [heq]
-    exact Or.inr (Or.inr (Or.inr (of_decide_eq_true hh.2)))
-  | branch f j yes no ihyes ihno =>
-    have hh := Bool.and_eq_true_iff.mp h
-    have hh' := Bool.and_eq_true_iff.mp hh.1
-    rcases fits_split ha f j with hyes | hno
-    · exact ihyes (domain.set f [j]) a (by simpa using hlen) hyes hh'.2
-    · exact ihno (domain.set f ((domain.getD f []).erase j)) a
-        (by simpa using hlen) hno hh.2
-  | split f choices yes no ihyes ihno =>
-    have hh := Bool.and_eq_true_iff.mp h
-    have hh' := Bool.and_eq_true_iff.mp hh.1
-    rcases fits_set_filter_split ha f choices.contains with hyes | hno
-    · exact ihyes (domain.set f ((domain.getD f []).filter choices.contains)) a
-        (by simpa using hlen) hyes hh'.2
-    · exact ihno (domain.set f ((domain.getD f []).filter (fun j => !choices.contains j))) a
-        (by simpa using hlen) hno hh.2
-
-theorem checkTreeEntry_sound_with (e : Entry) (h : checkTreeEntry e = true)
-    (P : Trail → Prop) (hp : ∀ j < e.trails.size, P (e.trails.getD j []))
-    (a : Assignment) (ha : a ∈ assignments e.incidence) :
-    CoveredWith e.incidence e.residuals a P := by
-  have hh := Bool.and_eq_true_iff.mp h
-  have hh' := Bool.and_eq_true_iff.mp hh.2
-  exact checkDecision_sound_with e hh.1 hh'.1 P hp e.tree (modelDomain e.incidence) a
-    (by simp [modelDomain, modelTable])
-    (fits_modelDomain ((mem_assignments e.incidence a).mp ha)) hh'.2
-
 def NoncrossingCovered (g : Incidence) (rotations : VertexRotations)
     (residuals : List Assignment) (a : Assignment) : Prop :=
   (∃ t, IsNoncrossingSupportTrail g (modelTable g) a rotations t) ∨
     HullExcluded g (modelTable g) a ∨ CubicCornerExcluded g (modelTable g) a ∨
     a ∈ residuals
-
-/-- Concrete noninterlacing witnesses are retained through the complete
-decision-tree coverage proof. This does not infer a property of an arbitrary
-trail from the weaker existential `HasSupportTrail`. -/
-theorem checkTreeEntry_noncrossing_sound (e : Entry) (rotations : VertexRotations)
-    (h : checkTreeEntry e = true)
-    (hnc : checkNoncrossingWitnesses e.incidence rotations e.trails = true)
-    (a : Assignment) (ha : a ∈ assignments e.incidence) :
-    NoncrossingCovered e.incidence rotations e.residuals a := by
-  have hr := (checkNoncrossingWitnesses_iff e.incidence rotations e.trails).mp hnc
-  exact checkTreeEntry_sound_with e h
-    (fun t => IsRotationSystem e.incidence rotations ∧ NoninterlacingTrail rotations t)
-    (fun j hj => ⟨hr.1, hr.2 j (List.mem_range.mpr hj)⟩) a ha
 
 end Ununfoldability.Vertex.Minima

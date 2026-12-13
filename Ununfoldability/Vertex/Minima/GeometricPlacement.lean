@@ -35,9 +35,7 @@ types. The successful branch includes the actual quotient position map.
 Its label-preservation, facewise injectivity, and noninterlacing properties
 are supplied by the general theorems in `VertexCopies`. -/
 theorem checked_entry_geometric_vertexCopy_reduction
-    (e : Entry) (rotations : VertexRotations)
-    (hcheck : checkTreeEntry e = true)
-    (hnoncrossing : checkNoncrossingWitnesses e.incidence rotations e.trails = true)
+    (e : Entry) (hcover : e.Covered)
     (geom : FaceGeometry e.incidence)
     (hn : 0 < e.incidence.faces.length)
     (hconnected : ∀ f, IsConnected (geom.region f))
@@ -59,7 +57,7 @@ theorem checked_entry_geometric_vertexCopy_reduction
       LocalHullOmissions e.incidence (modelTable e.incidence) a point ∧
       ¬ HullExcluded e.incidence (modelTable e.incidence) a ∧
       ((∃ (t : Trail)
-          (ht : IsNoncrossingSupportTrail e.incidence (modelTable e.incidence) a rotations t)
+          (ht : IsNoncrossingSupportTrail e.incidence (modelTable e.incidence) a e.rotations t)
           (place : Fin t.length → Plane → Plane)
           (copyPosition : VertexCopy ht.1 → Plane),
         IsRigidTrailPlacement ht.1 geom place ∧
@@ -73,9 +71,7 @@ theorem checked_entry_geometric_vertexCopy_reduction
     exists_supported_assignment_not_hullExcluded_of_boundary_diagonals
       geom hnodup hface hdiagonals point chart hchart hbounded hinjective hspan
   refine ⟨a, ha, hsupported, hlocal, hhull, ?_⟩
-  have hcover := checkTreeEntry_noncrossing_sound e rotations
-    hcheck hnoncrossing a ha
-  rcases hcover with htrail | hhull' | hcorner | hresidual
+  rcases hcover.2 a ha with htrail | hhull' | hcorner | hresidual
   · obtain ⟨t, ht⟩ := htrail
     obtain ⟨place, copyPosition, hrigid, hc, hcopy, _⟩ :=
       supportTrail_connected_vertexCopy_placement ht geom hsupported hn hconnected

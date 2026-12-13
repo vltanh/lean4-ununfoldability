@@ -27,7 +27,7 @@ abbrev entry : Entry := SupplementalData.Part00.entry0013
 
 def original : Assignment := [4, 4, 4, 4, 4, 4]
 
-abbrev rotations : VertexRotations := SupplementalData.Part00.entry0013_rotations
+abbrev rotations : VertexRotations := entry.rotations
 
 def alternatives : List Alternative := [
   ⟨⟨0, 0, 4⟩, [⟨2, 0, 5⟩, ⟨5, 5, 7⟩, ⟨1, 7, 0⟩,

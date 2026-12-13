@@ -98,7 +98,8 @@ def main():
   rows=[]
   for i,r in enumerate(records[start:start+BATCH],start):
    moves=[]
-   for row in r['moves']:
+   assert sorted(tuple(row[:2]) for row in r['moves'])==sorted(code(r)[1])
+   for row in sorted(r['moves'],key=lambda row:tuple(row[:2])):
     e=tp(row[:2])
     if row[2]==0:w=f'.target {row[3]} {ls(row[4])}'
     else:w=f'.blocked {ls(row[3:5])} {ls(row[5])}'
@@ -126,31 +127,68 @@ def load(name):
  p=DATA/name
  return json.loads(p.read_text()) if p.exists() else json.loads(gzip.decompress(Path(str(p)+'.gz').read_bytes()))
 
+def export_catalogue(old_count,supp_count):
+ """Read code `j` of the support catalogue from the entry lists of the parts."""
+ data_parts=sorted((ROOT/'Ununfoldability/Vertex/Minima/Data').glob('Part*.lean'),key=lambda q:int(q.stem[4:]))
+ supp_parts=sorted((ROOT/'Ununfoldability/Vertex/Minima/SupplementalData').glob('Part*.lean'),key=lambda q:int(q.stem[4:]))
+ assert len(data_parts)==(old_count+7)//8 and len(supp_parts)==(supp_count+15)//16
+ ns='Ununfoldability.Vertex.Minima.CellCensusData.Catalogue'
+ s=header(ns,['Ununfoldability.Vertex.Minima.SupportCatalogue'])
+ s+='/-- The entries of the original catalogue, in parts of 8. -/\n'
+ s+='def dataBlocks : List (List Entry) :=\n  ['+',\n   '.join(f'Data.{q.stem}.entries' for q in data_parts)+']\n\n'
+ s+='/-- The entries of the supplemental catalogue, in parts of 16. -/\n'
+ s+='def suppBlocks : List (List Entry) :=\n  ['+',\n   '.join(f'SupplementalData.{q.stem}.entries' for q in supp_parts)+']\n\n'
+ s+='theorem dataBlocks_flatten : dataBlocks.flatten = Data.catalogue := by\n  simp only [dataBlocks, List.flatten_cons, List.flatten_nil, List.append_nil]\n  rfl\n\n'
+ s+='theorem suppBlocks_flatten : suppBlocks.flatten = SupplementalData.catalogue := by\n  simp only [suppBlocks, List.flatten_cons, List.flatten_nil, List.append_nil]\n  rfl\n\n'
+ s+=f'/-- Code `j` of the support catalogue, read from its part. -/\ndef get (j : Nat) : CellComplex.Code :=\n  Code.ofIncidence (bif Nat.blt j {old_count} then blockGet dataBlocks 8 j\n    else blockGet suppBlocks 16 (j - {old_count})).incidence\n\n'
+ s+='theorem dataBlocks_le : ∀ b ∈ dataBlocks, b.length ≤ 8 := by decide +kernel\n\n'
+ s+='theorem dataBlocks_full : ∀ b ∈ dataBlocks.dropLast, b.length = 8 := by decide +kernel\n\n'
+ s+='theorem suppBlocks_le : ∀ b ∈ suppBlocks, b.length ≤ 16 := by decide +kernel\n\n'
+ s+='theorem suppBlocks_full : ∀ b ∈ suppBlocks.dropLast, b.length = 16 := by decide +kernel\n\n'
+ s+=('theorem get_eq (j : Nat) : get j = SupportCatalogue.codes.getD j default := by\n'
+     '  have hd := blockGet_eq (by decide) dataBlocks_le dataBlocks_full\n'
+     '  have hs := blockGet_eq (by decide) suppBlocks_le suppBlocks_full\n'
+     '  rw [dataBlocks_flatten] at hd\n  rw [suppBlocks_flatten] at hs\n'
+     '  unfold get SupportCatalogue.codes SupportCatalogue.entries\n'
+     '  by_cases hj : j < Data.catalogue.length\n'
+     f'  · have hj\' : Nat.blt j {old_count} = true := by rw [Data.catalogue_size] at hj; simpa using hj\n'
+     '    rw [hj\', Bool.cond_true, hd, List.getD_eq_getElem?_getD, List.getD_eq_getElem?_getD,\n'
+     '      List.getElem?_map, List.getElem?_append_left hj]\n'
+     '    cases (Data.catalogue[j]?) <;> rfl\n'
+     f'  · have hj\' : Nat.blt j {old_count} = false :=\n'
+     '      Bool.eq_false_iff.mpr fun h => hj (by rw [Data.catalogue_size]; exact Nat.blt_eq.mp h)\n'
+     '    rw [hj\', Bool.cond_false, hs, List.getD_eq_getElem?_getD, List.getD_eq_getElem?_getD,\n'
+     '      List.getElem?_map, List.getElem?_append_right (by omega), Data.catalogue_size]\n'
+     '    cases (SupplementalData.catalogue[j - ' + str(old_count) + ']?) <;> rfl\n\n')
+ s+='end '+ns+'\n'
+ (DEST/'Catalogue.lean').write_text(s)
+
 def export_attachments(data,parts):
  records=data['records'];old=load('minima_graph_catalogue.json')['graphs']
  supp=load('minima_support_supplemental.json')['graphs'];targets=old+supp
  (DEST/'Support').mkdir(exist_ok=True)
+ export_catalogue(len(old),len(supp))
  for start in range(0,len(records),BATCH):
   name=f'Part{start//BATCH:02d}';ns='Ununfoldability.Vertex.Minima.CellCensusData.Support.'+name
-  s=header(ns,['Ununfoldability.Vertex.Minima.CellCensusData.Maps','Ununfoldability.Vertex.Minima.SupportCatalogue'])
+  s=header(ns,['Ununfoldability.Vertex.Minima.CellCensusData.Maps','Ununfoldability.Vertex.Minima.CellCensusData.Catalogue'])
   rows=[]
   for i,r in enumerate(records[start:start+BATCH],start):
    kind,j,p=r['support'];j+=len(old) if kind else 0
    assert renamed(code(r),p)==code(targets[j])
    rows.append(f'  ({i}, {j}, {ls(p)})')
   s+=checked_rows(rows, 'Attachment',
-                  f'attachCheck Maps.get {len(records)} (SupportCatalogue.codes.getD · default) {len(targets)} row = true',
+                  f'attachCheck Maps.get {len(records)} Catalogue.get {len(targets)} row = true',
                   ATTACHMENT_CHECK_BATCH)
   s+='end '+ns+'\n'
   (DEST/'Support'/f'{name}.lean').write_text(s)
  ns='Ununfoldability.Vertex.Minima.CellCensusData.Support'
  s=header(ns,['Ununfoldability.Vertex.Minima.CellCensusData.Support.'+p for p in parts])
  s+='def rows : List Attachment :=\n  '+concat([p+'.rows' for p in parts])+'\n\n'
- s+=f'theorem rows_checked (row : Attachment) (hr : row ∈ rows) :\n    attachCheck Maps.get {len(records)} (SupportCatalogue.codes.getD · default) {len(targets)} row = true := by\n  revert row\n  unfold rows\n'
+ s+=f'theorem rows_checked (row : Attachment) (hr : row ∈ rows) :\n    attachCheck Maps.get {len(records)} Catalogue.get {len(targets)} row = true := by\n  revert row\n  unfold rows\n'
  for p in parts[:-1]:s+=f'  refine List.forall_mem_append.mpr ⟨{p}.rows_checked, ?_⟩\n'
  s+=f'  exact {parts[-1]}.rows_checked\n'
  s+='\ntheorem rows_indices : rows.map Prod.fst = List.range Maps.maps.length := by\n  decide +kernel\n\n'
- s+='theorem represented (C : CellComplex.Complex) (hC : C ∈ Maps.maps) :\n    Represented SupportCatalogue.maps C := by\n  rw [SupportCatalogue.maps_eq_codes]\n  exact attachment_represented (source := Maps.codes.map Code.toComplex) rows_indices\n    (fun row hr => attachCheck_sound Maps.get_eq Maps.codes_length (fun _ => rfl)\n      SupportCatalogue.codes_length (rows_checked row hr)) hC\n\nend '+ns+'\n'
+ s+='theorem represented (C : CellComplex.Complex) (hC : C ∈ Maps.maps) :\n    Represented SupportCatalogue.maps C := by\n  rw [SupportCatalogue.maps_eq_codes]\n  exact attachment_represented (source := Maps.codes.map Code.toComplex) rows_indices\n    (fun row hr => attachCheck_sound Maps.get_eq Maps.codes_length Catalogue.get_eq\n      SupportCatalogue.codes_length (rows_checked row hr)) hC\n\nend '+ns+'\n'
  (DEST/'Support.lean').write_text(s)
  ns='Ununfoldability.Vertex.Minima.CellCensusData.Triangulations'
  s=header(ns,['Ununfoldability.Vertex.Minima.CellCensusData.Maps','Ununfoldability.Vertex.Minima.TriangulationData.Targets'])

@@ -60,7 +60,8 @@ The vertex Lean components have a separate build and axiom audit:
 lake build Ununfoldability.Vertex
 lake env lean scripts/AuditVertex.lean
 python3 scripts/vertex/minima/export_lean_certificate.py --check
-python3 scripts/vertex/minima/export_lean_incidence.py --check
+python3 scripts/vertex/minima/export_lean_supplemental.py --check
+python3 scripts/vertex/minima/export_lean_positional_tables.py --check
 python3 -S scripts/vertex/minima/noncrossing_trails.py
 ```
 

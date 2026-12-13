@@ -1,10 +1,6 @@
 module
 
-public import Ununfoldability.Vertex.Minima.TriangulationData.Order7Degree6.Witnesses
-public import Ununfoldability.Vertex.Minima.TriangulationData.Order7Degree6.Branch3
-public import Ununfoldability.Vertex.Minima.TriangulationData.Order7Degree6.Branch4
-public import Ununfoldability.Vertex.Minima.TriangulationData.Order7Degree6.Branch5
-public import Ununfoldability.Vertex.Minima.TriangulationData.Order7Degree6.Branch6
+public import Ununfoldability.Vertex.Minima.TriangulationData.Targets
 
 @[expose] public section
 
@@ -15,19 +11,52 @@ namespace Ununfoldability.Vertex.Minima.TriangulationData.Order7Degree6
 
 open TriangulationSearch
 
-theorem search_checkedL :
-    checkL 7 6 (fanL 6) (acceptL targets witnesses hints 7)
+def witnessesL : List LeafWitnessL := [
+  ⟨7, 6, [(0, 1, 2), (0, 1, 6), (0, 2, 3), (0, 3, 4), (0, 4, 5), (0, 5, 6), (1, 2, 3), (1, 3, 4), (1, 4, 5), (1, 5, 6)], 4, [0, 1, 3, 2, 4, 5, 6]⟩,
+  ⟨7, 6, [(0, 1, 2), (0, 1, 6), (0, 2, 3), (0, 3, 4), (0, 4, 5), (0, 5, 6), (1, 2, 3), (1, 3, 4), (1, 4, 6), (4, 5, 6)], 6, [1, 0, 6, 5, 4, 2, 3]⟩,
+  ⟨7, 6, [(0, 1, 2), (0, 1, 6), (0, 2, 3), (0, 3, 4), (0, 4, 5), (0, 5, 6), (1, 2, 3), (1, 3, 5), (1, 5, 6), (3, 4, 5)], 7, [1, 0, 3, 2, 4, 5, 6]⟩,
+  ⟨7, 6, [(0, 1, 2), (0, 1, 6), (0, 2, 3), (0, 3, 4), (0, 4, 5), (0, 5, 6), (1, 2, 3), (1, 3, 6), (3, 4, 5), (3, 5, 6)], 4, [0, 2, 3, 1, 6, 5, 4]⟩,
+  ⟨7, 6, [(0, 1, 2), (0, 1, 6), (0, 2, 3), (0, 3, 4), (0, 4, 5), (0, 5, 6), (1, 2, 3), (1, 3, 6), (3, 4, 6), (4, 5, 6)], 6, [1, 5, 6, 0, 3, 2, 4]⟩,
+  ⟨7, 6, [(0, 1, 2), (0, 1, 6), (0, 2, 3), (0, 3, 4), (0, 4, 5), (0, 5, 6), (1, 2, 4), (1, 4, 5), (1, 5, 6), (2, 3, 4)], 6, [1, 0, 3, 2, 4, 5, 6]⟩,
+  ⟨7, 6, [(0, 1, 2), (0, 1, 6), (0, 2, 3), (0, 3, 4), (0, 4, 5), (0, 5, 6), (1, 2, 4), (1, 4, 6), (2, 3, 4), (4, 5, 6)], 4, [0, 4, 2, 3, 1, 6, 5]⟩,
+  ⟨7, 6, [(0, 1, 2), (0, 1, 6), (0, 2, 3), (0, 3, 4), (0, 4, 5), (0, 5, 6), (1, 2, 5), (1, 5, 6), (2, 3, 4), (2, 4, 5)], 6, [1, 3, 0, 6, 5, 4, 2]⟩,
+  ⟨7, 6, [(0, 1, 2), (0, 1, 6), (0, 2, 3), (0, 3, 4), (0, 4, 5), (0, 5, 6), (1, 2, 5), (1, 5, 6), (2, 3, 5), (3, 4, 5)], 4, [0, 2, 4, 5, 6, 1, 3]⟩,
+  ⟨7, 6, [(0, 1, 2), (0, 1, 6), (0, 2, 3), (0, 3, 4), (0, 4, 5), (0, 5, 6), (1, 2, 6), (2, 3, 4), (2, 4, 5), (2, 5, 6)], 4, [0, 3, 1, 6, 5, 4, 2]⟩,
+  ⟨7, 6, [(0, 1, 2), (0, 1, 6), (0, 2, 3), (0, 3, 4), (0, 4, 5), (0, 5, 6), (1, 2, 6), (2, 3, 4), (2, 4, 6), (4, 5, 6)], 7, [1, 3, 0, 6, 5, 4, 2]⟩,
+  ⟨7, 6, [(0, 1, 2), (0, 1, 6), (0, 2, 3), (0, 3, 4), (0, 4, 5), (0, 5, 6), (1, 2, 6), (2, 3, 5), (2, 5, 6), (3, 4, 5)], 6, [1, 6, 0, 3, 2, 4, 5]⟩,
+  ⟨7, 6, [(0, 1, 2), (0, 1, 6), (0, 2, 3), (0, 3, 4), (0, 4, 5), (0, 5, 6), (1, 2, 6), (2, 3, 6), (3, 4, 5), (3, 5, 6)], 6, [1, 2, 3, 0, 6, 5, 4]⟩,
+  ⟨7, 6, [(0, 1, 2), (0, 1, 6), (0, 2, 3), (0, 3, 4), (0, 4, 5), (0, 5, 6), (1, 2, 6), (2, 3, 6), (3, 4, 6), (4, 5, 6)], 4, [0, 3, 2, 4, 5, 6, 1]⟩
+]
+
+def witnesses : List LeafWitness := witnessesL.map LeafWitnessL.toWitness
+
+def hints : List (List Tri × LeafHint) := [
+  ([(1, 5, 6), (1, 4, 5), (1, 3, 4), (1, 2, 3), (0, 1, 2), (0, 2, 3), (0, 3, 4), (0, 4, 5), (0, 5, 6), (0, 1, 6)], .witness 0),
+  ([(4, 5, 6), (1, 4, 6), (1, 3, 4), (1, 2, 3), (0, 1, 2), (0, 2, 3), (0, 3, 4), (0, 4, 5), (0, 5, 6), (0, 1, 6)], .witness 1),
+  ([(3, 4, 5), (1, 5, 6), (1, 3, 5), (1, 2, 3), (0, 1, 2), (0, 2, 3), (0, 3, 4), (0, 4, 5), (0, 5, 6), (0, 1, 6)], .witness 2),
+  ([(3, 5, 6), (3, 4, 5), (1, 3, 6), (1, 2, 3), (0, 1, 2), (0, 2, 3), (0, 3, 4), (0, 4, 5), (0, 5, 6), (0, 1, 6)], .witness 3),
+  ([(4, 5, 6), (3, 4, 6), (1, 3, 6), (1, 2, 3), (0, 1, 2), (0, 2, 3), (0, 3, 4), (0, 4, 5), (0, 5, 6), (0, 1, 6)], .witness 4),
+  ([(2, 3, 4), (1, 5, 6), (1, 4, 5), (1, 2, 4), (0, 1, 2), (0, 2, 3), (0, 3, 4), (0, 4, 5), (0, 5, 6), (0, 1, 6)], .witness 5),
+  ([(4, 5, 6), (2, 3, 4), (1, 4, 6), (1, 2, 4), (0, 1, 2), (0, 2, 3), (0, 3, 4), (0, 4, 5), (0, 5, 6), (0, 1, 6)], .witness 6),
+  ([(2, 4, 5), (2, 3, 4), (1, 5, 6), (1, 2, 5), (0, 1, 2), (0, 2, 3), (0, 3, 4), (0, 4, 5), (0, 5, 6), (0, 1, 6)], .witness 7),
+  ([(3, 4, 5), (2, 3, 5), (1, 5, 6), (1, 2, 5), (0, 1, 2), (0, 2, 3), (0, 3, 4), (0, 4, 5), (0, 5, 6), (0, 1, 6)], .witness 8),
+  ([(2, 5, 6), (2, 4, 5), (2, 3, 4), (1, 2, 6), (0, 1, 2), (0, 2, 3), (0, 3, 4), (0, 4, 5), (0, 5, 6), (0, 1, 6)], .witness 9),
+  ([(4, 5, 6), (2, 4, 6), (2, 3, 4), (1, 2, 6), (0, 1, 2), (0, 2, 3), (0, 3, 4), (0, 4, 5), (0, 5, 6), (0, 1, 6)], .witness 10),
+  ([(3, 4, 5), (2, 5, 6), (2, 3, 5), (1, 2, 6), (0, 1, 2), (0, 2, 3), (0, 3, 4), (0, 4, 5), (0, 5, 6), (0, 1, 6)], .witness 11),
+  ([(3, 5, 6), (3, 4, 5), (2, 3, 6), (1, 2, 6), (0, 1, 2), (0, 2, 3), (0, 3, 4), (0, 4, 5), (0, 5, 6), (0, 1, 6)], .witness 12),
+  ([(4, 5, 6), (3, 4, 6), (2, 3, 6), (1, 2, 6), (0, 1, 2), (0, 2, 3), (0, 3, 4), (0, 4, 5), (0, 5, 6), (0, 1, 6)], .witness 13)
+]
+
+theorem search_checkedLF :
+    checkLF 7 6 (fanL 6) (acceptL targets witnessesL hints 7)
       10 (fanL 6) = true := by
-  refine checkL_succ_of_children (edge := (1, 2)) (by decide +kernel) ?_
-  intro w
-  fin_cases w
-  · exact fun h => absurd h (by decide +kernel)
-  · exact fun h => absurd h (by decide +kernel)
-  · exact fun h => absurd h (by decide +kernel)
-  · exact fun _ => search_3_checked
-  · exact fun _ => search_4_checked
-  · exact fun _ => search_5_checked
-  · exact fun _ => search_6_checked
+  decide +kernel
+
+theorem search_checkedL :
+    checkL 7 6 (fanL 6) (acceptL targets witnessesL hints 7)
+      10 (fanL 6) = true := by
+  rw [← checkLF_eq (by decide)]
+  exact search_checkedLF
 
 theorem search_checked :
     check 7 6 (fan 6) (accept targets witnesses 7) 10 (fan 6) = true := by
